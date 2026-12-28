@@ -27,7 +27,7 @@ import { Button } from "astraui"; // example, not available yet
 
 ## Theming
 
-Colors, sizes and border radius are CSS variables. All of them, with their defaults, are in [`theme.css`](theme.css).
+Colors, font sizes, control sizes and border radius are CSS variables. All of them, with their defaults, are in [`theme.css`](theme.css).
 Override them in your own CSS:
 
 ```css
@@ -52,6 +52,9 @@ Dark mode is on when `<html>` has the class `dark`. To make Tailwind's own `dark
 add `@custom-variant dark (&:where(.dark, .dark *));` to your CSS.
 
 The theme also adds Tailwind utilities such as `bg-primary`, `text-content-muted` and `rounded-control`.
+
+For text there are `text-body-sm`, `text-body` and `text-body-lg`, for headings `text-heading-1` to `text-heading-6`.
+They set font size and line height, headings also the weight. Plain `<h1>` or `<p>` elements are not changed.
 
 ## Develop
 
