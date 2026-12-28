@@ -5,14 +5,14 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "AstraUI",
-  description: "Tailwind CSS components for Next.js that you copy into your project.",
+  title: "AstraUI playground",
+  description: "Preview of the AstraUI package during development.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.className} antialiased`}>
-      <body>{children}</body>
+      <body className="bg-content text-content-text">{children}</body>
     </html>
   );
 }

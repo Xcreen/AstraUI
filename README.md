@@ -1,47 +1,70 @@
 # AstraUI
 
-UI components for Next.js, built with Tailwind CSS v4. Like PrimeReact's Tailwind version, components are
-copied into your project with the shadcn CLI, so you own the code. There are no components yet, only the foundation.
+React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
+There are no components yet, only the foundation.
+
+## Use it in a Next.js project
+
+The package is not on npm yet. Until then, install it from a local checkout: run `npm install && npm pack` here,
+then in your project:
+
+```bash
+npm install ../AstraUI/astraui-0.1.0.tgz
+```
+
+Load the theme in `app/globals.css`:
+
+```css
+@import "tailwindcss";
+@import "astraui/theme.css";
+```
+
+Components are imported from the package:
+
+```tsx
+import { Button } from "astraui"; // example, not available yet
+```
+
+## Theming
+
+Colors, sizes and border radius are CSS variables. All of them, with their defaults, are in [`theme.css`](theme.css).
+Override them in your own CSS:
+
+```css
+:root {
+  --astra-primary: var(--color-emerald-600);
+  --astra-radius-control: 9999px;
+}
+
+.dark {
+  --astra-primary: var(--color-emerald-400);
+}
+```
+
+A value set only on `:root` applies to dark mode too.
+
+Dark mode is on when `<html>` has the class `dark`. To make Tailwind's own `dark:` classes in your project follow it,
+add `@custom-variant dark (&:where(.dark, .dark *));` to your CSS.
+
+The theme also adds Tailwind utilities such as `bg-primary`, `text-content-muted` and `rounded-control`.
 
 ## Develop
 
-Requires Node.js 22.18 or newer.
-
 ```bash
 npm install
-npm run dev        # theme preview at http://localhost:3000
-npm run build      # registry to public/r, then the Next.js build
-npm test
-npm run lint
-npm run typecheck
+npm run dev     # playground on http://localhost:3000
+npm run watch   # in a second terminal: rebuilds the package on change
+npm run check   # package build, lint and playground build
 ```
 
 | Path | Purpose |
 | --- | --- |
-| `app/astraui.css` | Design tokens and dark mode, shipped to users |
-| `lib/utils.ts` | `cn` class name helper, shipped to users |
-| `registry.json` | What the shadcn CLI can install |
-| `app/` (rest) | Preview site |
+| `src/` | Components, compiled to `dist/` |
+| `src/index.ts` | Public API |
+| `theme.css` | CSS variables and their Tailwind utilities |
+| `playground/` | Next.js app to look at components while developing, not part of the package |
 
-## Use in a Next.js project
-
-The site is not deployed yet. To try it locally, run `npm run build && npm start` here, then in your project:
-
-```bash
-npx shadcn@latest init http://localhost:3000/r/theme.json
-```
-
-Remove the `body` styles that `create-next-app` puts in `globals.css`, because they override the theme.
-Dark mode is on when `<html>` has the class `dark`.
-
-The utilities (`bg-primary`, `text-muted-color`, `border-surface`, `rounded-border`, ...) come from
-[tailwindcss-primeui](https://github.com/primefaces/tailwindcss-primeui) (MIT).
-
-## Add a component
-
-1. Create `components/ui/<name>.tsx`. Style it with the utilities above and accept `className` through `cn`.
-2. Add it to `registry.json` as `registry:ui` with its `dependencies`.
-3. Show it on the preview site.
-
-Do not depend on `primereact`, `@primereact/*`, `@primeuix/*` or `@primeicons/*`, and do not copy their code.
-Since v11 their license forbids redistribution as a component library.
+To add a component, create `src/<name>.tsx`, export it from `src/index.ts` and show it in the playground.
+Components that use hooks or event handlers start with `"use client"`. Use the theme utilities instead of fixed
+colors and sizes, so that everything stays overridable. Do not add other UI libraries, and do not copy PrimeReact
+code: its license forbids redistribution as a component library.

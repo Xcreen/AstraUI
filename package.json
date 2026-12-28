@@ -1,36 +1,38 @@
 {
   "name": "astraui",
   "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "shadcn build && next build",
-    "start": "next start",
-    "lint": "eslint",
-    "registry": "shadcn build",
-    "test": "node --test",
-    "typecheck": "next typegen && tsc --noEmit"
+  "description": "React UI components for Next.js, styled with Tailwind CSS",
+  "repository": "github:Xcreen/AstraUI",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./theme.css": "./theme.css"
   },
-  "dependencies": {
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "tailwind-merge": "^3.7.3",
-    "tailwindcss-primeui": "^0.6.1"
+  "files": [
+    "dist",
+    "theme.css"
+  ],
+  "workspaces": [
+    "playground"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w playground",
+    "build": "rm -rf dist && tsc",
+    "prepare": "npm run build",
+    "lint": "eslint",
+    "check": "npm run build && npm run lint && npm run build -w playground",
+    "watch": "tsc --watch"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "tailwindcss": ">=4"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
     "@types/react": "^19",
-    "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
-    "shadcn": "^4.24.1",
+    "react": "19.3.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
-  },
-  "engines": {
-    "node": ">=22.18"
-  },
-  "type": "module"
+  }
 }
