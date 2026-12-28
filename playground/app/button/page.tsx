@@ -127,6 +127,16 @@ export default function ButtonPage() {
 
       <Example title="Loading">
         <LoadingDemo />
+        <Button loading>
+          <Check />
+          With icon
+        </Button>
+        <Button loading variant="outlined" severity="secondary">
+          Outlined
+        </Button>
+        <Button loading iconOnly aria-label="Confirm, loading">
+          <Check />
+        </Button>
       </Example>
 
       <Example title="Disabled">
@@ -136,6 +146,9 @@ export default function ButtonPage() {
         </Button>
         <Button disabled variant="text">
           Text
+        </Button>
+        <Button disabled iconOnly aria-label="Confirm, disabled">
+          <Check />
         </Button>
       </Example>
 

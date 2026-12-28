@@ -41,12 +41,20 @@ import { Button } from "astraui";
 | `size` | `small`, `large` | normal size |
 | `raised`, `rounded` | boolean | no shadow, normal radius |
 | `iconOnly` | boolean, needs an `aria-label` | width follows the content |
+| `disabled` | boolean, not for links | usable |
+| `loading` | boolean, not for links: shows a spinner and ignores clicks | not loading |
 | `as` | `"a"`, the Next.js `Link` or another component | `"button"` |
 | `className` | your own classes, see below | |
 
-All other props go to the rendered element. `type` is `"button"`, so set `type="submit"` in forms. For a loading state,
-put a spinner in the children, set `aria-disabled` and ignore clicks. It looks like `disabled` but keeps the keyboard
-focus, see [the example](playground/app/button/loading-demo.tsx). Links have no `disabled`, because HTML does not.
+All other props go to the rendered element. `type` is `"button"`, so set `type="submit"` in forms.
+
+`loading` puts a spinner in place of an SVG icon, or before the text if there is none. Unlike with `disabled`, the
+button keeps the keyboard focus. In a form with a single text field, Enter still submits while loading, so check for
+that in `onSubmit` if a second submit would do harm:
+
+```tsx
+<Button loading={saving} onClick={save}><SaveIcon />Save</Button>
+```
 
 ## Your own classes
 

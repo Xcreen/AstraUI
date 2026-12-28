@@ -53,6 +53,39 @@ test("does not react when disabled", () => {
   expect(onClick).not.toHaveBeenCalled();
 });
 
+test("ignores clicks while loading, but keeps focus and name", () => {
+  const onClick = vi.fn();
+  const onSubmit = vi.fn();
+  const saveButton = (loading: boolean) => (
+    <form onSubmit={onSubmit}>
+      <Button type="submit" loading={loading} onClick={onClick}>
+        Save
+      </Button>
+    </form>
+  );
+  const { rerender } = render(saveButton(false));
+  const button = screen.getByRole("button", { name: "Save" });
+  button.focus();
+
+  rerender(saveButton(true));
+  fireEvent.click(screen.getByRole("button", { name: "Save", busy: true }));
+  expect(onClick).not.toHaveBeenCalled();
+  expect(onSubmit).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(button);
+  expect(button.getAttribute("aria-disabled")).toBe("true");
+
+  rerender(saveButton(false));
+  expect(button.getAttribute("type")).toBe("submit");
+  expect(button.hasAttribute("aria-disabled")).toBe(false);
+});
+
+test("links have neither loading nor disabled", () => {
+  // @ts-expect-error a link cannot be disabled
+  void (<Button as="a" href="/docs" disabled />);
+  // @ts-expect-error a link cannot be loading
+  void (<Button as="a" href="/docs" loading />);
+});
+
 test("renders as a link", () => {
   render(
     <Button as="a" href="/docs">
@@ -78,8 +111,8 @@ test("every class of its own exists and is in the layer that className wins agai
     for (const severity of severities)
       for (const size of sizes)
         for (const on of [true, false])
-          render(<Button variant={variant} severity={severity} size={size} raised={on} rounded={on} iconOnly={on} />);
-  const classes = new Set(screen.getAllByRole("button").flatMap((button) => [...button.classList]));
+          render(<Button variant={variant} severity={severity} size={size} raised={on} rounded={on} iconOnly={on} loading={on} />);
+  const classes = new Set(screen.getAllByRole("button").flatMap((button) => [button, ...button.querySelectorAll("svg")].flatMap((element) => [...element.classList])));
 
   const tailwind = await compile(`${tailwindTheme}\n${astraTheme}\n@tailwind utilities;`);
   let css = tailwind.build([]);

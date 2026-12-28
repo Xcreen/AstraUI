@@ -1,4 +1,4 @@
-import type { ComponentProps, ElementType } from "react";
+import type { ComponentProps, ElementType, ReactNode } from "react";
 import type { Severity, Size } from "../../types/index.ts";
 
 export type ButtonVariant = "outlined" | "text" | "link";
@@ -16,6 +16,12 @@ type ButtonOwnProps<T extends ElementType> = {
   rounded?: boolean;
   /** Square button for a single icon. Give it an `aria-label`, otherwise screen readers cannot name it. */
   iconOnly?: boolean;
+  /**
+   * Shows a spinner in place of the icon and ignores clicks. Unlike `disabled`, the button keeps the keyboard focus.
+   * Like `disabled`, it only exists for elements that can be disabled, so not for links.
+   */
+  loading?: "disabled" extends keyof ComponentProps<T> ? boolean : never;
+  children?: ReactNode;
   /** Added to the button's own classes. Wins if both set the same property. */
   className?: string;
 };

@@ -56,6 +56,14 @@ const iconOnlySizes = {
   large: "astra:size-[calc(1lh+2*var(--astra-control-y-lg)+2px)]",
 };
 
+function Spinner() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} aria-hidden className="astra:animate-spin">
+      <path d="M21 12a9 9 0 1 1-6.2-8.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function Button<T extends ElementType = "button">({
   as,
   variant,
@@ -64,7 +72,9 @@ export function Button<T extends ElementType = "button">({
   raised,
   rounded,
   iconOnly,
+  loading,
   className,
+  children,
   ...props
 }: ButtonProps<T>) {
   const Component: ElementType = as ?? "button";
@@ -78,6 +88,8 @@ export function Button<T extends ElementType = "button">({
     iconOnly ? iconOnlySizes[scale] : paddings[scale],
     rounded ? "astra:rounded-pill" : "astra:rounded-control",
     raised && "astra:shadow-raised",
+    // The spinner comes first and takes the place of the icon.
+    loading && "astra:[&>svg:not(:first-child)]:hidden",
     className,
   ];
 
@@ -86,7 +98,13 @@ export function Button<T extends ElementType = "button">({
       // Without a type, a button inside a form submits it.
       type={Component === "button" ? "button" : undefined}
       {...props}
+      // Dropping the handler and the submit type needs no event handler here, so Server Components keep working.
+      // shortcut: Enter in a form's only text field still submits while loading, block that in onSubmit if it matters.
+      {...(loading && { type: "button", onClick: undefined, "aria-disabled": true, "aria-busy": true })}
       className={classes.filter(Boolean).join(" ")}
-    />
+    >
+      {loading && <Spinner />}
+      {children}
+    </Component>
   );
 }
