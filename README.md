@@ -32,12 +32,17 @@ Override them in your own CSS:
 
 ```css
 :root {
-  --astra-primary: var(--color-emerald-600);
+  --astra-primary: var(--color-teal-200);
+  --astra-primary-hover: var(--color-teal-300);
+  --astra-primary-active: var(--color-teal-400);
+  --astra-primary-contrast: var(--color-teal-950);
   --astra-radius-control: 9999px;
 }
 
 .dark {
-  --astra-primary: var(--color-emerald-400);
+  --astra-primary: var(--color-teal-200);
+  --astra-primary-hover: var(--color-teal-100);
+  --astra-primary-active: var(--color-teal-50);
 }
 ```
 
