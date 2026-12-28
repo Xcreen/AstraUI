@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ThemeToggle } from "./theme-toggle";
 
 const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
@@ -27,10 +28,17 @@ export default function Home() {
       <header className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-heading-1">AstraUI playground</h1>
-          <p className="mt-2 text-body text-content-muted">Theme preview. Components will follow.</p>
+          <p className="mt-2 text-body text-content-muted">Theme preview and one page per component.</p>
         </div>
         <ThemeToggle />
       </header>
+
+      <nav aria-label="Components">
+        <h2 className="mb-3 text-heading-5">components</h2>
+        <Link href="/button" className="text-primary-text hover:underline">
+          Button
+        </Link>
+      </nav>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-heading-5">typography</h2>

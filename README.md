@@ -1,7 +1,7 @@
 # AstraUI
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
-There are no components yet, only the foundation.
+Components so far: [Button](#button).
 
 ## Use it in a Next.js project
 
@@ -22,8 +22,50 @@ Load the theme in `app/globals.css`:
 Components are imported from the package:
 
 ```tsx
-import { Button } from "astraui"; // example, not available yet
+import { Button } from "astraui";
 ```
+
+## Button
+
+```tsx
+<Button>Save</Button>
+<Button severity="danger" variant="outlined" size="small">Delete</Button>
+<Button iconOnly rounded aria-label="Search"><SearchIcon /></Button>
+<Button as={Link} href="/docs" variant="link">Docs</Button>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `severity` | `secondary`, `success`, `info`, `warn`, `danger`, `contrast` | primary color |
+| `variant` | `outlined`, `text`, `link` | filled |
+| `size` | `small`, `large` | normal size |
+| `raised`, `rounded` | boolean | no shadow, normal radius |
+| `iconOnly` | boolean, needs an `aria-label` | width follows the content |
+| `disabled` | boolean, not for links | usable |
+| `loading` | boolean, not for links: shows a spinner and ignores clicks | not loading |
+| `as` | `"a"`, the Next.js `Link` or another component | `"button"` |
+| `className` | your own classes, see below | |
+
+All other props go to the rendered element. `type` is `"button"`, so set `type="submit"` in forms.
+
+`loading` puts a spinner in place of an SVG icon, or before the text if there is none. Unlike with `disabled`, the
+button keeps the keyboard focus. In a form with a single text field, Enter still submits while loading, so check for
+that in `onSubmit` if a second submit would do harm:
+
+```tsx
+<Button loading={saving} onClick={save}><SaveIcon />Save</Button>
+```
+
+## Your own classes
+
+Every component accepts `className`. If your class and the component set the same property, yours wins:
+
+```tsx
+<Button className="bg-amber-200 hover:bg-amber-300">Save</Button>
+```
+
+This includes states: with `bg-amber-200` alone, the color stays the same on hover. It works for Tailwind utilities and
+for unlayered CSS, but not for classes you define in `@layer components`.
 
 ## Theming
 
@@ -36,6 +78,7 @@ Override them in your own CSS:
   --astra-primary-hover: var(--color-teal-300);
   --astra-primary-active: var(--color-teal-400);
   --astra-primary-contrast: var(--color-teal-950);
+  --astra-primary-text: var(--color-teal-800); /* outlined, text and link buttons */
   --astra-radius-control: 9999px;
 }
 
@@ -43,6 +86,7 @@ Override them in your own CSS:
   --astra-primary: var(--color-teal-200);
   --astra-primary-hover: var(--color-teal-100);
   --astra-primary-active: var(--color-teal-50);
+  --astra-primary-text: var(--color-teal-300);
 }
 ```
 
@@ -62,15 +106,16 @@ They set font size and line height, headings also the weight. Plain `<h1>` or `<
 npm install
 npm run dev     # playground on http://localhost:3000
 npm run watch   # in a second terminal: rebuilds the package on change
-npm run check   # package build, lint and playground build
+npm test        # component tests
+npm run check   # package build, types, lint, tests and playground build
 ```
 
 | Path | Purpose |
 | --- | --- |
-| `src/` | Components, compiled to `dist/` |
+| `src/components/<name>/` | One folder per component: code, types, tests and `index.ts` |
+| `src/types/` | Types shared by several components |
 | `src/index.ts` | Public API |
 | `theme.css` | CSS variables and their Tailwind utilities |
 | `playground/` | Next.js app to look at components while developing, not part of the package |
 
-To add a component, create `src/<name>.tsx`, export it from `src/index.ts` and show it in the playground.
-Every component follows the rules in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Rules for components and the folder structure are in [CONTRIBUTING.md](CONTRIBUTING.md).

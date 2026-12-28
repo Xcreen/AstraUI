@@ -4,6 +4,9 @@
  */
 @source "./dist";
 
+/* Component classes (astra:bg-primary) sit in their own sublayer, so classes from className always win. */
+@custom-variant astra { @layer astra { @slot; } }
+
 @layer base {
   :root {
     /* Palettes */
@@ -85,26 +88,49 @@
     --astra-primary-hover: var(--astra-primary-300);
     --astra-primary-active: var(--astra-primary-400);
     --astra-primary-contrast: var(--astra-primary-950);
+    --astra-primary-text: var(--astra-primary-800);
 
     --astra-accent: var(--astra-accent-200);
     --astra-accent-hover: var(--astra-accent-300);
     --astra-accent-active: var(--astra-accent-400);
     --astra-accent-contrast: var(--astra-accent-950);
+    --astra-accent-text: var(--astra-accent-800);
 
     --astra-success: var(--astra-success-200);
     --astra-success-hover: var(--astra-success-300);
     --astra-success-active: var(--astra-success-400);
     --astra-success-contrast: var(--astra-success-950);
+    --astra-success-text: var(--astra-success-800);
 
     --astra-warning: var(--astra-warning-200);
     --astra-warning-hover: var(--astra-warning-300);
     --astra-warning-active: var(--astra-warning-400);
     --astra-warning-contrast: var(--astra-warning-950);
+    --astra-warning-text: var(--astra-warning-800);
 
     --astra-danger: var(--astra-danger-200);
     --astra-danger-hover: var(--astra-danger-300);
     --astra-danger-active: var(--astra-danger-400);
     --astra-danger-contrast: var(--astra-danger-950);
+    --astra-danger-text: var(--astra-danger-800);
+
+    --astra-secondary: var(--astra-surface-100);
+    --astra-secondary-hover: var(--astra-surface-200);
+    --astra-secondary-active: var(--astra-surface-300);
+    --astra-secondary-contrast: var(--astra-surface-700);
+    --astra-secondary-text: var(--astra-surface-600);
+
+    --astra-info: var(--astra-accent-200);
+    --astra-info-hover: var(--astra-accent-300);
+    --astra-info-active: var(--astra-accent-400);
+    --astra-info-contrast: var(--astra-accent-950);
+    --astra-info-text: var(--astra-accent-800);
+
+    --astra-contrast: var(--astra-surface-950);
+    --astra-contrast-hover: var(--astra-surface-800);
+    --astra-contrast-active: var(--astra-surface-700);
+    --astra-contrast-contrast: var(--astra-surface-0);
+    --astra-contrast-text: var(--astra-surface-950);
 
     --astra-highlight: var(--astra-primary-100);
     --astra-highlight-contrast: var(--astra-primary-800);
@@ -134,6 +160,15 @@
     /* Border radius */
     --astra-radius-control: 0.375rem;
     --astra-radius-content: 0.5rem;
+    --astra-radius-pill: 9999px;
+
+    /* Elevation */
+    --astra-shadow-raised: var(--shadow-md);
+
+    /* States */
+    --astra-focus-ring-width: 2px;
+    --astra-focus-ring-offset: 2px;
+    --astra-disabled-opacity: 0.6;
 
     /* Control sizes */
     --astra-control-text-sm: 0.75rem;
@@ -145,6 +180,10 @@
     --astra-control-y-sm: 0.25rem;
     --astra-control-y: 0.375rem;
     --astra-control-y-lg: 0.5rem;
+    --astra-control-gap: 0.5rem;
+    --astra-control-icon: 1em;
+    --astra-control-leading: 1.5;
+    --astra-control-weight: 500;
   }
 
   .dark {
@@ -154,26 +193,49 @@
     --astra-primary-hover: var(--astra-primary-100);
     --astra-primary-active: var(--astra-primary-50);
     --astra-primary-contrast: var(--astra-primary-950);
+    --astra-primary-text: var(--astra-primary-300);
 
     --astra-accent: var(--astra-accent-200);
     --astra-accent-hover: var(--astra-accent-100);
     --astra-accent-active: var(--astra-accent-50);
     --astra-accent-contrast: var(--astra-accent-950);
+    --astra-accent-text: var(--astra-accent-300);
 
     --astra-success: var(--astra-success-200);
     --astra-success-hover: var(--astra-success-100);
     --astra-success-active: var(--astra-success-50);
     --astra-success-contrast: var(--astra-success-950);
+    --astra-success-text: var(--astra-success-300);
 
     --astra-warning: var(--astra-warning-200);
     --astra-warning-hover: var(--astra-warning-100);
     --astra-warning-active: var(--astra-warning-50);
     --astra-warning-contrast: var(--astra-warning-950);
+    --astra-warning-text: var(--astra-warning-300);
 
     --astra-danger: var(--astra-danger-200);
     --astra-danger-hover: var(--astra-danger-100);
     --astra-danger-active: var(--astra-danger-50);
     --astra-danger-contrast: var(--astra-danger-950);
+    --astra-danger-text: var(--astra-danger-300);
+
+    --astra-secondary: var(--astra-surface-800);
+    --astra-secondary-hover: var(--astra-surface-700);
+    --astra-secondary-active: var(--astra-surface-600);
+    --astra-secondary-contrast: var(--astra-surface-200);
+    --astra-secondary-text: var(--astra-surface-300);
+
+    --astra-info: var(--astra-accent-200);
+    --astra-info-hover: var(--astra-accent-100);
+    --astra-info-active: var(--astra-accent-50);
+    --astra-info-contrast: var(--astra-accent-950);
+    --astra-info-text: var(--astra-accent-300);
+
+    --astra-contrast: var(--astra-surface-0);
+    --astra-contrast-hover: var(--astra-surface-100);
+    --astra-contrast-active: var(--astra-surface-200);
+    --astra-contrast-contrast: var(--astra-surface-950);
+    --astra-contrast-text: var(--astra-surface-0);
 
     --astra-highlight: var(--astra-primary-900);
     --astra-highlight-contrast: var(--astra-primary-100);
@@ -262,22 +324,42 @@
   --color-primary-hover: var(--astra-primary-hover);
   --color-primary-active: var(--astra-primary-active);
   --color-primary-contrast: var(--astra-primary-contrast);
+  --color-primary-text: var(--astra-primary-text);
   --color-accent: var(--astra-accent);
   --color-accent-hover: var(--astra-accent-hover);
   --color-accent-active: var(--astra-accent-active);
   --color-accent-contrast: var(--astra-accent-contrast);
+  --color-accent-text: var(--astra-accent-text);
   --color-success: var(--astra-success);
   --color-success-hover: var(--astra-success-hover);
   --color-success-active: var(--astra-success-active);
   --color-success-contrast: var(--astra-success-contrast);
+  --color-success-text: var(--astra-success-text);
   --color-warning: var(--astra-warning);
   --color-warning-hover: var(--astra-warning-hover);
   --color-warning-active: var(--astra-warning-active);
   --color-warning-contrast: var(--astra-warning-contrast);
+  --color-warning-text: var(--astra-warning-text);
   --color-danger: var(--astra-danger);
   --color-danger-hover: var(--astra-danger-hover);
   --color-danger-active: var(--astra-danger-active);
   --color-danger-contrast: var(--astra-danger-contrast);
+  --color-danger-text: var(--astra-danger-text);
+  --color-secondary: var(--astra-secondary);
+  --color-secondary-hover: var(--astra-secondary-hover);
+  --color-secondary-active: var(--astra-secondary-active);
+  --color-secondary-contrast: var(--astra-secondary-contrast);
+  --color-secondary-text: var(--astra-secondary-text);
+  --color-info: var(--astra-info);
+  --color-info-hover: var(--astra-info-hover);
+  --color-info-active: var(--astra-info-active);
+  --color-info-contrast: var(--astra-info-contrast);
+  --color-info-text: var(--astra-info-text);
+  --color-contrast: var(--astra-contrast);
+  --color-contrast-hover: var(--astra-contrast-hover);
+  --color-contrast-active: var(--astra-contrast-active);
+  --color-contrast-contrast: var(--astra-contrast-contrast);
+  --color-contrast-text: var(--astra-contrast-text);
   --color-highlight: var(--astra-highlight);
   --color-highlight-contrast: var(--astra-highlight-contrast);
   --color-content: var(--astra-content);
@@ -289,6 +371,9 @@
 
   --radius-control: var(--astra-radius-control);
   --radius-content: var(--astra-radius-content);
+  --radius-pill: var(--astra-radius-pill);
+
+  --shadow-raised: var(--astra-shadow-raised);
 
   --text-body-sm: var(--astra-text-body-sm);
   --text-body-sm--line-height: var(--astra-leading-body);
@@ -324,4 +409,8 @@
   --spacing-control-y-sm: var(--astra-control-y-sm);
   --spacing-control-y: var(--astra-control-y);
   --spacing-control-y-lg: var(--astra-control-y-lg);
+  --spacing-control-gap: var(--astra-control-gap);
+  --spacing-control-icon: var(--astra-control-icon);
+  --leading-control: var(--astra-control-leading);
+  --font-weight-control: var(--astra-control-weight);
 }
