@@ -1,0 +1,78 @@
+# AstraUI
+
+React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
+There are no components yet, only the foundation.
+
+## Use it in a Next.js project
+
+The package is not on npm yet. Until then, install it from a local checkout: run `npm install && npm pack` here,
+then in your project:
+
+```bash
+npm install ../AstraUI/astraui-0.1.0.tgz
+```
+
+Load the theme in `app/globals.css`:
+
+```css
+@import "tailwindcss";
+@import "astraui/theme.css";
+```
+
+Components are imported from the package:
+
+```tsx
+import { Button } from "astraui"; // example, not available yet
+```
+
+## Theming
+
+Colors, font sizes, control sizes and border radius are CSS variables. All of them, with their defaults, are in [`theme.css`](theme.css).
+Override them in your own CSS:
+
+```css
+:root {
+  --astra-primary: var(--color-teal-200);
+  --astra-primary-hover: var(--color-teal-300);
+  --astra-primary-active: var(--color-teal-400);
+  --astra-primary-contrast: var(--color-teal-950);
+  --astra-radius-control: 9999px;
+}
+
+.dark {
+  --astra-primary: var(--color-teal-200);
+  --astra-primary-hover: var(--color-teal-100);
+  --astra-primary-active: var(--color-teal-50);
+}
+```
+
+A value set only on `:root` applies to dark mode too.
+
+Dark mode is on when `<html>` has the class `dark`. To make Tailwind's own `dark:` classes in your project follow it,
+add `@custom-variant dark (&:where(.dark, .dark *));` to your CSS.
+
+The theme also adds Tailwind utilities such as `bg-primary`, `text-content-muted` and `rounded-control`.
+
+For text there are `text-body-sm`, `text-body` and `text-body-lg`, for headings `text-heading-1` to `text-heading-6`.
+They set font size and line height, headings also the weight. Plain `<h1>` or `<p>` elements are not changed.
+
+## Develop
+
+```bash
+npm install
+npm run dev     # playground on http://localhost:3000
+npm run watch   # in a second terminal: rebuilds the package on change
+npm run check   # package build, lint and playground build
+```
+
+| Path | Purpose |
+| --- | --- |
+| `src/` | Components, compiled to `dist/` |
+| `src/index.ts` | Public API |
+| `theme.css` | CSS variables and their Tailwind utilities |
+| `playground/` | Next.js app to look at components while developing, not part of the package |
+
+To add a component, create `src/<name>.tsx`, export it from `src/index.ts` and show it in the playground.
+Components that use hooks or event handlers start with `"use client"`. Use the theme utilities instead of fixed
+colors and sizes, so that everything stays overridable. Do not add other UI libraries, and do not copy PrimeReact
+code: its license forbids redistribution as a component library.
