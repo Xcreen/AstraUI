@@ -19,6 +19,18 @@
     --astra-primary-900: var(--color-neutral-900);
     --astra-primary-950: var(--color-neutral-950);
 
+    --astra-accent-50: var(--color-indigo-50);
+    --astra-accent-100: var(--color-indigo-100);
+    --astra-accent-200: var(--color-indigo-200);
+    --astra-accent-300: var(--color-indigo-300);
+    --astra-accent-400: var(--color-indigo-400);
+    --astra-accent-500: var(--color-indigo-500);
+    --astra-accent-600: var(--color-indigo-600);
+    --astra-accent-700: var(--color-indigo-700);
+    --astra-accent-800: var(--color-indigo-800);
+    --astra-accent-900: var(--color-indigo-900);
+    --astra-accent-950: var(--color-indigo-950);
+
     --astra-surface-0: var(--color-white);
     --astra-surface-50: var(--color-neutral-50);
     --astra-surface-100: var(--color-neutral-100);
@@ -37,6 +49,11 @@
     --astra-primary-hover: var(--astra-primary-800);
     --astra-primary-active: var(--astra-primary-700);
     --astra-primary-contrast: var(--astra-surface-0);
+
+    --astra-accent: var(--astra-accent-600);
+    --astra-accent-hover: var(--astra-accent-700);
+    --astra-accent-active: var(--astra-accent-800);
+    --astra-accent-contrast: var(--astra-surface-0);
 
     --astra-highlight: var(--astra-primary-100);
     --astra-highlight-contrast: var(--astra-primary-800);
@@ -73,6 +90,11 @@
     --astra-primary-active: var(--astra-primary-300);
     --astra-primary-contrast: var(--astra-surface-900);
 
+    --astra-accent: var(--astra-accent-400);
+    --astra-accent-hover: var(--astra-accent-300);
+    --astra-accent-active: var(--astra-accent-200);
+    --astra-accent-contrast: var(--astra-surface-900);
+
     --astra-highlight: var(--astra-primary-800);
     --astra-highlight-contrast: var(--astra-primary-100);
 
@@ -97,6 +119,17 @@
   --color-primary-800: var(--astra-primary-800);
   --color-primary-900: var(--astra-primary-900);
   --color-primary-950: var(--astra-primary-950);
+  --color-accent-50: var(--astra-accent-50);
+  --color-accent-100: var(--astra-accent-100);
+  --color-accent-200: var(--astra-accent-200);
+  --color-accent-300: var(--astra-accent-300);
+  --color-accent-400: var(--astra-accent-400);
+  --color-accent-500: var(--astra-accent-500);
+  --color-accent-600: var(--astra-accent-600);
+  --color-accent-700: var(--astra-accent-700);
+  --color-accent-800: var(--astra-accent-800);
+  --color-accent-900: var(--astra-accent-900);
+  --color-accent-950: var(--astra-accent-950);
   --color-surface-0: var(--astra-surface-0);
   --color-surface-50: var(--astra-surface-50);
   --color-surface-100: var(--astra-surface-100);
@@ -114,6 +147,10 @@
   --color-primary-hover: var(--astra-primary-hover);
   --color-primary-active: var(--astra-primary-active);
   --color-primary-contrast: var(--astra-primary-contrast);
+  --color-accent: var(--astra-accent);
+  --color-accent-hover: var(--astra-accent-hover);
+  --color-accent-active: var(--astra-accent-active);
+  --color-accent-contrast: var(--astra-accent-contrast);
   --color-highlight: var(--astra-highlight);
   --color-highlight-contrast: var(--astra-highlight-contrast);
   --color-content: var(--astra-content);

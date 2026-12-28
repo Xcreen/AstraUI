@@ -33,12 +33,14 @@ export default function Home() {
       </header>
 
       <Ramp name="primary" steps={shades} />
+      <Ramp name="accent" steps={shades} />
       <Ramp name="surface" steps={[0, ...shades]} />
 
       <section>
         <h2 className="mb-3 font-medium">colors</h2>
-        <div className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-5">
           <div className="rounded-content bg-primary p-4 text-primary-contrast">primary</div>
+          <div className="rounded-content bg-accent p-4 text-accent-contrast">accent</div>
           <div className="rounded-content bg-highlight p-4 text-highlight-contrast">highlight</div>
           <div className="rounded-content bg-content-hover p-4">content-hover</div>
           <div className="rounded-content border border-content-border p-4">
