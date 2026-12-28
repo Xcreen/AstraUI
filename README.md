@@ -73,6 +73,4 @@ npm run check   # package build, lint and playground build
 | `playground/` | Next.js app to look at components while developing, not part of the package |
 
 To add a component, create `src/<name>.tsx`, export it from `src/index.ts` and show it in the playground.
-Components that use hooks or event handlers start with `"use client"`. Use the theme utilities instead of fixed
-colors and sizes, so that everything stays overridable. Do not add other UI libraries, and do not copy PrimeReact
-code: its license forbids redistribution as a component library.
+Every component follows the rules in [`CONTRIBUTING.md`](CONTRIBUTING.md).
