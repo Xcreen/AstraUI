@@ -8,7 +8,8 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
 [Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar),
 [Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description), [FieldError](#fielderror),
-[TextField](#textfield), [TextArea](#textarea), [InputGroup](#inputgroup), [Fieldset](#fieldset).
+[TextField](#textfield), [TextArea](#textarea), [InputGroup](#inputgroup), [Fieldset](#fieldset),
+[CheckboxGroup](#checkboxgroup).
 
 ## Use it in a Next.js project
 
@@ -999,6 +1000,35 @@ All other props and the `ref` go to the `<fieldset>`. `invalid` and `error` do n
 
 It has no border of its own. To add one, use `className="rounded-content border border-content-border p-4"`, and reach
 the legend with `className="[&>legend]:text-heading-5"`. The space between the fields is `--astra-fieldset-gap`.
+
+## CheckboxGroup
+
+Groups several [Checkboxes](#checkbox) under one legend and keeps their values as a list:
+
+```tsx
+<CheckboxGroup legend="Topics" name="topics" defaultValue={["news"]} required>
+  <Checkbox value="news">News</Checkbox>
+  <Checkbox value="offers">Offers</Checkbox>
+</CheckboxGroup>
+
+<CheckboxGroup legend="Days" value={days} onValueChange={setDays} error={error}>…</CheckboxGroup>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `value` | array of strings, if you keep the state yourself | the group keeps the state |
+| `defaultValue` | same as `value`: checked at the start | none checked |
+| `onValueChange` | function that gets the new `value` | |
+| `required` | boolean: at least one must be checked before the form can be sent | can stay empty |
+| `name`, `size`, `invalid` | as for [Checkbox](#checkbox), apply to all checkboxes in the group | each checkbox decides |
+| `legend`, `description`, `error`, `disabled`, `className` | as for [Fieldset](#fieldset) | |
+
+Every checkbox needs its own `value`. The group then decides whether it is checked, and the checkbox's own `checked` and
+`defaultChecked` do nothing. A checkbox without a `value`, for example "Select all", is not part of the list. Its own
+`name`, `size` and `invalid` win over the group's. `error` marks all checkboxes as wrong.
+
+To put the checkboxes side by side, wrap them in `<div className="flex gap-4">`. All other props and the `ref` go to
+the `<fieldset>`.
 
 ## Your own classes
 

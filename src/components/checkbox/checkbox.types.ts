@@ -3,6 +3,8 @@ import type { Size } from "../../types/index.ts";
 
 /** `className` and `style` go to the outer element, all other native props and the `ref` to the `<input>`. */
 export type CheckboxProps = Omit<ComponentProps<"input">, "type" | "size"> & {
+  /** Sent with forms. In a `CheckboxGroup` it also names the checkbox in the group's `value`. */
+  value?: ComponentProps<"input">["value"];
   /** Label. Without one, the checkbox needs an `aria-label` or your own `<label htmlFor>`. */
   children?: ReactNode;
   /** Help text below the label. With `invalid` it has the error color, so it can also say what is wrong. */
