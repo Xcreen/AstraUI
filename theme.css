@@ -188,9 +188,9 @@
     --astra-control-leading: 1.5;
     --astra-control-weight: 500;
 
-    /* Overlays */
-    --astra-overlay-padding: 1.25rem;
-    --astra-overlay-gap: 0.75rem;
+    /* Dialogs and drawers */
+    --astra-dialog-padding: 1.25rem;
+    --astra-dialog-gap: 0.75rem;
     --astra-dialog-width: 32rem;
     --astra-drawer-width: 20rem;
   }
@@ -423,8 +423,6 @@
   --spacing-control-y-lg: var(--astra-control-y-lg);
   --spacing-control-gap: var(--astra-control-gap);
   --spacing-control-icon: var(--astra-control-icon);
-  --spacing-overlay: var(--astra-overlay-padding);
-  --spacing-overlay-gap: var(--astra-overlay-gap);
   --leading-control: var(--astra-control-leading);
   --font-weight-control: var(--astra-control-weight);
 }
