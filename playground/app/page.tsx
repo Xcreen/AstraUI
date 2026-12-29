@@ -96,6 +96,11 @@ export default function Home() {
               Menu
             </Link>
           </li>
+          <li>
+            <Link href="/tooltip" className="text-primary-text hover:underline">
+              Tooltip
+            </Link>
+          </li>
         </ul>
       </nav>
 

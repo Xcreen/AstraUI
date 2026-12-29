@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Popover](#popover), [ListBox](#listbox), [Select](#select), [ComboBox](#combobox), [Menu](#menu).
+[Popover](#popover), [ListBox](#listbox), [Select](#select), [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip).
 
 ## Use it in a Next.js project
 
@@ -387,6 +387,29 @@ All other props go to the rendered element. An `<hr>` separates groups of items.
 
 The menu opens with the focus on its first item. Arrow keys, Home, End and first letters move between the items. After an
 action, Escape or Tab, the focus goes back to the button. For a choice that stays selected, use a [Select](#select).
+
+## Tooltip
+
+A short hint that appears when its trigger has the keyboard focus or the pointer rests on it. `aria-describedby` connects
+the two, so screen readers read it out as well:
+
+```tsx
+<Button iconOnly aria-label="Copy" aria-describedby="copy-tip"><CopyIcon /></Button>
+<Tooltip id="copy-tip">Copies the link to this page</Tooltip>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `id` | the same as `aria-describedby` of the trigger, required | |
+| `placement` | `top`, `bottom`, `left`, `right` | `top` |
+| `className` | your own classes, see below | |
+
+All other props and the `ref` go to the `<div role="tooltip">`. Any element that can take the focus can be a trigger, and
+several can share one tooltip.
+
+Escape hides it, and an open dialog around it stays open. Touch screens have no hover, so do not put anything there that
+people need to know. For links or buttons in it, use a [Popover](#popover). A `disabled` button never shows its tooltip,
+because it gets neither the focus nor the pointer.
 
 ## Your own classes
 

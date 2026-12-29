@@ -192,6 +192,7 @@
     --astra-list-padding: 0.25rem;
     --astra-list-height: 18rem;
     --astra-select-width: 10rem;
+    --astra-tooltip-width: 20rem;
   }
 
   .dark {

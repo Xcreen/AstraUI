@@ -11,4 +11,5 @@ export * from "./components/list-box/index.ts";
 export * from "./components/select/index.ts";
 export * from "./components/combo-box/index.ts";
 export * from "./components/menu/index.ts";
+export * from "./components/tooltip/index.ts";
 export type * from "./types/index.ts";
