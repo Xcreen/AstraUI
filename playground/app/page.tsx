@@ -81,6 +81,11 @@ export default function Home() {
               Accordion
             </Link>
           </li>
+          <li>
+            <Link href="/tabs" className="text-primary-text hover:underline">
+              Tabs
+            </Link>
+          </li>
         </ul>
       </nav>
 

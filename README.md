@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Disclosure](#disclosure), [Accordion](#accordion).
+[Disclosure](#disclosure), [Accordion](#accordion), [Tabs](#tabs).
 
 ## Use it in a Next.js project
 
@@ -267,6 +267,36 @@ Joins several [Disclosure](#disclosure) sections. Opening one closes the other:
 
 All other props go to the `<div>`. Each section keeps its own `open`, `defaultOpen` and `onOpenChange`. A section that
 closes because another one opens reports that through its `onOpenChange` too.
+
+## Tabs
+
+Switches between panels that share the same place:
+
+```tsx
+<Tabs defaultValue="profile">
+  <TabList aria-label="Settings">
+    <Tab value="profile">Profile</Tab>
+    <Tab value="billing">Billing</Tab>
+  </TabList>
+  <TabPanel value="profile">Name and picture</TabPanel>
+  <TabPanel value="billing">Invoices</TabPanel>
+</Tabs>
+```
+
+| Prop of `Tabs` | Values | Without it |
+| --- | --- | --- |
+| `value` | string, if you keep the state yourself | the component keeps the state |
+| `defaultValue` | string: tab selected at the start | needs a `value` |
+| `onValueChange` | function that gets the new `value` | |
+
+`Tab` and `TabPanel` belong together when their `value` is the same. The selected `value` must be one of the tabs,
+otherwise the keyboard cannot reach them. A `Tab` can be `disabled`, except while it is selected.
+
+The left and right arrow keys, Home and End select a tab, the Tab key goes on to its panel. Give the `TabList` an
+`aria-label`. If the tabs do not fit, the list scrolls.
+
+Hidden panels stay on the page, so inputs in them keep their text. All four parts accept `className` and the props of
+their element.
 
 ## Your own classes
 

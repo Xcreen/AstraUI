@@ -8,6 +8,7 @@ const routes = [
   "/label",
   "/disclosure",
   "/accordion",
+  "/tabs",
 ];
 
 for (const route of routes) {
