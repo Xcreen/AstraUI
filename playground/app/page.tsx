@@ -96,6 +96,11 @@ export default function Home() {
               Breadcrumb
             </Link>
           </li>
+          <li>
+            <Link href="/pagination" className="text-primary-text hover:underline">
+              Pagination
+            </Link>
+          </li>
         </ul>
       </nav>
 

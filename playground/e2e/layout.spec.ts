@@ -11,6 +11,7 @@ const routes = [
   "/tabs",
   "/toolbar",
   "/breadcrumb",
+  "/pagination",
 ];
 
 for (const route of routes) {

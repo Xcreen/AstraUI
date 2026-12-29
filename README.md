@@ -3,7 +3,8 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Disclosure](#disclosure), [Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb).
+[Disclosure](#disclosure), [Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb),
+[Pagination](#pagination).
 
 ## Use it in a Next.js project
 
@@ -340,6 +341,32 @@ All other props go to the link, or to the `<span>` of the current page. For a le
 own, leave out the `href` and set `aria-current={undefined}`.
 
 The props of `Breadcrumb` go to the `<nav>`. Screen readers call it "Breadcrumb", change that with `aria-label`.
+
+## Pagination
+
+Page numbers with arrows to the previous and the next page:
+
+```tsx
+<Pagination page={page} pageCount={20} onPageChange={setPage} />
+<Pagination page={page} pageCount={20} getHref={(page) => `/orders?page=${page}`} as={Link} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `page` | number of the current page, starting at 1, required | |
+| `pageCount` | how many pages there are, required | |
+| `onPageChange` | function that gets the number of the chosen page | needs `getHref` |
+| `getHref` | function that returns the address of a page | needs `onPageChange` |
+| `as` | with `getHref`: the Next.js `Link` or another link component | `"a"` |
+| `size` | `small`, `large` | normal size |
+| `previousLabel`, `nextLabel` | names of the arrows for screen readers | "Previous page", "Next page" |
+| `className` | your own classes, see below | |
+
+The current page is always yours to keep, in a state or in the address. With `getHref` the pages are links, so in a
+Server Component you can read the page from the address and load only its data.
+
+From 8 pages on, gaps take the place of the pages far from the current one. All other props go to the `<nav>`. Screen
+readers call it "Pagination", change that with `aria-label`.
 
 ## Your own classes
 
