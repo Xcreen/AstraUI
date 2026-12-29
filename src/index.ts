@@ -16,4 +16,5 @@ export * from "./components/accordion/index.ts";
 export * from "./components/tabs/index.ts";
 export * from "./components/toolbar/index.ts";
 export * from "./components/breadcrumb/index.ts";
+export * from "./components/pagination/index.ts";
 export type * from "./types/index.ts";
