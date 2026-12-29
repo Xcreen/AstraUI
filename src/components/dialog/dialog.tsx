@@ -86,7 +86,7 @@ function OpenDialog({
       {/* An empty dialog takes the focus itself. The content comes after that, so that autoFocus can move it. */}
       {shown && (
         <>
-          <div className="astra:mb-overlay-gap astra:flex astra:items-start astra:justify-between astra:gap-overlay-gap">
+          <div className="astra:mb-overlay-gap astra:flex astra:items-center astra:justify-between astra:gap-overlay-gap">
             {title && (
               <h2 id={titleId} className="astra:min-w-0 astra:text-heading-4 astra:wrap-break-word">
                 {title}
