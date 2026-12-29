@@ -1,4 +1,6 @@
 import type { ElementType } from "react";
+import { textColors } from "../../utils/text-colors.ts";
+import { SpinnerIcon } from "../spinner/spinner-icon.tsx";
 import type { ButtonProps } from "./button.types.ts";
 import { rendersButton } from "./renders-button.ts";
 
@@ -20,16 +22,6 @@ const filled = {
   danger: "astra:bg-danger astra:text-danger-contrast astra:hover:bg-danger-hover astra:active:bg-danger-active",
   contrast:
     "astra:bg-contrast astra:text-contrast-contrast astra:hover:bg-contrast-hover astra:active:bg-contrast-active",
-};
-
-const textColors = {
-  primary: "astra:text-primary-text",
-  secondary: "astra:text-secondary-text",
-  success: "astra:text-success-text",
-  info: "astra:text-info-text",
-  warn: "astra:text-warning-text",
-  danger: "astra:text-danger-text",
-  contrast: "astra:text-contrast-text",
 };
 
 const variants = {
@@ -56,14 +48,6 @@ const iconOnlySizes = {
   normal: "astra:size-[calc(1lh+2*var(--astra-control-y)+2px)]",
   large: "astra:size-[calc(1lh+2*var(--astra-control-y-lg)+2px)]",
 };
-
-function Spinner() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} aria-hidden className="astra:animate-spin">
-      <path d="M21 12a9 9 0 1 1-6.2-8.6" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 function isAriaDisabled(props: object) {
   if (!("aria-disabled" in props)) return false;
@@ -112,7 +96,7 @@ export function Button<T extends ElementType = "button">({
       {...(loading && { "aria-disabled": true, "aria-busy": true })}
       className={classes.filter(Boolean).join(" ")}
     >
-      {loading && <Spinner />}
+      {loading && <SpinnerIcon />}
       {children}
     </Component>
   );

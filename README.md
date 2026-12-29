@@ -3,7 +3,8 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Popover](#popover), [ListBox](#listbox), [Select](#select), [ComboBox](#combobox), [Menu](#menu).
+[Spinner](#spinner), [Alert](#alert), [Divider](#divider), [Popover](#popover), [ListBox](#listbox),
+[Select](#select), [ComboBox](#combobox), [Menu](#menu).
 
 ## Use it in a Next.js project
 
@@ -226,6 +227,73 @@ follows its state, without props of its own:
 
 With another element in between, only the connection through `htmlFor` works. To hide the asterisk, use
 `className="after:content-none"`. All props, such as `className` and the `ref`, go to the `<label>`.
+
+## Spinner
+
+Shows that something is loading:
+
+```tsx
+<Spinner />
+<Spinner size="large" severity="secondary" label="Loading orders" />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `label` | text for screen readers, not visible | `"Loading"` |
+| `severity` | as for [Button](#button) | primary color |
+| `size` | `small`, `large` | normal size |
+| `className` | your own classes, see below, for example `size-10` | |
+
+All other props and the `ref` go to the `<span role="status">`. If the text next to the spinner already says that
+something is loading, hide the spinner from screen readers with `aria-hidden`. For a button, use its `loading` prop.
+
+## Alert
+
+A message in the page, for example after saving:
+
+```tsx
+<Alert severity="success">Your changes are saved.</Alert>
+<Alert severity="danger">
+  <strong>Payment failed.</strong> Check your card number.
+</Alert>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `severity` | as for [Button](#button), sets color and icon | primary color |
+| `icon` | your own SVG icon, `null` for none | icon of the severity |
+| `className` | your own classes, see below | |
+
+Background and border follow the text color, so `className="text-teal-800"` changes all three.
+
+All other props and the `ref` go to the `<div>`. When an alert appears, screen readers announce `warn` and `danger`
+immediately (`role="alert"`) and everything else when they are idle (`role="status"`). For a hint that is always on the
+page, set `role="note"`. The icon has no text, so the message itself must say what happened.
+
+## Divider
+
+A line between two sections, with a label if you like:
+
+```tsx
+<Divider />
+<Divider>or</Divider>
+<div className="flex gap-3">
+  Left <Divider orientation="vertical" /> Right
+</div>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `orientation` | `horizontal`, `vertical` | `horizontal` |
+| `children` | label in the middle of the line | line only |
+| `className` | your own classes, see below | |
+
+A vertical divider is as high as the flex or grid row it is in. The divider has no margin, set the distance with `gap` on
+the container or with `className="my-4"`. Classes such as `border-dashed` and `border-amber-300` change the line,
+`before:hidden` moves the label to the start.
+
+All other props and the `ref` go to the `<div>`. Without a label it has `role="separator"`. With one it does not, because
+screen readers would then skip the text.
 
 ## Popover
 
