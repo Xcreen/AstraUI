@@ -2,7 +2,7 @@
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
-[ToggleButtonGroup](#togglebuttongroup).
+[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox).
 
 ## Use it in a Next.js project
 
@@ -47,7 +47,8 @@ import { Button } from "astraui";
 | `as` | `"a"`, the Next.js `Link` or another component | `"button"` |
 | `className` | your own classes, see below | |
 
-All other props go to the rendered element. `type` is `"button"`, so set `type="submit"` in forms.
+All other props go to the rendered element. `type` defaults to `"button"` even when you pass `undefined`. Set
+`type="submit"` to submit a form. For a button that stays focusable but ignores activation, use `aria-disabled="true"`.
 
 `loading` puts a spinner in place of an SVG icon, or before the text if there is none. Unlike with `disabled`, the
 button keeps the keyboard focus. In a form with a single text field, Enter still submits while loading, so check for
@@ -78,7 +79,8 @@ Joins buttons into one block with shared corners and a line between them:
 
 A button's own props win over the group's, so `disabled={false}` keeps one button usable in a disabled group. The group
 only hands its props to a `Button` that is a direct child, not to one inside a fragment or your own component, and
-`disabled` does not reach links.
+`disabled` does not reach links. A custom `as` component with an `href` prop is treated as a link. Other custom
+components should forward `type` and `disabled` to their button.
 
 All other props go to the `<div role="group">`. Give it an `aria-label`, so that screen readers can name the group.
 To remove the lines between the buttons, use `className="*:border-transparent"` (not for outlined buttons, it also
@@ -137,6 +139,40 @@ Every button needs its own `value`. The group then decides whether it is pressed
 `defaultPressed` and `onPressedChange` do nothing. As in a ButtonGroup, a button's own look and `disabled` win over the
 group's. The group needs an `aria-label` too.
 
+When an uncontrolled group switches from multiple to single selection, it keeps the first selected value and drops the rest.
+
+## Checkbox
+
+A native checkbox with its label:
+
+```tsx
+<Checkbox defaultChecked>Newsletter</Checkbox>
+<Checkbox checked={muted} onCheckedChange={setMuted}>Mute</Checkbox>
+<Checkbox invalid={!accepted} description="Accept the terms to continue.">Terms</Checkbox>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `children` | the label | needs an `aria-label` or your own `<label htmlFor>` |
+| `description` | help text below the label | no help text |
+| `checked` | boolean, if you keep the state yourself | the checkbox keeps the state |
+| `defaultChecked` | boolean: checked at the start | not checked |
+| `onCheckedChange` | function that gets the new state | |
+| `indeterminate` | boolean: shows a dash, for example for "Select all" when only some are selected | check mark or empty |
+| `invalid` | boolean: error color for the box and the description | |
+| `size` | `small`, `large` | normal size |
+| `rounded` | boolean: round box | normal radius |
+| `icon` | an SVG icon in place of the check mark | check mark |
+| `className`, `style` | for the element around box, label and description | |
+
+All other props and the `ref` go to the `<input>`, for example `id`, `name`, `value`, `required` and `disabled`. In
+forms it works like any native checkbox.
+
+`indeterminate` only changes the look and what screen readers announce. It stays until you change the prop, and a click
+still reports `checked` as usual.
+
+To style the box, reach it through `className`: `className="[&_input]:checked:bg-amber-200"`.
+
 ## Your own classes
 
 Every component accepts `className`. If your class and the component set the same property, yours wins:
@@ -185,11 +221,17 @@ They set font size and line height, headings also the weight. Plain `<h1>` or `<
 
 ```bash
 npm install
-npm run dev     # playground on http://localhost:3000
-npm run watch   # in a second terminal: rebuilds the package on change
-npm test        # component tests
-npm run check   # package build, types, lint, tests and playground build
+npm run dev       # playground on http://localhost:3000
+npm run watch     # rebuild the package on change in a second terminal
+npm test          # Vitest component tests
+
+npx playwright install chromium --only-shell  # once per Playwright browser version
+npm run test:e2e  # build the package and playground, then run Playwright in Chromium
+npm run check     # types, lint, Vitest, both builds and Playwright
 ```
+
+Playwright starts and stops the production playground on `127.0.0.1:3100`. Keep that port free during tests.
+To repeat the browser tests against the last build, run `npx playwright test -c playground/playwright.config.ts`.
 
 | Path | Purpose |
 | --- | --- |
@@ -198,5 +240,6 @@ npm run check   # package build, types, lint, tests and playground build
 | `src/index.ts` | Public API |
 | `theme.css` | CSS variables and their Tailwind utilities |
 | `playground/` | Next.js app to look at components while developing, not part of the package |
+| `playground/e2e/` | Playwright tests for keyboard interaction and responsive layouts |
 
 Rules for components and the folder structure are in [CONTRIBUTING.md](CONTRIBUTING.md).
