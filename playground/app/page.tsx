@@ -81,6 +81,11 @@ export default function Home() {
               Alert
             </Link>
           </li>
+          <li>
+            <Link href="/divider" className="text-primary-text hover:underline">
+              Divider
+            </Link>
+          </li>
         </ul>
       </nav>
 

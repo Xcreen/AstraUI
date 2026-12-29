@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Spinner](#spinner), [Alert](#alert).
+[Spinner](#spinner), [Alert](#alert), [Divider](#divider).
 
 ## Use it in a Next.js project
 
@@ -268,6 +268,31 @@ Background and border follow the text color, so `className="text-teal-800"` chan
 All other props and the `ref` go to the `<div>`. When an alert appears, screen readers announce `warn` and `danger`
 immediately (`role="alert"`) and everything else when they are idle (`role="status"`). For a hint that is always on the
 page, set `role="note"`. The icon has no text, so the message itself must say what happened.
+
+## Divider
+
+A line between two sections, with a label if you like:
+
+```tsx
+<Divider />
+<Divider>or</Divider>
+<div className="flex gap-3">
+  Left <Divider orientation="vertical" /> Right
+</div>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `orientation` | `horizontal`, `vertical` | `horizontal` |
+| `children` | label in the middle of the line | line only |
+| `className` | your own classes, see below | |
+
+A vertical divider is as high as the flex or grid row it is in. The divider has no margin, set the distance with `gap` on
+the container or with `className="my-4"`. Classes such as `border-dashed` and `border-amber-300` change the line,
+`before:hidden` moves the label to the start.
+
+All other props and the `ref` go to the `<div>`. Without a label it has `role="separator"`. With one it does not, because
+screen readers would then skip the text.
 
 ## Your own classes
 
