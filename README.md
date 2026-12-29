@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Spinner](#spinner), [Alert](#alert), [Divider](#divider), [Card](#card).
+[Spinner](#spinner), [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover).
 
 ## Use it in a Next.js project
 
@@ -314,6 +314,36 @@ Groups a heading, content and actions:
 All other props and the `ref` go to the `<div>`. Only the native `title` is not available. Cards of the same height in a
 grid have their actions at the bottom. Padding and spacing of all cards are `--astra-content-padding` and
 `--astra-content-gap`.
+
+## Popover
+
+A box next to its trigger, for example for filters or details. The button opens it through its `id`, without any state:
+
+```tsx
+<Button popoverTarget="filter">Filter</Button>
+<Popover id="filter" aria-label="Filter">
+  <Checkbox>Only open tickets</Checkbox>
+  <Button popoverTarget="filter" popoverTargetAction="hide">Done</Button>
+</Popover>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `id` | the same as `popoverTarget` of the button, required | |
+| `placement` | `top`, `bottom`, `left`, `right` | `bottom` |
+| `className` | your own classes, see below | |
+
+If there is not enough space on that side, it opens on the opposite one. Escape and a click outside close it, and the
+focus goes back to the button. Tab moves from the button into the popover. To start on a field in it, focus that field in
+`onToggle`.
+
+All other props and the `ref` go to the `<div popover>`. `ref.current.hidePopover()` closes it from code, `onToggle` tells
+you when it opens or closes. React also calls `onToggle` for popovers inside it, so compare `event.target` with
+`event.currentTarget` if there are any.
+
+It needs no portal: the browser shows it above everything else, also in an open `<dialog>`. There, Escape closes the
+popover first and the dialog the next time. Render it inside the dialog, everything outside is blocked. The position needs
+Chrome 133, Firefox 147 or Safari 26.
 
 ## Your own classes
 

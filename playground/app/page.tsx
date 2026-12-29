@@ -91,6 +91,11 @@ export default function Home() {
               Card
             </Link>
           </li>
+          <li>
+            <Link href="/popover" className="text-primary-text hover:underline">
+              Popover
+            </Link>
+          </li>
         </ul>
       </nav>
 

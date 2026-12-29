@@ -194,6 +194,10 @@
     /* Content areas such as cards */
     --astra-content-padding: 1.25rem;
     --astra-content-gap: 0.75rem;
+
+    /* Overlays: popovers, menus, lists */
+    --astra-overlay-gap: 0.25rem;
+    --astra-overlay-padding: 0.75rem;
   }
 
   .dark {
