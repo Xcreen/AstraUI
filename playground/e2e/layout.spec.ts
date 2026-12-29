@@ -10,6 +10,7 @@ const routes = [
   "/accordion",
   "/tabs",
   "/toolbar",
+  "/breadcrumb",
 ];
 
 for (const route of routes) {

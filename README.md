@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Disclosure](#disclosure), [Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar).
+[Disclosure](#disclosure), [Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb).
 
 ## Use it in a Next.js project
 
@@ -317,6 +317,29 @@ also between those in a group. Text fields, radio buttons and selects need the a
 goes on to the next tool.
 
 Give the toolbar an `aria-label`. All props, such as `className` and the `ref`, go to the `<div role="toolbar">`.
+
+## Breadcrumb
+
+Shows the path to the current page:
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbItem as={Link} href="/">Home</BreadcrumbItem>
+  <BreadcrumbItem as={Link} href="/shop">Shop</BreadcrumbItem>
+  <BreadcrumbItem>Sneakers</BreadcrumbItem>
+</Breadcrumb>
+```
+
+| Prop of `BreadcrumbItem` | Values | Without it |
+| --- | --- | --- |
+| `href` | address of the level | the item is the current page |
+| `as` | the Next.js `Link` or another link component | `"a"` |
+| `className` | your own classes, see below | |
+
+All other props go to the link, or to the `<span>` of the current page. For a level in between that has no page of its
+own, leave out the `href` and set `aria-current={undefined}`.
+
+The props of `Breadcrumb` go to the `<nav>`. Screen readers call it "Breadcrumb", change that with `aria-label`.
 
 ## Your own classes
 
