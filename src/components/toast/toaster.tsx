@@ -12,11 +12,11 @@ const defaultDuration = 5000;
 const noToasts: QueuedToast[] = [];
 
 const area =
-  "astra:inset-auto astra:right-overlay astra:bottom-overlay astra:flex astra:w-(--astra-toast-width) astra:max-w-[calc(100%-2*var(--astra-overlay-padding))] " +
-  "astra:flex-col astra:gap-overlay-gap astra:overflow-visible astra:bg-transparent";
+  "astra:inset-auto astra:right-(--astra-toast-inset) astra:bottom-(--astra-toast-inset) astra:flex astra:w-(--astra-toast-width) astra:max-w-[calc(100%-2*var(--astra-toast-inset))] " +
+  "astra:flex-col astra:gap-(--astra-toast-gap) astra:overflow-visible astra:bg-transparent";
 
 const message =
-  "astra:flex astra:items-start astra:justify-between astra:gap-overlay-gap astra:rounded-content astra:border astra:bg-content astra:p-overlay-gap " +
+  "astra:flex astra:items-start astra:justify-between astra:gap-(--astra-toast-gap) astra:rounded-content astra:border astra:bg-content astra:p-(--astra-toast-gap) " +
   "astra:text-body-sm astra:text-content-text astra:shadow-raised astra:transition-opacity astra:starting:opacity-0";
 
 const colors = {

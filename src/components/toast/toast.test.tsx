@@ -96,7 +96,7 @@ test("stays with an infinite duration until its own function removes it", () => 
 test("adds className to its own classes, which are all in the layer that className wins against", async () => {
   const { rerender } = render(<Toaster className="top-5" />);
   expect(area().classList.contains("top-5")).toBe(true);
-  expect(area().classList.contains("astra:bottom-overlay")).toBe(true);
+  expect(area().classList.contains("astra:bottom-(--astra-toast-inset)")).toBe(true);
 
   rerender(<Toaster />);
   for (const severity of [undefined, "secondary", "success", "info", "warn", "danger", "contrast"] as const) {
