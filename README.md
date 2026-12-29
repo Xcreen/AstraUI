@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Dialog](#dialog).
+[Dialog](#dialog), [Drawer](#drawer).
 
 ## Use it in a Next.js project
 
@@ -263,6 +263,25 @@ An open native popover inside the dialog closes first on Escape. If something of
 `document.body`, they would be behind it.
 
 For another width use `className="w-160"`, for another backdrop `className="backdrop:bg-black/20"`.
+
+## Drawer
+
+A panel that slides in from the side, with the focus, Escape and scrolling behavior of the [Dialog](#dialog):
+
+```tsx
+<Button onClick={() => setOpen(true)}>Filter</Button>
+<Drawer open={open} onOpenChange={setOpen} position="right" title="Filter">
+  <Checkbox>In stock</Checkbox>
+</Drawer>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `position` | `left`, `right`: side of the screen | `left` |
+| `closedby` | `closerequest`: a click outside does not close it | a click outside closes it, in browsers that support this native attribute |
+| `open`, `onOpenChange`, `title`, `closeLabel`, `className` | as for [Dialog](#dialog) | |
+
+On small screens a strip of the page stays visible next to it. For another width use `className="w-96"`.
 
 ## Your own classes
 
