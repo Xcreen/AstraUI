@@ -81,6 +81,11 @@ export default function Home() {
               ListBox
             </Link>
           </li>
+          <li>
+            <Link href="/select" className="text-primary-text hover:underline">
+              Select
+            </Link>
+          </li>
         </ul>
       </nav>
 
