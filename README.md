@@ -2,8 +2,9 @@
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
-[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Dialog](#dialog).
+[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label), [Spinner](#spinner),
+[Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [Disclosure](#disclosure),
+[Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Dialog](#dialog).
 
 ## Use it in a Next.js project
 
@@ -226,6 +227,264 @@ follows its state, without props of its own:
 
 With another element in between, only the connection through `htmlFor` works. To hide the asterisk, use
 `className="after:content-none"`. All props, such as `className` and the `ref`, go to the `<label>`.
+
+## Spinner
+
+Shows that something is loading:
+
+```tsx
+<Spinner />
+<Spinner size="large" severity="secondary" label="Loading orders" />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `label` | text for screen readers, not visible | `"Loading"` |
+| `severity` | as for [Button](#button) | primary color |
+| `size` | `small`, `large` | normal size |
+| `className` | your own classes, see below, for example `size-10` | |
+
+All other props and the `ref` go to the `<span role="status">`. If the text next to the spinner already says that
+something is loading, hide the spinner from screen readers with `aria-hidden`. For a button, use its `loading` prop.
+
+## Alert
+
+A message in the page, for example after saving:
+
+```tsx
+<Alert severity="success">Your changes are saved.</Alert>
+<Alert severity="danger">
+  <strong>Payment failed.</strong> Check your card number.
+</Alert>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `severity` | as for [Button](#button), sets color and icon | primary color |
+| `icon` | your own SVG icon, `null` for none | icon of the severity |
+| `className` | your own classes, see below | |
+
+Background and border follow the text color, so `className="text-teal-800"` changes all three.
+
+All other props and the `ref` go to the `<div>`. When an alert appears, screen readers announce `warn` and `danger`
+immediately (`role="alert"`) and everything else when they are idle (`role="status"`). For a hint that is always on the
+page, set `role="note"`. The icon has no text, so the message itself must say what happened.
+
+## Divider
+
+A line between two sections, with a label if you like:
+
+```tsx
+<Divider />
+<Divider>or</Divider>
+<div className="flex gap-3">
+  Left <Divider orientation="vertical" /> Right
+</div>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `orientation` | `horizontal`, `vertical` | `horizontal` |
+| `children` | label in the middle of the line | line only |
+| `className` | your own classes, see below | |
+
+A vertical divider is as high as the flex or grid row it is in. The divider has no margin, set the distance with `gap` on
+the container or with `className="my-4"`. Classes such as `border-dashed` and `border-amber-300` change the line,
+`before:hidden` moves the label to the start.
+
+All other props and the `ref` go to the `<div>`. Without a label it has `role="separator"`. With one it does not, because
+screen readers would then skip the text.
+
+## Card
+
+Groups a heading, content and actions:
+
+```tsx
+<Card title="Free plan" headingLevel={3} actions={<Button>Upgrade</Button>}>
+  Up to three projects.
+</Card>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `title` | heading of the card | no heading |
+| `headingLevel` | `1` to `6`: level in the outline of the page, the look stays the same | `2` |
+| `actions` | buttons or links in a row below the content | no row |
+| `className` | your own classes, see below, for example `shadow-raised` | |
+
+All other props and the `ref` go to the `<div>`. Only the native `title` is not available. Cards of the same height in a
+grid have their actions at the bottom. Padding and spacing of all cards are `--astra-content-padding` and
+`--astra-content-gap`.
+
+## Popover
+
+A box next to its trigger, for example for filters or details. The button opens it through its `id`, without any state:
+
+```tsx
+<Button popoverTarget="filter">Filter</Button>
+<Popover id="filter" aria-label="Filter">
+  <Checkbox>Only open tickets</Checkbox>
+  <Button popoverTarget="filter" popoverTargetAction="hide">Done</Button>
+</Popover>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `id` | the same as `popoverTarget` of the button, required | |
+| `placement` | `top`, `bottom`, `left`, `right` | `bottom` |
+| `className` | your own classes, see below | |
+
+If there is not enough space on that side, it opens on the opposite one. Escape and a click outside close it, and the
+focus goes back to the button. Tab moves from the button into the popover. To start on a field in it, focus that field in
+`onToggle`.
+
+All other props and the `ref` go to the `<div popover>`. `ref.current.hidePopover()` closes it from code, `onToggle` tells
+you when it opens or closes. React also calls `onToggle` for popovers inside it, so compare `event.target` with
+`event.currentTarget` if there are any.
+
+It needs no portal: the browser shows it above everything else, also in an open `<dialog>`. There, Escape closes the
+popover first and the dialog the next time. Render it inside the dialog, everything outside is blocked. The position needs
+Chrome 133, Firefox 147 or Safari 26.
+
+## Disclosure
+
+A section that opens and closes with a click on its title:
+
+```tsx
+<Disclosure title="Shipping">Two to three working days.</Disclosure>
+<Disclosure title={<h3>Payment</h3>} defaultOpen>Card or invoice.</Disclosure>
+<Disclosure title="Details" open={open} onOpenChange={setOpen}>3 items</Disclosure>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `title` | text or elements, required | |
+| `open` | boolean, if you keep the state yourself | the section keeps the state |
+| `defaultOpen` | boolean: open at the start | closed |
+| `onOpenChange` | function that gets the new state | |
+| `className` | your own classes, see below | |
+
+It is a native `<details>` element, and all other props go to it. So it works before JavaScript has loaded, and browsers
+that support it open the section when their page search finds text inside. Without a click, `onOpenChange` reports
+that too. Do not put buttons or links in the title, they would compete with opening the section.
+
+## Accordion
+
+Joins several [Disclosure](#disclosure) sections. Opening one closes the other:
+
+```tsx
+<Accordion>
+  <Disclosure title="Shipping" defaultOpen>Two to three working days.</Disclosure>
+  <Disclosure title="Returns">Within 30 days.</Disclosure>
+</Accordion>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `multiple` | boolean: several sections can be open at once | one at a time |
+| `className` | your own classes, see below | |
+
+All other props go to the `<div>`. Each section keeps its own `open`, `defaultOpen` and `onOpenChange`. A section that
+closes because another one opens reports that through its `onOpenChange` too.
+
+## Tabs
+
+Switches between panels that share the same place:
+
+```tsx
+<Tabs defaultValue="profile">
+  <TabList aria-label="Settings">
+    <Tab value="profile">Profile</Tab>
+    <Tab value="billing">Billing</Tab>
+  </TabList>
+  <TabPanel value="profile">Name and picture</TabPanel>
+  <TabPanel value="billing">Invoices</TabPanel>
+</Tabs>
+```
+
+| Prop of `Tabs` | Values | Without it |
+| --- | --- | --- |
+| `value` | string, if you keep the state yourself | the component keeps the state |
+| `defaultValue` | string: tab selected at the start | needs a `value` |
+| `onValueChange` | function that gets the new `value` | |
+
+`Tab` and `TabPanel` belong together when their `value` is the same. The selected `value` must be one of the tabs,
+otherwise the keyboard cannot reach them. A `Tab` can be `disabled`, except while it is selected.
+
+The left and right arrow keys, Home and End select a tab, the Tab key goes on to its panel. Give the `TabList` an
+`aria-label`. If the tabs do not fit, the list scrolls.
+
+Hidden panels stay on the page, so inputs in them keep their text. All four parts accept `className` and the props of
+their element.
+
+## Toolbar
+
+Puts different tools in one bar:
+
+```tsx
+<Toolbar aria-label="Text">
+  <ToggleButtonGroup multiple aria-label="Format">
+    <ToggleButton value="bold">Bold</ToggleButton>
+    <ToggleButton value="italic">Italic</ToggleButton>
+  </ToggleButtonGroup>
+  <Button variant="text">Undo</Button>
+</Toolbar>
+```
+
+The Tab key stops at the toolbar only once. Inside, the left and right arrow keys, Home and End move between the tools,
+also between those in a group. Text fields, radio buttons and selects need the arrow keys themselves. From there, the Tab key
+goes on to the next tool.
+
+Give the toolbar an `aria-label`. All props, such as `className` and the `ref`, go to the `<div role="toolbar">`.
+
+## Breadcrumb
+
+Shows the path to the current page:
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbItem as={Link} href="/">Home</BreadcrumbItem>
+  <BreadcrumbItem as={Link} href="/shop">Shop</BreadcrumbItem>
+  <BreadcrumbItem>Sneakers</BreadcrumbItem>
+</Breadcrumb>
+```
+
+| Prop of `BreadcrumbItem` | Values | Without it |
+| --- | --- | --- |
+| `href` | address of the level | the item is the current page |
+| `as` | the Next.js `Link` or another link component | `"a"` |
+| `className` | your own classes, see below | |
+
+All other props go to the link, or to the `<span>` of the current page. For a level in between that has no page of its
+own, leave out the `href` and set `aria-current={undefined}`.
+
+The props of `Breadcrumb` go to the `<nav>`. Screen readers call it "Breadcrumb", change that with `aria-label`.
+
+## Pagination
+
+Page numbers with arrows to the previous and the next page:
+
+```tsx
+<Pagination page={page} pageCount={20} onPageChange={setPage} />
+<Pagination page={page} pageCount={20} getHref={(page) => `/orders?page=${page}`} as={Link} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `page` | number of the current page, starting at 1, required | |
+| `pageCount` | how many pages there are, required | |
+| `onPageChange` | function that gets the number of the chosen page | needs `getHref` |
+| `getHref` | function that returns the address of a page | needs `onPageChange` |
+| `as` | with `getHref`: the Next.js `Link` or another link component | `"a"` |
+| `size` | `small`, `large` | normal size |
+| `previousLabel`, `nextLabel` | names of the arrows for screen readers | "Previous page", "Next page" |
+| `className` | your own classes, see below | |
+
+The current page is always yours to keep, in a state or in the address. With `getHref` the pages are links, so in a
+Server Component you can read the page from the address and load only its data.
+
+From 8 pages on, gaps take the place of the pages far from the current one. All other props go to the `<nav>`. Screen
+readers call it "Pagination", change that with `aria-label`.
 
 ## Dialog
 

@@ -188,6 +188,19 @@
     --astra-control-leading: 1.5;
     --astra-control-weight: 500;
 
+    /* Spinner sizes */
+    --astra-spinner-sm: 1rem;
+    --astra-spinner: 1.5rem;
+    --astra-spinner-lg: 2rem;
+
+    /* Content areas such as cards */
+    --astra-content-padding: 1.25rem;
+    --astra-content-gap: 0.75rem;
+
+    /* Overlays: popovers, menus, lists */
+    --astra-overlay-gap: 0.25rem;
+    --astra-overlay-padding: 0.75rem;
+
     /* Dialogs and drawers */
     --astra-dialog-padding: 1.25rem;
     --astra-dialog-gap: 0.75rem;
@@ -424,4 +437,11 @@
   --spacing-control-icon: var(--astra-control-icon);
   --leading-control: var(--astra-control-leading);
   --font-weight-control: var(--astra-control-weight);
+
+  --spacing-spinner-sm: var(--astra-spinner-sm);
+  --spacing-spinner: var(--astra-spinner);
+  --spacing-spinner-lg: var(--astra-spinner-lg);
+
+  --spacing-content-padding: var(--astra-content-padding);
+  --spacing-content-gap: var(--astra-content-gap);
 }
