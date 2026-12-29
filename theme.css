@@ -192,6 +192,7 @@
     --astra-overlay-padding: 1.25rem;
     --astra-overlay-gap: 0.75rem;
     --astra-dialog-width: 32rem;
+    --astra-toast-width: 22rem;
   }
 
   .dark {

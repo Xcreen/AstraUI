@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Dialog](#dialog).
+[Dialog](#dialog), [Toast](#toast).
 
 ## Use it in a Next.js project
 
@@ -263,6 +263,45 @@ An open native popover inside the dialog closes first on Escape. If something of
 `document.body`, they would be behind it.
 
 For another width use `className="w-160"`, for another backdrop `className="backdrop:bg-black/20"`.
+
+## Toast
+
+Short messages in the corner of the screen. Put one `Toaster` into the page, best in `app/layout.tsx`:
+
+```tsx
+<body>
+  {children}
+  <Toaster />
+</body>
+```
+
+Then call `toast` from any event handler or effect in a Client Component:
+
+```tsx
+toast({ title: "Saved", severity: "success" });
+```
+
+| Option | Values | Without it |
+| --- | --- | --- |
+| `title` | text, required | |
+| `description` | more text or elements such as a button below the title | |
+| `severity` | as for [Button](#button) | primary color |
+| `duration` | milliseconds until the message hides itself, `Infinity`: it stays until the user closes it | `5000` |
+
+`toast` returns a function that removes the message, for example for an "Undo" button inside it.
+
+At most three messages are visible, the others wait until there is room. Their time only starts then. It stops while
+the mouse is over the messages or one of them has the keyboard focus. While a modal dialog is open, the messages move into
+it, because nothing outside it can be used. They then start their time again.
+
+| Prop of `Toaster` | Values | Without it |
+| --- | --- | --- |
+| `aria-label` | name of the area for screen readers | `Notifications` |
+| `closeLabel` | name of the close buttons for screen readers | `Close` |
+| `className` | your own classes, for example `top-5 bottom-auto` for the upper corner | |
+
+Screen readers announce messages without moving the focus. Do not put anything into a message that hides itself that
+people can only do there.
 
 ## Your own classes
 
