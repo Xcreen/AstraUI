@@ -6,4 +6,5 @@ export * from "./components/toggle-button-group/index.ts";
 export * from "./components/checkbox/index.ts";
 export * from "./components/input/index.ts";
 export * from "./components/label/index.ts";
+export * from "./components/popover/index.ts";
 export type * from "./types/index.ts";

@@ -2,7 +2,8 @@
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
-[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label).
+[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
+[Popover](#popover).
 
 ## Use it in a Next.js project
 
@@ -225,6 +226,36 @@ follows its state, without props of its own:
 
 With another element in between, only the connection through `htmlFor` works. To hide the asterisk, use
 `className="after:content-none"`. All props, such as `className` and the `ref`, go to the `<label>`.
+
+## Popover
+
+A box next to its trigger, for example for filters or details. The button opens it through its `id`, without any state:
+
+```tsx
+<Button popoverTarget="filter">Filter</Button>
+<Popover id="filter" aria-label="Filter">
+  <Checkbox>Only open tickets</Checkbox>
+  <Button popoverTarget="filter" popoverTargetAction="hide">Done</Button>
+</Popover>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `id` | the same as `popoverTarget` of the button, required | |
+| `placement` | `top`, `bottom`, `left`, `right` | `bottom` |
+| `className` | your own classes, see below | |
+
+If there is not enough space on that side, it opens on the opposite one. Escape and a click outside close it, and the
+focus goes back to the button. Tab moves from the button into the popover. To start on a field in it, focus that field in
+`onToggle`.
+
+All other props and the `ref` go to the `<div popover>`. `ref.current.hidePopover()` closes it from code, `onToggle` tells
+you when it opens or closes. React also calls `onToggle` for popovers inside it, so compare `event.target` with
+`event.currentTarget` if there are any.
+
+It needs no portal: the browser shows it above everything else, also in an open `<dialog>`. There, Escape closes the
+popover first and the dialog the next time. Render it inside the dialog, everything outside is blocked. The position needs
+Chrome 133, Firefox 147 or Safari 26.
 
 ## Your own classes
 

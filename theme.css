@@ -185,6 +185,10 @@
     --astra-control-icon: 1em;
     --astra-control-leading: 1.5;
     --astra-control-weight: 500;
+
+    /* Overlays: popovers, menus, lists */
+    --astra-overlay-gap: 0.25rem;
+    --astra-overlay-padding: 0.75rem;
   }
 
   .dark {
