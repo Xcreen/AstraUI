@@ -71,6 +71,11 @@ export default function Home() {
               Label
             </Link>
           </li>
+          <li>
+            <Link href="/spinner" className="text-primary-text hover:underline">
+              Spinner
+            </Link>
+          </li>
         </ul>
       </nav>
 
