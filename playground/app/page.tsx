@@ -116,6 +116,11 @@ export default function Home() {
               Toolbar
             </Link>
           </li>
+          <li>
+            <Link href="/breadcrumb" className="text-primary-text hover:underline">
+              Breadcrumb
+            </Link>
+          </li>
         </ul>
       </nav>
 
