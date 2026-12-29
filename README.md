@@ -2,7 +2,8 @@
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
-[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label).
+[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
+[Spinner](#spinner).
 
 ## Use it in a Next.js project
 
@@ -225,6 +226,25 @@ follows its state, without props of its own:
 
 With another element in between, only the connection through `htmlFor` works. To hide the asterisk, use
 `className="after:content-none"`. All props, such as `className` and the `ref`, go to the `<label>`.
+
+## Spinner
+
+Shows that something is loading:
+
+```tsx
+<Spinner />
+<Spinner size="large" severity="secondary" label="Loading orders" />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `label` | text for screen readers, not visible | `"Loading"` |
+| `severity` | as for [Button](#button) | primary color |
+| `size` | `small`, `large` | normal size |
+| `className` | your own classes, see below, for example `size-10` | |
+
+All other props and the `ref` go to the `<span role="status">`. If the text next to the spinner already says that
+something is loading, hide the spinner from screen readers with `aria-hidden`. For a button, use its `loading` prop.
 
 ## Your own classes
 
