@@ -71,6 +71,11 @@ export default function Home() {
               Label
             </Link>
           </li>
+          <li>
+            <Link href="/table" className="text-primary-text hover:underline">
+              Table
+            </Link>
+          </li>
         </ul>
       </nav>
 
