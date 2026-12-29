@@ -2,8 +2,8 @@
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
-[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Spinner](#spinner), [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover).
+[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label), [Spinner](#spinner),
+[Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [Disclosure](#disclosure).
 
 ## Use it in a Next.js project
 
@@ -344,6 +344,28 @@ you when it opens or closes. React also calls `onToggle` for popovers inside it,
 It needs no portal: the browser shows it above everything else, also in an open `<dialog>`. There, Escape closes the
 popover first and the dialog the next time. Render it inside the dialog, everything outside is blocked. The position needs
 Chrome 133, Firefox 147 or Safari 26.
+
+## Disclosure
+
+A section that opens and closes with a click on its title:
+
+```tsx
+<Disclosure title="Shipping">Two to three working days.</Disclosure>
+<Disclosure title={<h3>Payment</h3>} defaultOpen>Card or invoice.</Disclosure>
+<Disclosure title="Details" open={open} onOpenChange={setOpen}>3 items</Disclosure>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `title` | text or elements, required | |
+| `open` | boolean, if you keep the state yourself | the section keeps the state |
+| `defaultOpen` | boolean: open at the start | closed |
+| `onOpenChange` | function that gets the new state | |
+| `className` | your own classes, see below | |
+
+It is a native `<details>` element, and all other props go to it. So it works before JavaScript has loaded, and browsers
+that support it open the section when their page search finds text inside. Without a click, `onOpenChange` reports
+that too. Do not put buttons or links in the title, they would compete with opening the section.
 
 ## Your own classes
 
