@@ -77,6 +77,11 @@ export default function Home() {
             </Link>
           </li>
           <li>
+            <Link href="/drawer" className="text-primary-text hover:underline">
+              Drawer
+            </Link>
+          </li>
+          <li>
             <Link href="/toast" className="text-primary-text hover:underline">
               Toast
             </Link>

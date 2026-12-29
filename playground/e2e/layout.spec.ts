@@ -1,6 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-for (const route of ["/button-group", "/toggle-button", "/toggle-button-group", "/input", "/label", "/dialog", "/toast"]) {
+for (const route of [
+  "/button-group",
+  "/toggle-button",
+  "/toggle-button-group",
+  "/input",
+  "/label",
+  "/dialog",
+  "/drawer",
+  "/toast",
+]) {
   test(`${route} fits narrow screens without horizontal scrolling`, async ({ page }) => {
     await page.goto(route);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
