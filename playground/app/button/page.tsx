@@ -1,7 +1,7 @@
 import { Button } from "astraui";
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Example } from "../example";
 import { ThemeToggle } from "../theme-toggle";
 import { LoadingDemo } from "./loading-demo";
 
@@ -14,15 +14,6 @@ function Check() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} aria-hidden>
       <path d="m5 13 4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
-  );
-}
-
-function Example({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section>
-      <h2 className="mb-3 text-heading-5">{title}</h2>
-      <div className="flex flex-wrap items-center gap-3">{children}</div>
-    </section>
   );
 }
 

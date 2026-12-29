@@ -1,10 +1,7 @@
-/// <reference types="vite/client" />
 import { fireEvent, render, screen } from "@testing-library/react";
-import { compile } from "tailwindcss";
-import tailwindTheme from "tailwindcss/theme.css?raw";
 import { expect, test, vi } from "vitest";
-import astraTheme from "../../../theme.css?raw";
 import type { Severity, Size } from "../../types/index.ts";
+import { expectOwnClasses } from "../../utils/own-classes.test.helper.ts";
 import { Button, type ButtonVariant } from "./index.ts";
 
 const variants: (ButtonVariant | undefined)[] = [undefined, "outlined", "text", "link"];
@@ -112,14 +109,6 @@ test("every class of its own exists and is in the layer that className wins agai
       for (const size of sizes)
         for (const on of [true, false])
           render(<Button variant={variant} severity={severity} size={size} raised={on} rounded={on} iconOnly={on} loading={on} />);
-  const classes = new Set(screen.getAllByRole("button").flatMap((button) => [button, ...button.querySelectorAll("svg")].flatMap((element) => [...element.classList])));
 
-  const tailwind = await compile(`${tailwindTheme}\n${astraTheme}\n@tailwind utilities;`);
-  let css = tailwind.build([]);
-  for (const name of classes) {
-    expect(name).toMatch(/^astra:/);
-    const next = tailwind.build([name]);
-    expect(next, `${name} generates no CSS`).not.toBe(css);
-    css = next;
-  }
+  await expectOwnClasses(screen.getAllByRole("button").flatMap((button) => [button, ...button.querySelectorAll("svg")]));
 });

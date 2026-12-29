@@ -1,7 +1,7 @@
 # AstraUI
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
-Components so far: [Button](#button).
+Components so far: [Button](#button), [ButtonGroup](#buttongroup).
 
 ## Use it in a Next.js project
 
@@ -55,6 +55,33 @@ that in `onSubmit` if a second submit would do harm:
 ```tsx
 <Button loading={saving} onClick={save}><SaveIcon />Save</Button>
 ```
+
+## ButtonGroup
+
+Joins buttons into one block with shared corners and a line between them:
+
+```tsx
+<ButtonGroup aria-label="Document" severity="secondary" size="small">
+  <Button>Save</Button>
+  <Button>Copy</Button>
+  <Button severity="danger">Delete</Button>
+</ButtonGroup>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `orientation` | `horizontal`, `vertical` | `horizontal` |
+| `fluid` | boolean: full width of the container | width follows the buttons |
+| `variant`, `severity`, `size`, `raised`, `rounded`, `disabled` | as for [Button](#button), apply to all buttons in the group | each button decides |
+| `className` | your own classes, see below | |
+
+A button's own props win over the group's, so `disabled={false}` keeps one button usable in a disabled group. The group
+only hands its props to a `Button` that is a direct child, not to one inside a fragment or your own component, and
+`disabled` does not reach links.
+
+All other props go to the `<div role="group">`. Give it an `aria-label`, so that screen readers can name the group.
+To remove the lines between the buttons, use `className="*:border-transparent"` (not for outlined buttons, it also
+removes their outer border).
 
 ## Your own classes
 
