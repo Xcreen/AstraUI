@@ -7,7 +7,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip), [Disclosure](#disclosure), [Accordion](#accordion),
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
 [Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar),
-[Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description).
+[Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description), [FieldError](#fielderror).
 
 ## Use it in a Next.js project
 
@@ -898,6 +898,19 @@ Help text for a field. Connect both with `aria-describedby`, so that screen read
 ```
 
 All props, such as `className` and the `ref`, go to the `<div>`. A [Checkbox](#checkbox) has its own `description`.
+
+## FieldError
+
+Error message for a field or a group. Connect both with `aria-describedby`, so that screen readers announce the text
+too:
+
+```tsx
+<Input id="email" aria-label="Email" invalid={Boolean(error)} aria-describedby="email-error" />
+<FieldError id="email-error">{error}</FieldError>
+```
+
+It renders nothing while there is no message, so `error` can stay empty. To have screen readers announce a message as
+soon as it appears, add `role="alert"`. All props, such as `className` and the `ref`, go to the `<div>`.
 
 ## Your own classes
 
