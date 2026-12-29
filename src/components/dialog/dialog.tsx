@@ -6,7 +6,7 @@ import type { DialogProps } from "./dialog.types.ts";
 import { lockScroll } from "./scroll-lock.ts";
 
 const base =
-  "astra:m-auto astra:w-(--astra-dialog-width) astra:rounded-content astra:border astra:border-content-border astra:bg-content astra:p-overlay " +
+  "astra:m-auto astra:w-(--astra-dialog-width) astra:rounded-content astra:border astra:border-content-border astra:bg-content astra:p-(--astra-dialog-padding) " +
   "astra:text-body astra:text-content-text astra:shadow-raised astra:backdrop:bg-backdrop " +
   "astra:transition-opacity astra:starting:opacity-0 " +
   "astra:focus-visible:outline-(length:--astra-focus-ring-width) astra:focus-visible:outline-offset-(--astra-focus-ring-offset) astra:focus-visible:outline-focus-ring";
@@ -86,7 +86,7 @@ function OpenDialog({
       {/* An empty dialog takes the focus itself. The content comes after that, so that autoFocus can move it. */}
       {shown && (
         <>
-          <div className="astra:mb-overlay-gap astra:flex astra:items-center astra:justify-between astra:gap-overlay-gap">
+          <div className="astra:mb-(--astra-dialog-gap) astra:flex astra:items-center astra:justify-between astra:gap-(--astra-dialog-gap)">
             {title && (
               <h2 id={titleId} className="astra:min-w-0 astra:text-heading-4 astra:wrap-break-word">
                 {title}
