@@ -206,6 +206,11 @@ export default function Home() {
               FieldError
             </Link>
           </li>
+          <li>
+            <Link href="/text-field" className="text-primary-text hover:underline">
+              TextField
+            </Link>
+          </li>
         </ul>
       </nav>
 
