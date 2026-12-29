@@ -38,4 +38,6 @@ export * from "./components/text-area/index.ts";
 export * from "./components/input-group/index.ts";
 export * from "./components/fieldset/index.ts";
 export * from "./components/checkbox-group/index.ts";
+export * from "./components/radio/index.ts";
+export * from "./components/radio-group/index.ts";
 export type * from "./types/index.ts";
