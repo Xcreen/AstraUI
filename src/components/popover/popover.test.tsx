@@ -31,7 +31,8 @@ test("returns the focus to the button that opened it, but only if the focus is s
     <>
       <Button popoverTarget="filter">First</Button>
       <Button popoverTarget="filter">Second</Button>
-      <Popover id="filter" aria-label="Filter" onBeforeToggle={onBeforeToggle}>
+      {/* Displayed, because nothing in a closed popover can take the focus. */}
+      <Popover id="filter" aria-label="Filter" onBeforeToggle={onBeforeToggle} style={{ display: "block" }}>
         <Button>Inside</Button>
       </Popover>
       <Button>Outside</Button>
@@ -43,6 +44,7 @@ test("returns the focus to the button that opened it, but only if the focus is s
   button("Second").focus();
   beforeToggle(popover, "open");
   button("Inside").focus();
+  expect(document.activeElement).toBe(button("Inside"));
   beforeToggle(popover, "closed");
   expect(document.activeElement).toBe(button("Second"));
   expect(onBeforeToggle).toHaveBeenCalledTimes(2);
