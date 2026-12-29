@@ -35,4 +35,5 @@ export * from "./components/description/index.ts";
 export * from "./components/field-error/index.ts";
 export * from "./components/text-field/index.ts";
 export * from "./components/text-area/index.ts";
+export * from "./components/input-group/index.ts";
 export type * from "./types/index.ts";

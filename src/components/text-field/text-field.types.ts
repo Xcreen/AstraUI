@@ -2,7 +2,7 @@ import type { ComponentProps, CSSProperties, ElementType, ReactNode } from "reac
 import type { Input } from "../input/index.ts";
 
 type TextFieldOwnProps<T> = {
-  /** Component to use as the input, for example `TextArea`. Defaults to `Input`. */
+  /** Component to use as the input, for example `TextArea`, `InputGroup` or `Select`. Defaults to `Input`. */
   as?: T;
   /** Name of the field above the input. Without one, the field needs an `aria-label`. */
   label?: ReactNode;

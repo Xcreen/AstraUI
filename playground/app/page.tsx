@@ -216,6 +216,11 @@ export default function Home() {
               TextArea
             </Link>
           </li>
+          <li>
+            <Link href="/input-group" className="text-primary-text hover:underline">
+              InputGroup
+            </Link>
+          </li>
         </ul>
       </nav>
 

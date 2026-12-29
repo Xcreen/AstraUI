@@ -8,7 +8,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
 [Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar),
 [Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description), [FieldError](#fielderror),
-[TextField](#textfield), [TextArea](#textarea).
+[TextField](#textfield), [TextArea](#textarea), [InputGroup](#inputgroup).
 
 ## Use it in a Next.js project
 
@@ -220,8 +220,8 @@ Names an [Input](#input). A click on it focuses the input:
 </div>
 ```
 
-`htmlFor` and the `id` of the input must be the same. If the input is the next element after the label, the label also
-follows its state, without props of its own:
+`htmlFor` and the `id` of the input must be the same. If the input or its [InputGroup](#inputgroup) is the next element
+after the label, the label also follows its state, without props of its own:
 
 | Input | Label |
 | --- | --- |
@@ -229,7 +229,7 @@ follows its state, without props of its own:
 | `invalid` | error color |
 | `disabled` | faded like the input |
 
-With another element in between, only the connection through `htmlFor` works. To hide the asterisk, use
+With any other element in between, only the connection through `htmlFor` works. To hide the asterisk, use
 `className="after:content-none"`. All props, such as `className` and the `ref`, go to the `<label>`.
 
 ## Spinner
@@ -924,7 +924,7 @@ for screen readers:
 
 | Prop | Values | Without it |
 | --- | --- | --- |
-| `as` | the component to use as the input, for example [TextArea](#textarea) | `Input` |
+| `as` | the component to use as the input, [TextArea](#textarea), [InputGroup](#inputgroup), [Select](#select) or [ComboBox](#combobox) | `Input` |
 | `label` | name above the input | needs an `aria-label` |
 | `description` | help text below the input | no help text |
 | `error` | error message below the input, also marks the input as wrong | no message |
@@ -952,6 +952,27 @@ to the `<textarea>`, for example `rows`, `name` and `required`. As the input of 
 label, a help text and an error message.
 
 To let it grow with the text, use `className="field-sizing-content"`, to fix its size `className="resize-none"`.
+
+## InputGroup
+
+An [Input](#input) with text, an icon or a [Button](#button) joined to it:
+
+```tsx
+<InputGroup after="€" type="number" aria-label="Price in euros" />
+<InputGroup before="https://" after={<Button>Copy</Button>} aria-label="Website" />
+<TextField as={InputGroup} label="Price in euros" after="€" error={error} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `before`, `after` | text, an SVG icon or a `Button` | nothing on that side |
+| `size` | `small`, `large`: for the input and its text. A `Button` needs the same `size` | normal size |
+| `fluid` | boolean: full width of the container | the browser's default width |
+| `className`, `style` | for the element around all parts | |
+
+All other props and the `ref` go to the `Input`. Screen readers do not announce the text together with the input, so
+name a unit in the label as well. As the input of a [TextField](#textfield), the group gets a label, a help text and an
+error message.
 
 ## Your own classes
 
