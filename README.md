@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Disclosure](#disclosure).
+[Disclosure](#disclosure), [Accordion](#accordion).
 
 ## Use it in a Next.js project
 
@@ -248,6 +248,25 @@ A section that opens and closes with a click on its title:
 It is a native `<details>` element, and all other props go to it. So it works before JavaScript has loaded, and browsers
 that support it open the section when their page search finds text inside. Without a click, `onOpenChange` reports
 that too. Do not put buttons or links in the title, they would compete with opening the section.
+
+## Accordion
+
+Joins several [Disclosure](#disclosure) sections. Opening one closes the other:
+
+```tsx
+<Accordion>
+  <Disclosure title="Shipping" defaultOpen>Two to three working days.</Disclosure>
+  <Disclosure title="Returns">Within 30 days.</Disclosure>
+</Accordion>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `multiple` | boolean: several sections can be open at once | one at a time |
+| `className` | your own classes, see below | |
+
+All other props go to the `<div>`. Each section keeps its own `open`, `defaultOpen` and `onOpenChange`. A section that
+closes because another one opens reports that through its `onOpenChange` too.
 
 ## Your own classes
 
