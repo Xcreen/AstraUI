@@ -76,6 +76,11 @@ export default function Home() {
               Popover
             </Link>
           </li>
+          <li>
+            <Link href="/list-box" className="text-primary-text hover:underline">
+              ListBox
+            </Link>
+          </li>
         </ul>
       </nav>
 

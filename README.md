@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Popover](#popover).
+[Popover](#popover), [ListBox](#listbox).
 
 ## Use it in a Next.js project
 
@@ -256,6 +256,37 @@ you when it opens or closes. React also calls `onToggle` for popovers inside it,
 It needs no portal: the browser shows it above everything else, also in an open `<dialog>`. There, Escape closes the
 popover first and the dialog the next time. Render it inside the dialog, everything outside is blocked. The position needs
 Chrome 133, Firefox 147 or Safari 26.
+
+## ListBox
+
+A list that is always visible, with one or several selected options:
+
+```tsx
+const countries = [
+  { value: "de", label: "Germany" },
+  { value: "gr", label: "Greece", disabled: true },
+];
+
+<ListBox aria-label="Country" options={countries} defaultValue="de" />
+<ListBox multiple aria-label="Countries" options={countries} value={selected} onValueChange={setSelected} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `options` | array of `{ value, label, disabled }`, required. Every `value` must be unique | |
+| `multiple` | boolean: several options can be selected | one at a time |
+| `value` | string or `null`, with `multiple` an array of strings, if you keep the state yourself | the list keeps the state |
+| `defaultValue` | same as `value`: selected at the start | none selected |
+| `onValueChange` | function that gets the new `value` | |
+| `size` | `small`, `large` | normal size |
+| `disabled` | boolean | usable |
+| `className` | your own classes, see below | |
+
+All other props and the `ref` go to the `<ul role="listbox">`. Give it an `aria-label`.
+
+Arrow keys, Home, End and the first letters of a label move through the list without selecting. Enter or Space selects.
+To limit the height, use `className="max-h-60"`, the list then scrolls. For your own look of the selected options, use
+`className="[&>[aria-selected=true]]:bg-amber-200"`.
 
 ## Your own classes
 
