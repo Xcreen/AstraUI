@@ -9,7 +9,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar),
 [Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description), [FieldError](#fielderror),
 [TextField](#textfield), [TextArea](#textarea), [InputGroup](#inputgroup), [Fieldset](#fieldset),
-[CheckboxGroup](#checkboxgroup), [RadioGroup](#radiogroup).
+[CheckboxGroup](#checkboxgroup), [RadioGroup](#radiogroup), [Switch](#switch).
 
 ## Use it in a Next.js project
 
@@ -1063,6 +1063,31 @@ Exactly one of several options, made of native radio buttons:
 
 All other props and the `ref` go to the `<fieldset>` or the `<input>`. The Tab key reaches the group once, the arrow keys
 then choose an option. To put the options side by side, wrap them in `<div className="flex gap-4">`.
+
+## Switch
+
+Turns a setting on or off right away:
+
+```tsx
+<Switch defaultChecked>Notifications</Switch>
+<Switch checked={online} onCheckedChange={setOnline} description="Others can see it.">Online</Switch>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `children` | the label | needs an `aria-label` or your own `<label htmlFor>` |
+| `description` | help text below the label | no help text |
+| `checked` | boolean, if you keep the state yourself | the switch keeps the state |
+| `defaultChecked` | boolean: on at the start | off |
+| `onCheckedChange` | function that gets the new state | |
+| `size` | `small`, `large` | normal size |
+| `className`, `style` | for the element around switch, label and description | |
+
+All other props and the `ref` go to the `<input>`, for example `id`, `name` and `disabled`. It is a native checkbox that
+screen readers announce as a switch. If the choice only counts once a form is sent, use a [Checkbox](#checkbox).
+
+To style the track, reach it through `className`: `className="[&_input]:checked:bg-amber-200"`, the thumb with
+`[&_svg]:text-amber-700`.
 
 ## Your own classes
 
