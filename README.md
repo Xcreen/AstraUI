@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Popover](#popover), [ListBox](#listbox).
+[Popover](#popover), [ListBox](#listbox), [Select](#select).
 
 ## Use it in a Next.js project
 
@@ -287,6 +287,38 @@ All other props and the `ref` go to the `<ul role="listbox">`. Give it an `aria-
 Arrow keys, Home, End and the first letters of a label move through the list without selecting. Enter or Space selects.
 To limit the height, use `className="max-h-60"`, the list then scrolls. For your own look of the selected options, use
 `className="[&>[aria-selected=true]]:bg-amber-200"`.
+
+## Select
+
+A button that opens a list to choose from:
+
+```tsx
+<Label htmlFor="country">Country</Label>
+<Select id="country" name="country" options={countries} placeholder="Choose a country" />
+
+<Select multiple aria-label="Countries" options={countries} value={selected} onValueChange={setSelected} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `options`, `multiple`, `value`, `defaultValue`, `onValueChange` | as for [ListBox](#listbox) | |
+| `placeholder` | text to show while nothing is selected | empty |
+| `name`, `form`, `required` | as for a native `<select>` | not part of a form |
+| `variant`, `size`, `invalid`, `fluid` | as for [Input](#input) | |
+| `disabled` | boolean | usable |
+| `className` | your own classes for the button, see below | |
+
+All other props and the `ref` go to the `<button>`. Every select needs a [Label](#label) or an `aria-label`. The label
+follows `required`, `invalid` and `disabled` as for an input.
+
+In a form it submits the `value` of every selected option under its `name`, and nothing if none is selected. Without a
+`required` value the form is not sent, and the select turns red and gets the focus. It does not show the browser's own
+message, so write one next to it if you need it.
+
+Enter, Space and the arrow keys open the list, where the keyboard works as in a [ListBox](#listbox). With `multiple`, the
+list stays open after a choice. Escape closes it, in an open dialog too.
+
+The width does not depend on the selected text. Set it with `className="w-60"` or `fluid`.
 
 ## Your own classes
 
