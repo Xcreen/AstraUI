@@ -2,7 +2,8 @@
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
-[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label).
+[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
+[Disclosure](#disclosure).
 
 ## Use it in a Next.js project
 
@@ -225,6 +226,28 @@ follows its state, without props of its own:
 
 With another element in between, only the connection through `htmlFor` works. To hide the asterisk, use
 `className="after:content-none"`. All props, such as `className` and the `ref`, go to the `<label>`.
+
+## Disclosure
+
+A section that opens and closes with a click on its title:
+
+```tsx
+<Disclosure title="Shipping">Two to three working days.</Disclosure>
+<Disclosure title={<h3>Payment</h3>} defaultOpen>Card or invoice.</Disclosure>
+<Disclosure title="Details" open={open} onOpenChange={setOpen}>3 items</Disclosure>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `title` | text or elements, required | |
+| `open` | boolean, if you keep the state yourself | the section keeps the state |
+| `defaultOpen` | boolean: open at the start | closed |
+| `onOpenChange` | function that gets the new state | |
+| `className` | your own classes, see below | |
+
+It is a native `<details>` element, and all other props go to it. So it works before JavaScript has loaded, and browsers
+that support it open the section when their page search finds text inside. Without a click, `onOpenChange` reports
+that too. Do not put buttons or links in the title, they would compete with opening the section.
 
 ## Your own classes
 
