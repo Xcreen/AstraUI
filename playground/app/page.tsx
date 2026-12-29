@@ -35,9 +35,18 @@ export default function Home() {
 
       <nav aria-label="Components">
         <h2 className="mb-3 text-heading-5">components</h2>
-        <Link href="/button" className="text-primary-text hover:underline">
-          Button
-        </Link>
+        <ul className="flex gap-4">
+          <li>
+            <Link href="/button" className="text-primary-text hover:underline">
+              Button
+            </Link>
+          </li>
+          <li>
+            <Link href="/button-group" className="text-primary-text hover:underline">
+              ButtonGroup
+            </Link>
+          </li>
+        </ul>
       </nav>
 
       <section className="flex flex-col gap-3">
