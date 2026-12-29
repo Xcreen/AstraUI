@@ -1,6 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { expectOwnClasses } from "../../utils/own-classes.test.helper.ts";
+import { ComboBox } from "../combo-box/index.ts";
+import { Select } from "../select/index.ts";
 import { TextField } from "./index.ts";
 
 test("connects label, help text and error with the input", () => {
@@ -63,4 +65,25 @@ test("passes native props and the ref to the input, className and style to the o
 
   rerender(<TextField fluid label="Email" description="Help" error="Wrong" />);
   await expectOwnClasses([...container.querySelectorAll("*")]);
+});
+
+test("takes Select and ComboBox as its input", () => {
+  const options = [{ value: "de", label: "Germany" }];
+  render(
+    <>
+      <TextField as={Select} label="Country" description="For the invoice." error="Missing." options={options} />
+      <TextField
+        as={Select}
+        label="Countries"
+        multiple
+        options={options}
+        onValueChange={(value) => value.join()}
+      />
+      <TextField as={ComboBox} label="Origin" description="Of the goods." options={options} />
+    </>,
+  );
+
+  const country = screen.getByRole("combobox", { name: "Country", description: "For the invoice. Missing." });
+  expect(country.getAttribute("aria-invalid")).toBe("true");
+  expect(screen.getByRole("combobox", { name: "Origin", description: "Of the goods." })).toBeTruthy();
 });
