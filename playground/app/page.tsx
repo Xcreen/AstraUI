@@ -76,6 +76,11 @@ export default function Home() {
               Spinner
             </Link>
           </li>
+          <li>
+            <Link href="/alert" className="text-primary-text hover:underline">
+              Alert
+            </Link>
+          </li>
         </ul>
       </nav>
 

@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Spinner](#spinner).
+[Spinner](#spinner), [Alert](#alert).
 
 ## Use it in a Next.js project
 
@@ -245,6 +245,29 @@ Shows that something is loading:
 
 All other props and the `ref` go to the `<span role="status">`. If the text next to the spinner already says that
 something is loading, hide the spinner from screen readers with `aria-hidden`. For a button, use its `loading` prop.
+
+## Alert
+
+A message in the page, for example after saving:
+
+```tsx
+<Alert severity="success">Your changes are saved.</Alert>
+<Alert severity="danger">
+  <strong>Payment failed.</strong> Check your card number.
+</Alert>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `severity` | as for [Button](#button), sets color and icon | primary color |
+| `icon` | your own SVG icon, `null` for none | icon of the severity |
+| `className` | your own classes, see below | |
+
+Background and border follow the text color, so `className="text-teal-800"` changes all three.
+
+All other props and the `ref` go to the `<div>`. When an alert appears, screen readers announce `warn` and `danger`
+immediately (`role="alert"`) and everything else when they are idle (`role="status"`). For a hint that is always on the
+page, set `role="note"`. The icon has no text, so the message itself must say what happened.
 
 ## Your own classes
 
