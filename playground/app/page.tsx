@@ -56,6 +56,11 @@ export default function Home() {
               ToggleButtonGroup
             </Link>
           </li>
+          <li>
+            <Link href="/checkbox" className="text-primary-text hover:underline">
+              Checkbox
+            </Link>
+          </li>
         </ul>
       </nav>
 

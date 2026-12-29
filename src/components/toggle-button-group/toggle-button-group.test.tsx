@@ -76,6 +76,24 @@ test.each([
   expect(onValueChange).toHaveBeenCalledOnce();
 });
 
+test("switching to single selection keeps only the first value in selection order", () => {
+  const onValueChange = vi.fn();
+  const { rerender } = render(
+    <ToggleButtonGroup multiple defaultValue={["right", "left"]} onValueChange={onValueChange}>
+      {buttons}
+    </ToggleButtonGroup>,
+  );
+  expect(pressed()).toEqual(["left", "right"]);
+
+  rerender(<ToggleButtonGroup onValueChange={onValueChange}>{buttons}</ToggleButtonGroup>);
+  expect(pressed()).toEqual(["right"]);
+  expect(onValueChange).not.toHaveBeenCalled();
+  rerender(<ToggleButtonGroup multiple onValueChange={onValueChange}>{buttons}</ToggleButtonGroup>);
+  expect(pressed()).toEqual(["right"]);
+  click("center");
+  expect(onValueChange).toHaveBeenCalledExactlyOnceWith(["right", "center"]);
+});
+
 test("leaves the state to the parent when controlled, also with null", () => {
   const onValueChange = vi.fn();
   const group = (value: string | null) => (

@@ -1,5 +1,6 @@
 import type { ElementType } from "react";
 import type { ButtonProps } from "./button.types.ts";
+import { rendersButton } from "./renders-button.ts";
 
 // Tailwind only finds class names that are written out in full, so none of them are put together at runtime.
 const base =
@@ -64,6 +65,11 @@ function Spinner() {
   );
 }
 
+function isAriaDisabled(props: object) {
+  if (!("aria-disabled" in props)) return false;
+  return props["aria-disabled"] === true || props["aria-disabled"] === "true";
+}
+
 export function Button<T extends ElementType = "button">({
   as,
   variant,
@@ -78,6 +84,9 @@ export function Button<T extends ElementType = "button">({
   ...props
 }: ButtonProps<T>) {
   const Component: ElementType = as ?? "button";
+  const isButton = rendersButton(as, props);
+  const type = "type" in props ? props.type : undefined;
+  const blockActivation = loading || (isButton && isAriaDisabled(props));
   const color = severity ?? "primary";
   const scale = size ?? "normal";
 
@@ -95,12 +104,12 @@ export function Button<T extends ElementType = "button">({
 
   return (
     <Component
-      // Without a type, a button inside a form submits it.
-      type={Component === "button" ? "button" : undefined}
       {...props}
-      // Dropping the handler and the submit type needs no event handler here, so Server Components keep working.
-      // shortcut: Enter in a form's only text field still submits while loading, block that in onSubmit if it matters.
-      {...(loading && { type: "button", onClick: undefined, "aria-disabled": true, "aria-busy": true })}
+      // Apply the default after spreading props, even when a caller forwards type={undefined}.
+      type={isButton ? (type ?? "button") : type}
+      // Keep focus without adding a client-side handler to a Server Component.
+      {...(blockActivation && { type: "button", onClick: undefined, onClickCapture: undefined })}
+      {...(loading && { "aria-disabled": true, "aria-busy": true })}
       className={classes.filter(Boolean).join(" ")}
     >
       {loading && <Spinner />}

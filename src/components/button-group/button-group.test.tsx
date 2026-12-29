@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import type { ComponentProps } from "react";
 import { expect, test } from "vitest";
 import { expectOwnClasses } from "../../utils/own-classes.test.helper.ts";
 import { Button } from "../button/index.ts";
@@ -59,6 +60,30 @@ test("does not disable links", () => {
   );
 
   expect(screen.getByRole("link").hasAttribute("disabled")).toBe(false);
+});
+
+test("disables custom button wrappers, respects overrides and leaves custom links alone", () => {
+  const WrappedButton = (props: ComponentProps<"button">) => <button {...props} />;
+  const WrappedLink = (props: ComponentProps<"a">) => <a {...props} />;
+  render(
+    <ButtonGroup disabled>
+      <Button as={WrappedButton}>Save</Button>
+      <Button as={WrappedButton} disabled={false}>
+        Cancel
+      </Button>
+      <Button as={WrappedLink} href="/docs">
+        Docs
+      </Button>
+    </ButtonGroup>,
+  );
+
+  const save = screen.getByRole<HTMLButtonElement>("button", { name: "Save" });
+  expect(save.disabled).toBe(true);
+  expect(save.type).toBe("button");
+  expect(screen.getByRole<HTMLButtonElement>("button", { name: "Cancel" }).disabled).toBe(false);
+  const link = screen.getByRole("link");
+  expect(link.hasAttribute("disabled")).toBe(false);
+  expect(link.hasAttribute("type")).toBe(false);
 });
 
 test("leaves empty and other children alone", () => {

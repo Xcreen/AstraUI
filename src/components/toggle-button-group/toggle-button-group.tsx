@@ -19,6 +19,11 @@ export function ToggleButtonGroup({
   ...props
 }: ToggleButtonGroupProps) {
   const [ownValue, setOwnValue] = useState(defaultValue);
+  // When the mode changes, discard extra selections so they cannot return on the next switch.
+  if (!multiple && Array.isArray(ownValue)) {
+    setOwnValue(ownValue[0] ?? null);
+  }
+
   // One value, several or none: always a list from here on.
   const selected = [(value === undefined ? ownValue : value) ?? []].flat();
 
@@ -27,7 +32,7 @@ export function ToggleButtonGroup({
     const next = selected.includes(item) ? others : [...others, item];
     if (!allowEmpty && next.length === 0) return;
 
-    setOwnValue(next);
+    if (value === undefined) setOwnValue(multiple ? next : (next[0] ?? null));
     if (multiple) onValueChange?.(next);
     else onValueChange?.(next[0] ?? null);
   }

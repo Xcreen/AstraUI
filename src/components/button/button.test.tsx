@@ -23,6 +23,44 @@ test("is a button that does not submit forms by default", () => {
   expect(onSubmit).toHaveBeenCalledOnce();
 });
 
+test("a forwarded undefined type keeps the safe default without changing reset or link types", () => {
+  const submit = vi.fn((event: { preventDefault(): void }) => event.preventDefault());
+  const reset = vi.fn();
+  render(
+    <form onSubmit={submit} onReset={reset}>
+      <Button type={undefined}>Cancel</Button>
+      <Button type="reset">Reset</Button>
+      <Button as="a" href="/docs" type="text/html">
+        Docs
+      </Button>
+    </form>,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+  expect(submit).not.toHaveBeenCalled();
+  expect(reset).toHaveBeenCalledOnce();
+  expect(screen.getByRole("link").getAttribute("type")).toBe("text/html");
+});
+
+test.each([true, "true"] as const)("aria-disabled=%j keeps focus and blocks activation", (state) => {
+  const onClick = vi.fn();
+  const onSubmit = vi.fn((event: { preventDefault(): void }) => event.preventDefault());
+  render(
+    <form onSubmit={onSubmit}>
+      <Button type="submit" aria-disabled={state} onClick={onClick} onClickCapture={onClick}>
+        Save
+      </Button>
+    </form>,
+  );
+  const button = screen.getByRole("button");
+  button.focus();
+  fireEvent.click(button);
+  expect(document.activeElement).toBe(button);
+  expect(onClick).not.toHaveBeenCalled();
+  expect(onSubmit).not.toHaveBeenCalled();
+  expect(button.hasAttribute("aria-busy")).toBe(false);
+});
+
 test("passes on native props and the ref", () => {
   const onClick = vi.fn();
   const ref = { current: null as HTMLButtonElement | null };
@@ -52,10 +90,11 @@ test("does not react when disabled", () => {
 
 test("ignores clicks while loading, but keeps focus and name", () => {
   const onClick = vi.fn();
-  const onSubmit = vi.fn();
+  const onClickCapture = vi.fn();
+  const onSubmit = vi.fn((event: { preventDefault(): void }) => event.preventDefault());
   const saveButton = (loading: boolean) => (
     <form onSubmit={onSubmit}>
-      <Button type="submit" loading={loading} onClick={onClick}>
+      <Button type="submit" loading={loading} onClick={onClick} onClickCapture={onClickCapture}>
         Save
       </Button>
     </form>
@@ -66,6 +105,7 @@ test("ignores clicks while loading, but keeps focus and name", () => {
 
   rerender(saveButton(true));
   fireEvent.click(screen.getByRole("button", { name: "Save", busy: true }));
+  expect(onClickCapture).not.toHaveBeenCalled();
   expect(onClick).not.toHaveBeenCalled();
   expect(onSubmit).not.toHaveBeenCalled();
   expect(document.activeElement).toBe(button);
@@ -74,6 +114,10 @@ test("ignores clicks while loading, but keeps focus and name", () => {
   rerender(saveButton(false));
   expect(button.getAttribute("type")).toBe("submit");
   expect(button.hasAttribute("aria-disabled")).toBe(false);
+  fireEvent.click(button);
+  expect(onClickCapture).toHaveBeenCalledOnce();
+  expect(onClick).toHaveBeenCalledOnce();
+  expect(onSubmit).toHaveBeenCalledOnce();
 });
 
 test("links have neither loading nor disabled", () => {

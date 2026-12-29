@@ -42,13 +42,24 @@ test("leaves the state to the parent when controlled", () => {
   expect(isPressed()).toBe(true);
 });
 
-test.each([{ disabled: true }, { loading: true }])("does not toggle with %o", (props) => {
+test.each([{ disabled: true }, { loading: true }, { "aria-disabled": true }, { "aria-disabled": "true" }] as const)(
+  "does not toggle with %o",
+  (props) => {
+    const onPressedChange = vi.fn();
+    render(<ToggleButton {...props} onPressedChange={onPressedChange} />);
+
+    fireEvent.click(screen.getByRole("button"));
+    expect(isPressed()).toBe(false);
+    expect(onPressedChange).not.toHaveBeenCalled();
+  },
+);
+
+test.each([false, "false"] as const)("aria-disabled=%j allows activation", (state) => {
   const onPressedChange = vi.fn();
-  render(<ToggleButton {...props} onPressedChange={onPressedChange} />);
+  render(<ToggleButton aria-disabled={state} onPressedChange={onPressedChange} />);
 
   fireEvent.click(screen.getByRole("button"));
-  expect(isPressed()).toBe(false);
-  expect(onPressedChange).not.toHaveBeenCalled();
+  expect(onPressedChange).toHaveBeenCalledExactlyOnceWith(true);
 });
 
 test("shows its variant until it is pressed, then it is filled", () => {
@@ -74,7 +85,7 @@ test("shows its variant until it is pressed, then it is filled", () => {
 test("passes on native props and the ref, and does not submit forms", () => {
   const ref = { current: null as HTMLButtonElement | null };
   render(
-    <ToggleButton ref={ref} id="like" iconOnly aria-label="Like">
+    <ToggleButton ref={ref} id="like" type={undefined} iconOnly aria-label="Like">
       <svg />
     </ToggleButton>,
   );

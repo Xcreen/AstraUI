@@ -21,7 +21,8 @@
     "prepare": "npm run build",
     "lint": "eslint",
     "test": "vitest run",
-    "check": "npm run build && tsc --noEmit && npm run lint && npm test && npm run build -w playground",
+    "test:e2e": "npm run build && npm run build -w playground && playwright test --config playground/playwright.config.ts",
+    "check": "tsc --noEmit && npm run lint && npm test && npm run test:e2e",
     "watch": "tsc -p tsconfig.build.json --watch"
   },
   "peerDependencies": {
@@ -29,6 +30,7 @@
     "tailwindcss": ">=4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19",
     "eslint": "^9",

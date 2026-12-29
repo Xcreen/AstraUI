@@ -1,5 +1,6 @@
 import { Children, cloneElement, isValidElement } from "react";
 import { Button } from "../button/index.ts";
+import { rendersButton } from "../button/renders-button.ts";
 import type { ButtonGroupProps, ButtonGroupSharedProps } from "./button-group.types.ts";
 
 // The focused button moves to the front, otherwise its neighbor covers the focus ring.
@@ -47,8 +48,7 @@ export function ButtonGroup({
           size: own.size ?? size,
           raised: own.raised ?? raised,
           rounded: own.rounded ?? rounded,
-          // A link cannot be disabled.
-          disabled: own.disabled ?? (own.as && own.as !== "button" ? undefined : disabled),
+          disabled: own.disabled ?? (rendersButton(own.as, own) ? disabled : undefined),
         });
       })}
     </div>

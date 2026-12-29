@@ -1,0 +1,17 @@
+import { expect, test } from "@playwright/test";
+
+for (const route of ["/button-group", "/toggle-button", "/toggle-button-group"]) {
+  test(`${route} fits narrow screens without horizontal scrolling`, async ({ page }) => {
+    await page.goto(route);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      const scrollWidth = await page.evaluate(async () => {
+        await document.fonts.ready;
+        return document.documentElement.scrollWidth;
+      });
+      expect(scrollWidth).toBeLessThanOrEqual(width);
+      await expect(page.getByRole("button", { name: "Toggle dark mode" })).toBeInViewport({ ratio: 1 });
+    }
+  });
+}
