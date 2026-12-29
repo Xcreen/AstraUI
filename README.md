@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Spinner](#spinner), [Alert](#alert), [Divider](#divider), [Popover](#popover), [ListBox](#listbox),
+[Spinner](#spinner), [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox),
 [Select](#select), [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip).
 
 ## Use it in a Next.js project
@@ -294,6 +294,27 @@ the container or with `className="my-4"`. Classes such as `border-dashed` and `b
 
 All other props and the `ref` go to the `<div>`. Without a label it has `role="separator"`. With one it does not, because
 screen readers would then skip the text.
+
+## Card
+
+Groups a heading, content and actions:
+
+```tsx
+<Card title="Free plan" headingLevel={3} actions={<Button>Upgrade</Button>}>
+  Up to three projects.
+</Card>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `title` | heading of the card | no heading |
+| `headingLevel` | `1` to `6`: level in the outline of the page, the look stays the same | `2` |
+| `actions` | buttons or links in a row below the content | no row |
+| `className` | your own classes, see below, for example `shadow-raised` | |
+
+All other props and the `ref` go to the `<div>`. Only the native `title` is not available. Cards of the same height in a
+grid have their actions at the bottom. Padding and spacing of all cards are `--astra-content-padding` and
+`--astra-content-gap`.
 
 ## Popover
 
