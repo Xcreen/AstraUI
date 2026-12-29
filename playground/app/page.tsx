@@ -101,6 +101,11 @@ export default function Home() {
               Disclosure
             </Link>
           </li>
+          <li>
+            <Link href="/accordion" className="text-primary-text hover:underline">
+              Accordion
+            </Link>
+          </li>
         </ul>
       </nav>
 

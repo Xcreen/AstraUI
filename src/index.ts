@@ -12,4 +12,5 @@ export * from "./components/divider/index.ts";
 export * from "./components/card/index.ts";
 export * from "./components/popover/index.ts";
 export * from "./components/disclosure/index.ts";
+export * from "./components/accordion/index.ts";
 export type * from "./types/index.ts";

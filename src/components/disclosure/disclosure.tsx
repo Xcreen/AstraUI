@@ -1,6 +1,7 @@
 "use client";
 
-import { type MouseEvent, type ToggleEvent, useState } from "react";
+import { type MouseEvent, type ToggleEvent, useContext, useState } from "react";
+import { AccordionContext } from "../accordion/accordion.context.ts";
 import type { DisclosureProps } from "./disclosure.types.ts";
 
 const base = "astra:rounded-content astra:border astra:border-content-border astra:text-body-sm";
@@ -25,6 +26,7 @@ export function Disclosure({
   children,
   ...props
 }: DisclosureProps) {
+  const name = useContext(AccordionContext);
   const [ownOpen, setOwnOpen] = useState(defaultOpen);
   const isOpen = open ?? ownOpen;
 
@@ -49,6 +51,7 @@ export function Disclosure({
 
   return (
     <details
+      name={name}
       {...props}
       open={isOpen}
       onToggle={handleToggle}
@@ -61,7 +64,10 @@ export function Disclosure({
           <path d="m5 9 7 7 7-7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </summary>
-      <div className="astra:px-control-x-lg astra:py-control-y-lg">{children}</div>
+      <div className="astra:px-control-x-lg astra:py-control-y-lg">
+        {/* A section inside the content is not part of the accordion. With the same name, it would close this one. */}
+        <AccordionContext value={undefined}>{children}</AccordionContext>
+      </div>
     </details>
   );
 }
