@@ -18,6 +18,9 @@ These rules apply to every AstraUI component.
 
 A component is done when it has tests, an example in `playground/` and its own pull request.
 
+Put every playground example in `<Example page="<name>" title="…">`. It shows the code of the example below it, read from
+the page itself.
+
 ## Folder structure
 
 This structure is a proposal and can still change.

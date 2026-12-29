@@ -1,31 +1,13 @@
 import { Button, ButtonGroup } from "astraui";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icon } from "../demo-icon";
 import { Example } from "../example";
 import { ThemeToggle } from "../theme-toggle";
 
 export const metadata: Metadata = { title: "ButtonGroup · AstraUI playground" };
 
 const severities = [undefined, "secondary", "success", "info", "warn", "danger", "contrast"] as const;
-
-const icons = {
-  check: "m5 13 4 4L19 7",
-  close: "M6 6l12 12M18 6 6 18",
-  left: "m15 5-7 7 7 7",
-  right: "m9 5 7 7-7 7",
-  down: "m5 9 7 7 7-7",
-  alignLeft: "M4 6h16M4 12h10M4 18h13",
-  alignCenter: "M4 6h16M7 12h10M5 18h14",
-  alignRight: "M4 6h16M10 12h10M7 18h13",
-};
-
-function Icon({ name }: { name: keyof typeof icons }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} aria-hidden>
-      <path d={icons[name]} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 const alignments = [
   <Button key="left" iconOnly aria-label="Align left">
@@ -58,7 +40,7 @@ export default function ButtonGroupPage() {
         <ThemeToggle />
       </header>
 
-      <Example title="Variants">
+      <Example page="button-group" title="Variants">
         <ButtonGroup aria-label="Filled">{answers}</ButtonGroup>
         <ButtonGroup aria-label="Outlined" variant="outlined">
           {answers}
@@ -68,7 +50,7 @@ export default function ButtonGroupPage() {
         </ButtonGroup>
       </Example>
 
-      <Example title="Severity">
+      <Example page="button-group" title="Severity">
         {severities.map((severity) => (
           <ButtonGroup key={severity ?? "primary"} severity={severity} aria-label={severity ?? "primary"}>
             <Button>{severity ?? "primary"}</Button>
@@ -79,7 +61,7 @@ export default function ButtonGroupPage() {
         ))}
       </Example>
 
-      <Example title="Severity, outlined">
+      <Example page="button-group" title="Severity, outlined">
         {severities.map((severity) => (
           <ButtonGroup
             key={severity ?? "primary"}
@@ -95,7 +77,7 @@ export default function ButtonGroupPage() {
         ))}
       </Example>
 
-      <Example title="Raised and rounded">
+      <Example page="button-group" title="Raised and rounded">
         <ButtonGroup raised aria-label="Raised">
           {answers}
         </ButtonGroup>
@@ -107,7 +89,7 @@ export default function ButtonGroupPage() {
         </ButtonGroup>
       </Example>
 
-      <Example title="Sizes">
+      <Example page="button-group" title="Sizes">
         <ButtonGroup size="small" aria-label="Small">
           {answers}
         </ButtonGroup>
@@ -117,7 +99,7 @@ export default function ButtonGroupPage() {
         </ButtonGroup>
       </Example>
 
-      <Example title="Icons">
+      <Example page="button-group" title="Icons">
         <ButtonGroup aria-label="With icons">
           <Button>
             <Icon name="check" />
@@ -141,7 +123,7 @@ export default function ButtonGroupPage() {
         </ButtonGroup>
       </Example>
 
-      <Example title="Vertical">
+      <Example page="button-group" title="Vertical">
         <ButtonGroup orientation="vertical" aria-label="Vertical">
           {answers}
         </ButtonGroup>
@@ -153,7 +135,7 @@ export default function ButtonGroupPage() {
         </ButtonGroup>
       </Example>
 
-      <Example title="Fluid">
+      <Example page="button-group" title="Fluid">
         <ButtonGroup fluid aria-label="Fluid">
           {answers}
         </ButtonGroup>
@@ -165,7 +147,7 @@ export default function ButtonGroupPage() {
         </ButtonGroup>
       </Example>
 
-      <Example title="Disabled">
+      <Example page="button-group" title="Disabled">
         <ButtonGroup disabled aria-label="Disabled">
           {answers}
         </ButtonGroup>
@@ -176,7 +158,7 @@ export default function ButtonGroupPage() {
         </ButtonGroup>
       </Example>
 
-      <Example title="Own props and links">
+      <Example page="button-group" title="Own props and links">
         <ButtonGroup severity="secondary" aria-label="Mixed severities">
           <Button>Cancel</Button>
           <Button severity="danger">Delete</Button>
@@ -191,7 +173,7 @@ export default function ButtonGroupPage() {
         </ButtonGroup>
       </Example>
 
-      <Example title="Your own classes">
+      <Example page="button-group" title="Your own classes">
         <ButtonGroup className="*:border-transparent" aria-label="Without lines">
           {answers}
         </ButtonGroup>

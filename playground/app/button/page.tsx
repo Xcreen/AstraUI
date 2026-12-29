@@ -1,6 +1,7 @@
 import { Button } from "astraui";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icon } from "../demo-icon";
 import { Example } from "../example";
 import { ThemeToggle } from "../theme-toggle";
 import { LoadingDemo } from "./loading-demo";
@@ -8,14 +9,6 @@ import { LoadingDemo } from "./loading-demo";
 export const metadata: Metadata = { title: "Button · AstraUI playground" };
 
 const severities = [undefined, "secondary", "success", "info", "warn", "danger", "contrast"] as const;
-
-function Check() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} aria-hidden>
-      <path d="m5 13 4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 export default function ButtonPage() {
   return (
@@ -30,7 +23,7 @@ export default function ButtonPage() {
         <ThemeToggle />
       </header>
 
-      <Example title="Severity">
+      <Example page="button" title="Severity">
         {severities.map((severity) => (
           <Button key={severity ?? "primary"} severity={severity}>
             {severity ?? "primary"}
@@ -38,7 +31,7 @@ export default function ButtonPage() {
         ))}
       </Example>
 
-      <Example title="Outlined">
+      <Example page="button" title="Outlined">
         {severities.map((severity) => (
           <Button key={severity ?? "primary"} severity={severity} variant="outlined">
             {severity ?? "primary"}
@@ -46,7 +39,7 @@ export default function ButtonPage() {
         ))}
       </Example>
 
-      <Example title="Text">
+      <Example page="button" title="Text">
         {severities.map((severity) => (
           <Button key={severity ?? "primary"} severity={severity} variant="text">
             {severity ?? "primary"}
@@ -54,7 +47,7 @@ export default function ButtonPage() {
         ))}
       </Example>
 
-      <Example title="Raised">
+      <Example page="button" title="Raised">
         <Button raised>Filled</Button>
         <Button raised variant="outlined">
           Outlined
@@ -64,7 +57,7 @@ export default function ButtonPage() {
         </Button>
       </Example>
 
-      <Example title="Rounded">
+      <Example page="button" title="Rounded">
         <Button rounded>Filled</Button>
         <Button rounded variant="outlined">
           Outlined
@@ -74,63 +67,63 @@ export default function ButtonPage() {
         </Button>
       </Example>
 
-      <Example title="Sizes">
+      <Example page="button" title="Sizes">
         <Button size="small">Small</Button>
         <Button>Normal</Button>
         <Button size="large">Large</Button>
       </Example>
 
-      <Example title="Icons">
+      <Example page="button" title="Icons">
         <Button>
-          <Check />
+          <Icon name="check" />
           Before
         </Button>
         <Button>
           After
-          <Check />
+          <Icon name="check" />
         </Button>
         <Button className="flex-col">
-          <Check />
+          <Icon name="check" />
           Above
         </Button>
       </Example>
 
-      <Example title="Icon only">
+      <Example page="button" title="Icon only">
         <Button iconOnly size="small" aria-label="Confirm, small">
-          <Check />
+          <Icon name="check" />
         </Button>
         <Button iconOnly aria-label="Confirm">
-          <Check />
+          <Icon name="check" />
         </Button>
         <Button iconOnly size="large" aria-label="Confirm, large">
-          <Check />
+          <Icon name="check" />
         </Button>
         <Button iconOnly rounded severity="success" aria-label="Confirm, rounded">
-          <Check />
+          <Icon name="check" />
         </Button>
         <Button iconOnly rounded variant="outlined" aria-label="Confirm, outlined">
-          <Check />
+          <Icon name="check" />
         </Button>
         <Button iconOnly rounded variant="text" aria-label="Confirm, text">
-          <Check />
+          <Icon name="check" />
         </Button>
       </Example>
 
-      <Example title="Loading">
+      <Example page="button" title="Loading">
         <LoadingDemo />
         <Button loading>
-          <Check />
+          <Icon name="check" />
           With icon
         </Button>
         <Button loading variant="outlined" severity="secondary">
           Outlined
         </Button>
         <Button loading iconOnly aria-label="Confirm, loading">
-          <Check />
+          <Icon name="check" />
         </Button>
       </Example>
 
-      <Example title="Disabled">
+      <Example page="button" title="Disabled">
         <Button disabled>Filled</Button>
         <Button disabled variant="outlined">
           Outlined
@@ -139,11 +132,11 @@ export default function ButtonPage() {
           Text
         </Button>
         <Button disabled iconOnly aria-label="Confirm, disabled">
-          <Check />
+          <Icon name="check" />
         </Button>
       </Example>
 
-      <Example title="Link">
+      <Example page="button" title="Link">
         <Button variant="link">Link look</Button>
         <Button as="a" href="https://github.com/Xcreen/AstraUI" target="_blank" rel="noreferrer">
           External link
@@ -153,7 +146,7 @@ export default function ButtonPage() {
         </Button>
       </Example>
 
-      <Example title="Your own classes">
+      <Example page="button" title="Your own classes">
         <Button className="bg-amber-200">bg-amber-200</Button>
         <Button className="bg-amber-200 hover:bg-amber-300">with its own hover color</Button>
         <Button className="rounded-none px-8 text-lg">rounded-none px-8 text-lg</Button>
