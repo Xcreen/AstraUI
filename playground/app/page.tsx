@@ -72,6 +72,61 @@ export default function Home() {
             </Link>
           </li>
           <li>
+            <Link href="/spinner" className="text-primary-text hover:underline">
+              Spinner
+            </Link>
+          </li>
+          <li>
+            <Link href="/alert" className="text-primary-text hover:underline">
+              Alert
+            </Link>
+          </li>
+          <li>
+            <Link href="/divider" className="text-primary-text hover:underline">
+              Divider
+            </Link>
+          </li>
+          <li>
+            <Link href="/card" className="text-primary-text hover:underline">
+              Card
+            </Link>
+          </li>
+          <li>
+            <Link href="/popover" className="text-primary-text hover:underline">
+              Popover
+            </Link>
+          </li>
+          <li>
+            <Link href="/disclosure" className="text-primary-text hover:underline">
+              Disclosure
+            </Link>
+          </li>
+          <li>
+            <Link href="/accordion" className="text-primary-text hover:underline">
+              Accordion
+            </Link>
+          </li>
+          <li>
+            <Link href="/tabs" className="text-primary-text hover:underline">
+              Tabs
+            </Link>
+          </li>
+          <li>
+            <Link href="/toolbar" className="text-primary-text hover:underline">
+              Toolbar
+            </Link>
+          </li>
+          <li>
+            <Link href="/breadcrumb" className="text-primary-text hover:underline">
+              Breadcrumb
+            </Link>
+          </li>
+          <li>
+            <Link href="/pagination" className="text-primary-text hover:underline">
+              Pagination
+            </Link>
+          </li>
+          <li>
             <Link href="/table" className="text-primary-text hover:underline">
               Table
             </Link>
