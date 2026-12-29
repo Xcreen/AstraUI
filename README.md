@@ -1,7 +1,8 @@
 # AstraUI
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
-Components so far: [Button](#button), [ButtonGroup](#buttongroup).
+Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
+[ToggleButtonGroup](#togglebuttongroup).
 
 ## Use it in a Next.js project
 
@@ -82,6 +83,59 @@ only hands its props to a `Button` that is a direct child, not to one inside a f
 All other props go to the `<div role="group">`. Give it an `aria-label`, so that screen readers can name the group.
 To remove the lines between the buttons, use `className="*:border-transparent"` (not for outlined buttons, it also
 removes their outer border).
+
+## ToggleButton
+
+A button that stays pressed until the next click, for example for "Like" or "Mute":
+
+```tsx
+<ToggleButton defaultPressed>Like</ToggleButton>
+<ToggleButton pressed={muted} onPressedChange={setMuted}>Mute</ToggleButton>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `pressed` | boolean, if you keep the state yourself | the button keeps the state |
+| `defaultPressed` | boolean: pressed at the start | not pressed |
+| `onPressedChange` | function that gets the new state | |
+| `variant` | `outlined`, `text`: look while not pressed | filled |
+| `value` | string, names the button in a [ToggleButtonGroup](#togglebuttongroup) | not part of the group's selection |
+
+`size`, `raised`, `rounded`, `iconOnly`, `disabled`, `loading`, `className` and all other props work as for
+[Button](#button), except for `as` and `severity`.
+
+Screen readers announce the state through `aria-pressed`. So keep the label the same in both states: "Mute, pressed" is
+clear, "Unmute, pressed" is not. For your own look of the pressed button, use `className="aria-pressed:bg-amber-200"`.
+
+## ToggleButtonGroup
+
+Joins toggle buttons into one block and keeps track of which ones are pressed:
+
+```tsx
+<ToggleButtonGroup defaultValue="left" allowEmpty={false} aria-label="Text alignment">
+  <ToggleButton value="left">Left</ToggleButton>
+  <ToggleButton value="center">Center</ToggleButton>
+</ToggleButtonGroup>
+
+<ToggleButtonGroup multiple value={formats} onValueChange={setFormats} aria-label="Format">
+  <ToggleButton value="bold">Bold</ToggleButton>
+  <ToggleButton value="italic">Italic</ToggleButton>
+</ToggleButtonGroup>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `multiple` | boolean: several buttons can be pressed at once | one at a time |
+| `value` | string or `null`, with `multiple` an array of strings, if you keep the state yourself | the group keeps the state |
+| `defaultValue` | same as `value`: pressed at the start | none pressed |
+| `onValueChange` | function that gets the new `value` | |
+| `allowEmpty` | `false`: the last pressed button stays pressed | all can be released |
+| `orientation`, `fluid`, `className` | as for [ButtonGroup](#buttongroup) | |
+| `variant`, `size`, `raised`, `rounded`, `disabled` | as for [ToggleButton](#togglebutton), apply to all buttons in the group | each button decides |
+
+Every button needs its own `value`. The group then decides whether it is pressed, and the button's own `pressed`,
+`defaultPressed` and `onPressedChange` do nothing. As in a ButtonGroup, a button's own look and `disabled` win over the
+group's. The group needs an `aria-label` too.
 
 ## Your own classes
 

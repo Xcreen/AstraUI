@@ -7,6 +7,7 @@ const icons = {
   alignLeft: "M4 6h16M4 12h10M4 18h13",
   alignCenter: "M4 6h16M7 12h10M5 18h14",
   alignRight: "M4 6h16M10 12h10M7 18h13",
+  heart: "M12 20 4.6 12.6a4.6 4.6 0 0 1 7.4-5.3 4.6 4.6 0 0 1 7.4 5.3z",
 };
 
 /** Lives outside the page folders, so that the example code shows `<Icon />` and not the drawing. */

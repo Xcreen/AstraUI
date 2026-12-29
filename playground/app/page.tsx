@@ -35,7 +35,7 @@ export default function Home() {
 
       <nav aria-label="Components">
         <h2 className="mb-3 text-heading-5">components</h2>
-        <ul className="flex gap-4">
+        <ul className="flex flex-wrap gap-4">
           <li>
             <Link href="/button" className="text-primary-text hover:underline">
               Button
@@ -44,6 +44,16 @@ export default function Home() {
           <li>
             <Link href="/button-group" className="text-primary-text hover:underline">
               ButtonGroup
+            </Link>
+          </li>
+          <li>
+            <Link href="/toggle-button" className="text-primary-text hover:underline">
+              ToggleButton
+            </Link>
+          </li>
+          <li>
+            <Link href="/toggle-button-group" className="text-primary-text hover:underline">
+              ToggleButtonGroup
             </Link>
           </li>
         </ul>
