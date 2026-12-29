@@ -6,7 +6,8 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox), [Select](#select),
 [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip), [Disclosure](#disclosure), [Accordion](#accordion),
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
-[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar), [Dialog](#dialog).
+[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar),
+[Dialog](#dialog), [Description](#description).
 
 ## Use it in a Next.js project
 
@@ -827,6 +828,18 @@ An open native popover inside the dialog closes first on Escape. If something of
 `document.body`, they would be behind it.
 
 For another width use `className="w-160"`, for another backdrop `className="backdrop:bg-black/20"`.
+
+## Description
+
+Help text for a field. Connect both with `aria-describedby`, so that screen readers announce the text too:
+
+```tsx
+<Label htmlFor="email">Email</Label>
+<Input id="email" aria-describedby="email-help" />
+<Description id="email-help">We only use it for receipts.</Description>
+```
+
+All props, such as `className` and the `ref`, go to the `<div>`. A [Checkbox](#checkbox) has its own `description`.
 
 ## Your own classes
 

@@ -29,4 +29,5 @@ export * from "./components/chip/index.ts";
 export * from "./components/skeleton/index.ts";
 export * from "./components/progress-bar/index.ts";
 export * from "./components/dialog/index.ts";
+export * from "./components/description/index.ts";
 export type * from "./types/index.ts";
