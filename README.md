@@ -2,8 +2,9 @@
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
-[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Disclosure](#disclosure), [Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb).
+[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label), [Spinner](#spinner),
+[Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [Disclosure](#disclosure),
+[Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb).
 
 ## Use it in a Next.js project
 
@@ -226,6 +227,124 @@ follows its state, without props of its own:
 
 With another element in between, only the connection through `htmlFor` works. To hide the asterisk, use
 `className="after:content-none"`. All props, such as `className` and the `ref`, go to the `<label>`.
+
+## Spinner
+
+Shows that something is loading:
+
+```tsx
+<Spinner />
+<Spinner size="large" severity="secondary" label="Loading orders" />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `label` | text for screen readers, not visible | `"Loading"` |
+| `severity` | as for [Button](#button) | primary color |
+| `size` | `small`, `large` | normal size |
+| `className` | your own classes, see below, for example `size-10` | |
+
+All other props and the `ref` go to the `<span role="status">`. If the text next to the spinner already says that
+something is loading, hide the spinner from screen readers with `aria-hidden`. For a button, use its `loading` prop.
+
+## Alert
+
+A message in the page, for example after saving:
+
+```tsx
+<Alert severity="success">Your changes are saved.</Alert>
+<Alert severity="danger">
+  <strong>Payment failed.</strong> Check your card number.
+</Alert>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `severity` | as for [Button](#button), sets color and icon | primary color |
+| `icon` | your own SVG icon, `null` for none | icon of the severity |
+| `className` | your own classes, see below | |
+
+Background and border follow the text color, so `className="text-teal-800"` changes all three.
+
+All other props and the `ref` go to the `<div>`. When an alert appears, screen readers announce `warn` and `danger`
+immediately (`role="alert"`) and everything else when they are idle (`role="status"`). For a hint that is always on the
+page, set `role="note"`. The icon has no text, so the message itself must say what happened.
+
+## Divider
+
+A line between two sections, with a label if you like:
+
+```tsx
+<Divider />
+<Divider>or</Divider>
+<div className="flex gap-3">
+  Left <Divider orientation="vertical" /> Right
+</div>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `orientation` | `horizontal`, `vertical` | `horizontal` |
+| `children` | label in the middle of the line | line only |
+| `className` | your own classes, see below | |
+
+A vertical divider is as high as the flex or grid row it is in. The divider has no margin, set the distance with `gap` on
+the container or with `className="my-4"`. Classes such as `border-dashed` and `border-amber-300` change the line,
+`before:hidden` moves the label to the start.
+
+All other props and the `ref` go to the `<div>`. Without a label it has `role="separator"`. With one it does not, because
+screen readers would then skip the text.
+
+## Card
+
+Groups a heading, content and actions:
+
+```tsx
+<Card title="Free plan" headingLevel={3} actions={<Button>Upgrade</Button>}>
+  Up to three projects.
+</Card>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `title` | heading of the card | no heading |
+| `headingLevel` | `1` to `6`: level in the outline of the page, the look stays the same | `2` |
+| `actions` | buttons or links in a row below the content | no row |
+| `className` | your own classes, see below, for example `shadow-raised` | |
+
+All other props and the `ref` go to the `<div>`. Only the native `title` is not available. Cards of the same height in a
+grid have their actions at the bottom. Padding and spacing of all cards are `--astra-content-padding` and
+`--astra-content-gap`.
+
+## Popover
+
+A box next to its trigger, for example for filters or details. The button opens it through its `id`, without any state:
+
+```tsx
+<Button popoverTarget="filter">Filter</Button>
+<Popover id="filter" aria-label="Filter">
+  <Checkbox>Only open tickets</Checkbox>
+  <Button popoverTarget="filter" popoverTargetAction="hide">Done</Button>
+</Popover>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `id` | the same as `popoverTarget` of the button, required | |
+| `placement` | `top`, `bottom`, `left`, `right` | `bottom` |
+| `className` | your own classes, see below | |
+
+If there is not enough space on that side, it opens on the opposite one. Escape and a click outside close it, and the
+focus goes back to the button. Tab moves from the button into the popover. To start on a field in it, focus that field in
+`onToggle`.
+
+All other props and the `ref` go to the `<div popover>`. `ref.current.hidePopover()` closes it from code, `onToggle` tells
+you when it opens or closes. React also calls `onToggle` for popovers inside it, so compare `event.target` with
+`event.currentTarget` if there are any.
+
+It needs no portal: the browser shows it above everything else, also in an open `<dialog>`. There, Escape closes the
+popover first and the dialog the next time. Render it inside the dialog, everything outside is blocked. The position needs
+Chrome 133, Firefox 147 or Safari 26.
 
 ## Disclosure
 
