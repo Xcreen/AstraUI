@@ -86,6 +86,11 @@ export default function Home() {
               Divider
             </Link>
           </li>
+          <li>
+            <Link href="/card" className="text-primary-text hover:underline">
+              Card
+            </Link>
+          </li>
         </ul>
       </nav>
 

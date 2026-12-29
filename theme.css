@@ -190,6 +190,10 @@
     --astra-spinner-sm: 1rem;
     --astra-spinner: 1.5rem;
     --astra-spinner-lg: 2rem;
+
+    /* Content areas such as cards */
+    --astra-content-padding: 1.25rem;
+    --astra-content-gap: 0.75rem;
   }
 
   .dark {
@@ -425,4 +429,7 @@
   --spacing-spinner-sm: var(--astra-spinner-sm);
   --spacing-spinner: var(--astra-spinner);
   --spacing-spinner-lg: var(--astra-spinner-lg);
+
+  --spacing-content-padding: var(--astra-content-padding);
+  --spacing-content-gap: var(--astra-content-gap);
 }

@@ -9,4 +9,5 @@ export * from "./components/label/index.ts";
 export * from "./components/spinner/index.ts";
 export * from "./components/alert/index.ts";
 export * from "./components/divider/index.ts";
+export * from "./components/card/index.ts";
 export type * from "./types/index.ts";
