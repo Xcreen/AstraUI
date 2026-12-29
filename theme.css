@@ -137,6 +137,7 @@
 
     --astra-content: var(--astra-surface-0);
     --astra-content-hover: var(--astra-surface-100);
+    --astra-content-filled: var(--astra-surface-100);
     --astra-content-border: var(--astra-surface-200);
     --astra-content-text: var(--astra-surface-700);
     --astra-content-muted: var(--astra-surface-500);
@@ -242,6 +243,7 @@
 
     --astra-content: var(--astra-surface-950);
     --astra-content-hover: var(--astra-surface-800);
+    --astra-content-filled: var(--astra-surface-900);
     --astra-content-border: var(--astra-surface-700);
     --astra-content-text: var(--astra-surface-0);
     --astra-content-muted: var(--astra-surface-400);
@@ -364,6 +366,7 @@
   --color-highlight-contrast: var(--astra-highlight-contrast);
   --color-content: var(--astra-content);
   --color-content-hover: var(--astra-content-hover);
+  --color-content-filled: var(--astra-content-filled);
   --color-content-border: var(--astra-content-border);
   --color-content-text: var(--astra-content-text);
   --color-content-muted: var(--astra-content-muted);

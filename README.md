@@ -2,7 +2,7 @@
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
-[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox).
+[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label).
 
 ## Use it in a Next.js project
 
@@ -172,6 +172,59 @@ forms it works like any native checkbox.
 still reports `checked` as usual.
 
 To style the box, reach it through `className`: `className="[&_input]:checked:bg-amber-200"`.
+
+## Input
+
+A native text field:
+
+```tsx
+<Label htmlFor="name">Name</Label>
+<Input id="name" placeholder="Enter your name" />
+
+<Input type="email" value={email} onChange={(event) => setEmail(event.target.value)} aria-label="Email" />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `variant` | `filled`: tinted background | background of the page |
+| `size` | `small`, `large`: as high as a [Button](#button) of the same size | normal size |
+| `invalid` | boolean: error color for the border and the focus ring | |
+| `fluid` | boolean: full width of the container | the browser's default width |
+| `className` | your own classes, see below | |
+
+All other props and the `ref` go to the `<input>`, for example `type`, `name`, `required`, `disabled` and `readOnly`.
+Only the native `size` is not available, set the width with `className="w-80"` instead.
+
+Every input needs a [Label](#label) or an `aria-label`, a placeholder does not replace them. To have screen readers announce
+an error text too, connect it with `aria-describedby`:
+
+```tsx
+<Input invalid aria-label="Email" aria-describedby="email-error" />
+<span id="email-error">Enter a complete email address.</span>
+```
+
+## Label
+
+Names an [Input](#input). A click on it focuses the input:
+
+```tsx
+<div className="flex flex-col gap-1">
+  <Label htmlFor="email">Email</Label>
+  <Input id="email" type="email" required />
+</div>
+```
+
+`htmlFor` and the `id` of the input must be the same. If the input is the next element after the label, the label also
+follows its state, without props of its own:
+
+| Input | Label |
+| --- | --- |
+| `required` | red asterisk, which screen readers skip because they already announce the input as required |
+| `invalid` | error color |
+| `disabled` | faded like the input |
+
+With another element in between, only the connection through `htmlFor` works. To hide the asterisk, use
+`className="after:content-none"`. All props, such as `className` and the `ref`, go to the `<label>`.
 
 ## Your own classes
 

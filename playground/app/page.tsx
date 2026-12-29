@@ -61,6 +61,16 @@ export default function Home() {
               Checkbox
             </Link>
           </li>
+          <li>
+            <Link href="/input" className="text-primary-text hover:underline">
+              Input
+            </Link>
+          </li>
+          <li>
+            <Link href="/label" className="text-primary-text hover:underline">
+              Label
+            </Link>
+          </li>
         </ul>
       </nav>
 
