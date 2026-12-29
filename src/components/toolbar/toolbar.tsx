@@ -18,8 +18,15 @@ export function Toolbar({ onKeyDown, className, ...props }: ToolbarProps) {
     onKeyDown?.(event);
     if ((event.target as Element).matches(ownArrowKeys)) return;
 
-    const items = [...event.currentTarget.querySelectorAll<HTMLElement>(tools)].filter((item) => item.checkVisibility());
+    // What is in the open popover of a tool does not belong to the toolbar.
+    const popover = event.currentTarget.closest("[popover]");
+    const items = [...event.currentTarget.querySelectorAll<HTMLElement>(tools)].filter(
+      (item) => item.checkVisibility() && item.closest("[popover]") === popover,
+    );
     moveFocus(event, items);
+
+    // From the button of an open popover, the browser goes on into the popover.
+    if ((event.target as HTMLButtonElement).popoverTargetElement?.matches(":popover-open")) return;
 
     // The toolbar is a single stop for the Tab key: from its edge, the browser goes on to what comes after or before it.
     if (event.key === "Tab" && !event.defaultPrevented && items.includes(event.target as HTMLElement)) {

@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, Input, ToggleButton, ToggleButtonGroup, Toolbar } from "astraui";
+import { Button, ButtonGroup, Checkbox, Input, Popover, ToggleButton, ToggleButtonGroup, Toolbar } from "astraui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "../demo-icon";
@@ -51,6 +51,19 @@ export default function ToolbarPage() {
           </ButtonGroup>
           <Input type="search" placeholder="Search" aria-label="Search files" />
           <Button>Upload</Button>
+        </Toolbar>
+      </Example>
+
+      <Example page="toolbar" title="With a popover">
+        <Toolbar aria-label="Tickets">
+          <Button>New ticket</Button>
+          <Button variant="outlined" popoverTarget="ticket-filter">
+            Filter
+          </Button>
+          <Popover id="ticket-filter" aria-label="Filter" className="p-4">
+            <Checkbox>Only open tickets</Checkbox>
+          </Popover>
+          <Button variant="text">Export</Button>
         </Toolbar>
       </Example>
     </main>

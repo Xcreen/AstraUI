@@ -32,3 +32,22 @@ test("a text field keeps the arrow keys, Tab goes on from there", async ({ page 
   await search.press("Tab");
   await expect(page.getByRole("button", { name: "Upload" })).toBeFocused();
 });
+
+test("an open popover of a tool keeps its own keys", async ({ page }) => {
+  await page.goto("/toolbar");
+  const filter = page.getByRole("button", { name: "Filter" });
+  const checkbox = page.getByRole("checkbox", { name: "Only open tickets" });
+
+  await filter.press("Enter");
+  await expect(checkbox).toBeVisible();
+  await filter.press("ArrowRight");
+  await expect(page.getByRole("button", { name: "Export" })).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(filter).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(checkbox).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(checkbox).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(filter).toBeFocused();
+});
