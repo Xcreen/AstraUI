@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Disclosure](#disclosure), [Accordion](#accordion), [Tabs](#tabs).
+[Disclosure](#disclosure), [Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar).
 
 ## Use it in a Next.js project
 
@@ -297,6 +297,26 @@ The left and right arrow keys, Home and End select a tab, the Tab key goes on to
 
 Hidden panels stay on the page, so inputs in them keep their text. All four parts accept `className` and the props of
 their element.
+
+## Toolbar
+
+Puts different tools in one bar:
+
+```tsx
+<Toolbar aria-label="Text">
+  <ToggleButtonGroup multiple aria-label="Format">
+    <ToggleButton value="bold">Bold</ToggleButton>
+    <ToggleButton value="italic">Italic</ToggleButton>
+  </ToggleButtonGroup>
+  <Button variant="text">Undo</Button>
+</Toolbar>
+```
+
+The Tab key stops at the toolbar only once. Inside, the left and right arrow keys, Home and End move between the tools,
+also between those in a group. Text fields, radio buttons and selects need the arrow keys themselves. From there, the Tab key
+goes on to the next tool.
+
+Give the toolbar an `aria-label`. All props, such as `className` and the `ref`, go to the `<div role="toolbar">`.
 
 ## Your own classes
 

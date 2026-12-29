@@ -86,6 +86,11 @@ export default function Home() {
               Tabs
             </Link>
           </li>
+          <li>
+            <Link href="/toolbar" className="text-primary-text hover:underline">
+              Toolbar
+            </Link>
+          </li>
         </ul>
       </nav>
 

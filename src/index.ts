@@ -9,4 +9,5 @@ export * from "./components/label/index.ts";
 export * from "./components/disclosure/index.ts";
 export * from "./components/accordion/index.ts";
 export * from "./components/tabs/index.ts";
+export * from "./components/toolbar/index.ts";
 export type * from "./types/index.ts";
