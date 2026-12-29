@@ -2,7 +2,8 @@
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
-[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label).
+[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
+[Dialog](#dialog).
 
 ## Use it in a Next.js project
 
@@ -225,6 +226,43 @@ follows its state, without props of its own:
 
 With another element in between, only the connection through `htmlFor` works. To hide the asterisk, use
 `className="after:content-none"`. All props, such as `className` and the `ref`, go to the `<label>`.
+
+## Dialog
+
+A modal window over the page. You keep the state, the dialog tells you when the user wants to close it:
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<Button onClick={() => setOpen(true)}>Edit name</Button>
+<Dialog open={open} onOpenChange={setOpen} title="Edit name">
+  <Input aria-label="Name" autoFocus />
+</Dialog>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `open` | boolean, required | |
+| `onOpenChange` | function that gets `false` when the user wants to close it, required | |
+| `title` | heading, also the name for screen readers | needs an `aria-label` |
+| `closeLabel` | name of the close button for screen readers, for example in another language | `Close` |
+| `closedby` | `any`: a click outside closes the dialog too, in browsers that support this native attribute | close button and Escape |
+| `className` | your own classes, see below | |
+
+All other props and the `ref` go to the native `<dialog>`. Its content only exists while it is open.
+
+At first the dialog itself has the focus, so that screen readers read its title. `autoFocus` on an element inside moves it
+there. While the dialog is open, the page behind it cannot be used or scrolled. Afterwards the focus returns to where it
+was before.
+
+To keep the dialog open, for example because of unsaved changes, do not set `open` to `false` in `onOpenChange`. For an
+important question, use `role="alertdialog"` and connect the text with `aria-describedby`.
+
+An open native popover inside the dialog closes first on Escape. If something of your own inside uses Escape, call
+`event.preventDefault()` in its `onKeyDown`, and the dialog stays open. Do not render overlays for the dialog into
+`document.body`, they would be behind it.
+
+For another width use `className="w-160"`, for another backdrop `className="backdrop:bg-black/20"`.
 
 ## Your own classes
 

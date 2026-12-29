@@ -144,6 +144,8 @@
 
     --astra-focus-ring: var(--astra-primary-600);
 
+    --astra-backdrop: rgb(0 0 0 / 0.5);
+
     /* Typography */
     --astra-text-body-sm: 0.875rem;
     --astra-text-body: 1rem;
@@ -185,6 +187,11 @@
     --astra-control-icon: 1em;
     --astra-control-leading: 1.5;
     --astra-control-weight: 500;
+
+    /* Overlays */
+    --astra-overlay-padding: 1.25rem;
+    --astra-overlay-gap: 0.75rem;
+    --astra-dialog-width: 32rem;
   }
 
   .dark {
@@ -371,6 +378,7 @@
   --color-content-text: var(--astra-content-text);
   --color-content-muted: var(--astra-content-muted);
   --color-focus-ring: var(--astra-focus-ring);
+  --color-backdrop: var(--astra-backdrop);
 
   --radius-control: var(--astra-radius-control);
   --radius-content: var(--astra-radius-content);
@@ -414,6 +422,8 @@
   --spacing-control-y-lg: var(--astra-control-y-lg);
   --spacing-control-gap: var(--astra-control-gap);
   --spacing-control-icon: var(--astra-control-icon);
+  --spacing-overlay: var(--astra-overlay-padding);
+  --spacing-overlay-gap: var(--astra-overlay-gap);
   --leading-control: var(--astra-control-leading);
   --font-weight-control: var(--astra-control-weight);
 }

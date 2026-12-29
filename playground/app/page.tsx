@@ -71,6 +71,11 @@ export default function Home() {
               Label
             </Link>
           </li>
+          <li>
+            <Link href="/dialog" className="text-primary-text hover:underline">
+              Dialog
+            </Link>
+          </li>
         </ul>
       </nav>
 
