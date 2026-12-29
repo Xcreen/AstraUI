@@ -3,7 +3,7 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Popover](#popover), [ListBox](#listbox), [Select](#select), [ComboBox](#combobox).
+[Popover](#popover), [ListBox](#listbox), [Select](#select), [ComboBox](#combobox), [Menu](#menu).
 
 ## Use it in a Next.js project
 
@@ -358,6 +358,35 @@ To search on a server, load the options yourself and turn off the filter:
 
 The field remembers the label of the chosen option, so later results do not need to contain it. If you set a `value` from
 the start, its option must be in the first `options`. Otherwise the field shows the bare `value`.
+
+## Menu
+
+A list of actions that a button opens. As for a [Popover](#popover), the `id` connects the two:
+
+```tsx
+<Button popoverTarget="actions" aria-haspopup="menu">Actions</Button>
+<Menu id="actions" aria-label="Actions">
+  <MenuItem onClick={edit}><EditIcon />Edit</MenuItem>
+  <MenuItem as={Link} href="/settings">Settings</MenuItem>
+  <hr />
+  <MenuItem className="text-danger-text" onClick={remove}>Delete</MenuItem>
+</Menu>
+```
+
+`Menu` takes the props of [Popover](#popover): `id`, `placement` and `className`. Give it an `aria-label`, and the button
+`aria-haspopup="menu"`, so that screen readers announce what it opens.
+
+| Prop of `MenuItem` | Values | Without it |
+| --- | --- | --- |
+| `onClick` | function that runs the action. The menu then closes on its own | |
+| `disabled` | boolean, not for links | usable |
+| `as` | `"a"`, the Next.js `Link` or another component | `"button"` |
+| `className` | your own classes, see below | |
+
+All other props go to the rendered element. An `<hr>` separates groups of items.
+
+The menu opens with the focus on its first item. Arrow keys, Home, End and first letters move between the items. After an
+action, Escape or Tab, the focus goes back to the button. For a choice that stays selected, use a [Select](#select).
 
 ## Your own classes
 

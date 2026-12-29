@@ -91,6 +91,11 @@ export default function Home() {
               ComboBox
             </Link>
           </li>
+          <li>
+            <Link href="/menu" className="text-primary-text hover:underline">
+              Menu
+            </Link>
+          </li>
         </ul>
       </nav>
 
