@@ -221,6 +221,11 @@ export default function Home() {
               InputGroup
             </Link>
           </li>
+          <li>
+            <Link href="/fieldset" className="text-primary-text hover:underline">
+              Fieldset
+            </Link>
+          </li>
         </ul>
       </nav>
 

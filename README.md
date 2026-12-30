@@ -8,7 +8,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
 [Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar),
 [Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description), [FieldError](#fielderror),
-[TextField](#textfield), [TextArea](#textarea), [InputGroup](#inputgroup).
+[TextField](#textfield), [TextArea](#textarea), [InputGroup](#inputgroup), [Fieldset](#fieldset).
 
 ## Use it in a Next.js project
 
@@ -973,6 +973,32 @@ An [Input](#input) with text, an icon or a [Button](#button) joined to it:
 All other props and the `ref` go to the `Input`. Screen readers do not announce the text together with the input, so
 name a unit in the label as well. As the input of a [TextField](#textfield), the group gets a label, a help text and an
 error message.
+
+## Fieldset
+
+Groups related fields under one legend and disables them together:
+
+```tsx
+<Fieldset legend="Address" description="We send the invoice here." disabled={saving}>
+  <TextField label="Street" />
+  <TextField label="City" />
+</Fieldset>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `legend` | name of the group | needs an `aria-label` |
+| `description` | help text below the legend | no help text |
+| `error` | error message for the whole group below its fields | no message |
+| `invalid` | boolean: legend in the error color with or without a message | follows `error` |
+| `disabled` | boolean: disables everything in it, a field cannot opt out | usable |
+| `className` | your own classes, see below | |
+
+All other props and the `ref` go to the `<fieldset>`. `invalid` and `error` do not mark the fields themselves, so set
+`invalid` on those that are wrong.
+
+It has no border of its own. To add one, use `className="rounded-content border border-content-border p-4"`, and reach
+the legend with `className="[&>legend]:text-heading-5"`. The space between the fields is `--astra-fieldset-gap`.
 
 ## Your own classes
 

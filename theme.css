@@ -190,6 +190,8 @@
 
     /* Between the parts of a field: label, control, help text and error */
     --astra-field-gap: 0.25rem;
+    /* Between the fields of a group */
+    --astra-fieldset-gap: 0.75rem;
 
     /* Progress bar */
     --astra-progress-height-sm: 0.25rem;
@@ -456,6 +458,7 @@
   --leading-control: var(--astra-control-leading);
   --font-weight-control: var(--astra-control-weight);
   --spacing-field-gap: var(--astra-field-gap);
+  --spacing-fieldset-gap: var(--astra-fieldset-gap);
 
   --animate-progress: astra-progress 1.5s ease-in-out infinite;
 
