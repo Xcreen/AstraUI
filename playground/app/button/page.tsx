@@ -57,6 +57,12 @@ export default function ButtonPage() {
         </Button>
       </Example>
 
+      <Example page="button" title="Full width">
+        <div className="w-60">
+          <Button fluid>Continue</Button>
+        </div>
+      </Example>
+
       <Example page="button" title="Rounded">
         <Button rounded>Filled</Button>
         <Button rounded variant="outlined">

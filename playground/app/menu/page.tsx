@@ -39,7 +39,7 @@ export default function MenuPage() {
             Move
           </MenuItem>
           <hr />
-          <MenuItem className="text-danger-text">
+          <MenuItem severity="danger">
             <Icon name="close" />
             Delete
           </MenuItem>

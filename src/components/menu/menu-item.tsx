@@ -1,4 +1,5 @@
 import type { ElementType } from "react";
+import { textColors } from "../../utils/text-colors.ts";
 import { rendersButton } from "../button/renders-button.ts";
 import type { MenuItemProps } from "./menu.types.ts";
 
@@ -9,7 +10,7 @@ const base =
   "astra:disabled:pointer-events-none astra:disabled:opacity-(--astra-disabled-opacity) " +
   "astra:[&>svg]:size-control-icon astra:[&>svg]:shrink-0";
 
-export function MenuItem<T extends ElementType = "button">({ as, className, ...props }: MenuItemProps<T>) {
+export function MenuItem<T extends ElementType = "button">({ as, severity, className, ...props }: MenuItemProps<T>) {
   const Component: ElementType = as ?? "button";
 
   return (
@@ -19,7 +20,7 @@ export function MenuItem<T extends ElementType = "button">({ as, className, ...p
       // The arrow keys move the focus, Tab leaves the menu.
       tabIndex={-1}
       {...props}
-      className={className ? `${base} ${className}` : base}
+      className={[base, severity && textColors[severity], className].filter(Boolean).join(" ")}
     />
   );
 }

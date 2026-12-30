@@ -16,6 +16,8 @@ type ButtonOwnProps<T extends ElementType> = {
   rounded?: boolean;
   /** Square button for a single icon. Give it an `aria-label`, otherwise screen readers cannot name it. */
   iconOnly?: boolean;
+  /** Takes the full width of the container. */
+  fluid?: boolean;
   /**
    * Shows a spinner in place of the icon and ignores clicks. Unlike `disabled`, the button keeps the keyboard focus.
    * Like `disabled`, it only exists for elements that can be disabled, so not for links.

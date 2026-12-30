@@ -68,7 +68,7 @@ export default function TablePage() {
           columns={columns}
           rows={[]}
           rowKey={(order) => order.id}
-          empty="Nobody has returned anything."
+          emptyMessage="Nobody has returned anything."
         />
       </Example>
 

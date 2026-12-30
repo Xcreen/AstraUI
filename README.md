@@ -49,6 +49,7 @@ import { Button } from "astraui";
 | `size` | `small`, `large` | normal size |
 | `raised`, `rounded` | boolean | no shadow, normal radius |
 | `iconOnly` | boolean, needs an `aria-label` | width follows the content |
+| `fluid` | boolean: full width of the container | width follows the content |
 | `disabled` | boolean, not for links | usable |
 | `loading` | boolean, not for links: shows a spinner and ignores clicks | not loading |
 | `as` | `"a"`, the Next.js `Link` or another component | `"button"` |
@@ -110,7 +111,7 @@ A button that stays pressed until the next click, for example for "Like" or "Mut
 | `variant` | `outlined`, `text`: look while not pressed | filled |
 | `value` | string, names the button in a [ToggleButtonGroup](#togglebuttongroup) | not part of the group's selection |
 
-`size`, `raised`, `rounded`, `iconOnly`, `disabled`, `loading`, `className` and all other props work as for
+`size`, `raised`, `rounded`, `iconOnly`, `fluid`, `disabled`, `loading`, `className` and all other props work as for
 [Button](#button), except for `as` and `severity`.
 
 Screen readers announce the state through `aria-pressed`. So keep the label the same in both states: "Mute, pressed" is
@@ -468,7 +469,7 @@ A list of actions that a button opens. As for a [Popover](#popover), the `id` co
   <MenuItem onClick={edit}><EditIcon />Edit</MenuItem>
   <MenuItem as={Link} href="/settings">Settings</MenuItem>
   <hr />
-  <MenuItem className="text-danger-text" onClick={remove}>Delete</MenuItem>
+  <MenuItem severity="danger" onClick={remove}>Delete</MenuItem>
 </Menu>
 ```
 
@@ -478,6 +479,7 @@ A list of actions that a button opens. As for a [Popover](#popover), the `id` co
 | Prop of `MenuItem` | Values | Without it |
 | --- | --- | --- |
 | `onClick` | function that runs the action. The menu then closes on its own | |
+| `severity` | as for [Button](#button): color of the text | color of normal text |
 | `disabled` | boolean, not for links | usable |
 | `as` | `"a"`, the Next.js `Link` or another component | `"button"` |
 | `className` | your own classes, see below | |
@@ -664,7 +666,7 @@ A table with a caption and column headers:
   ]}
   rows={people}
   rowKey={(person) => person.id}
-  empty="Nobody has joined yet."
+  emptyMessage="Nobody has joined yet."
 />
 ```
 
@@ -674,7 +676,7 @@ A table with a caption and column headers:
 | `columns` | list of columns, see below | required |
 | `rows` | list with one object per row | required |
 | `rowKey` | function that returns what identifies a row | required |
-| `empty` | shown when there are no rows | `"No entries"` |
+| `emptyMessage` | shown when there are no rows | `"No entries"` |
 | `size` | `small`, `large` | normal size |
 | `className`, `style` | for the element around the table | |
 
@@ -817,6 +819,7 @@ const [open, setOpen] = useState(false);
 | `open` | boolean, required | |
 | `onOpenChange` | function that gets `false` when the user wants to close it, required | |
 | `title` | heading, also the name for screen readers | needs an `aria-label` |
+| `actions` | buttons or links in a row below the content | no row |
 | `closeLabel` | name of the close button for screen readers, for example in another language | `Close` |
 | `closedby` | `any`: a click outside closes the dialog too, in browsers that support this native attribute | close button and Escape |
 | `className` | your own classes, see below | |
@@ -826,6 +829,14 @@ All other props and the `ref` go to the native `<dialog>`. Its content only exis
 At first the dialog itself has the focus, so that screen readers read its title. `autoFocus` on an element inside moves it
 there. While the dialog is open, the page behind it cannot be used or scrolled. Afterwards the focus returns to where it
 was before.
+
+A submit button in `actions` is outside of the form, so connect the two:
+
+```tsx
+<Dialog open={open} onOpenChange={setOpen} title="Edit name" actions={<Button type="submit" form="name">Save</Button>}>
+  <form id="name" onSubmit={save}>…</form>
+</Dialog>
+```
 
 To keep the dialog open, for example because of unsaved changes, do not set `open` to `false` in `onOpenChange`. For an
 important question, use `role="alertdialog"` and connect the text with `aria-describedby`.
@@ -851,7 +862,7 @@ A panel that slides in from the side, with the focus, Escape and scrolling behav
 | --- | --- | --- |
 | `position` | `left`, `right`: side of the screen | `left` |
 | `closedby` | `closerequest`: a click outside does not close it | a click outside closes it, in browsers that support this native attribute |
-| `open`, `onOpenChange`, `title`, `closeLabel`, `className` | as for [Dialog](#dialog) | |
+| `open`, `onOpenChange`, `title`, `actions`, `closeLabel`, `className` | as for [Dialog](#dialog) | |
 
 On small screens a strip of the page stays visible next to it. For another width use `className="w-96"`.
 
@@ -876,7 +887,7 @@ toast({ title: "Saved", severity: "success" });
 | --- | --- | --- |
 | `title` | text, required | |
 | `description` | more text or elements such as a button below the title | |
-| `severity` | as for [Button](#button) | primary color |
+| `severity` | as for [Button](#button), sets color and icon | primary color |
 | `duration` | milliseconds until the message hides itself, `Infinity`: it stays until the user closes it | `5000` |
 
 `toast` returns a function that removes the message, for example for an "Undo" button inside it.

@@ -28,16 +28,18 @@ export function ConfirmDemo() {
           title="Discard message?"
           aria-describedby="discard-text"
           className="max-w-sm"
+          actions={
+            <>
+              <Button severity="secondary" autoFocus onClick={() => setConfirming(false)}>
+                Keep writing
+              </Button>
+              <Button severity="danger" onClick={discard}>
+                Discard
+              </Button>
+            </>
+          }
         >
           <p id="discard-text">Your text will be lost.</p>
-          <div className="mt-4 flex justify-end gap-2">
-            <Button severity="secondary" autoFocus onClick={() => setConfirming(false)}>
-              Keep writing
-            </Button>
-            <Button severity="danger" onClick={discard}>
-              Discard
-            </Button>
-          </div>
         </Dialog>
       </Dialog>
     </>

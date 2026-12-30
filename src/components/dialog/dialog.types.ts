@@ -7,6 +7,8 @@ export type DialogProps = Omit<ComponentProps<"dialog">, "open" | "title"> & {
   onOpenChange: (open: boolean) => void;
   /** Heading, also the name for screen readers. Without one, the dialog needs an `aria-label`. */
   title?: ReactNode;
+  /** Buttons or links in a row below the content. A submit button there needs the `id` of the form as its `form`. */
+  actions?: ReactNode;
   /** Name of the close button for screen readers. Defaults to `"Close"`. */
   closeLabel?: string;
   /** Added to the dialog's own classes. Wins if both set the same property. */

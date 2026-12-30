@@ -11,9 +11,23 @@ export function FormDemo() {
     <>
       <Button onClick={() => setOpen(true)}>Edit name</Button>
       <span>Hello {name}</span>
-      <Dialog open={open} onOpenChange={setOpen} title="Edit name">
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        title="Edit name"
+        actions={
+          <>
+            <Button severity="secondary" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" form="name-form">
+              Save
+            </Button>
+          </>
+        }
+      >
         <form
-          className="flex flex-col gap-4"
+          id="name-form"
           onSubmit={(event) => {
             event.preventDefault();
             setName(String(new FormData(event.currentTarget).get("name")));
@@ -23,12 +37,6 @@ export function FormDemo() {
           <div className="flex flex-col gap-1">
             <Label htmlFor="dialog-name">Name</Label>
             <Input id="dialog-name" name="name" defaultValue={name} required autoFocus />
-          </div>
-          <div className="flex justify-end gap-2">
-            <Button severity="secondary" onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
-            <Button type="submit">Save</Button>
           </div>
         </form>
       </Dialog>

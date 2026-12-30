@@ -62,6 +62,7 @@ export function Button<T extends ElementType = "button">({
   raised,
   rounded,
   iconOnly,
+  fluid,
   loading,
   className,
   children,
@@ -81,6 +82,7 @@ export function Button<T extends ElementType = "button">({
     iconOnly ? iconOnlySizes[scale] : paddings[scale],
     rounded ? "astra:rounded-pill" : "astra:rounded-control",
     raised && "astra:shadow-raised",
+    fluid && "astra:w-full",
     // The spinner comes first and takes the place of the icon.
     loading && "astra:[&>svg:not(:first-child)]:hidden",
     className,
