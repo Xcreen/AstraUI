@@ -24,7 +24,7 @@ export type TableProps<Row> = Omit<ComponentProps<"table">, "children"> & {
   /** Returns what identifies a row, for example its id. */
   rowKey: (row: Row) => Key;
   /** Shown instead of the rows when there are none. Defaults to `"No entries"`. */
-  empty?: ReactNode;
+  emptyMessage?: ReactNode;
   /** Text size and padding of the cells. */
   size?: Size;
 };

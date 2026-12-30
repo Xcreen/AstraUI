@@ -2,6 +2,7 @@
 
 import { type FocusEvent, type RefCallback, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { SeverityIcon } from "../../utils/severity-icon.tsx";
 import { textColors } from "../../utils/text-colors.ts";
 import { Button } from "../button/index.ts";
 import { getQueue, type QueuedToast, removeToast, subscribeToQueue } from "./toast.ts";
@@ -17,7 +18,7 @@ const area =
   "astra:flex-col astra:gap-(--astra-toast-gap) astra:overflow-visible astra:bg-transparent";
 
 const message =
-  "astra:flex astra:items-start astra:justify-between astra:gap-(--astra-toast-gap) astra:rounded-content astra:border astra:border-current astra:bg-content astra:p-(--astra-toast-gap) " +
+  "astra:flex astra:items-start astra:gap-(--astra-toast-gap) astra:rounded-content astra:border astra:border-current astra:bg-content astra:p-(--astra-toast-gap) " +
   "astra:text-body-sm astra:shadow-raised astra:transition-opacity astra:starting:opacity-0";
 
 export function Toaster(props: ToasterProps) {
@@ -122,7 +123,10 @@ function Toast({
 
   return (
     <div ref={ref} aria-atomic className={`${message} ${textColors[severity ?? "primary"]}`}>
-      <div className="astra:min-w-0 astra:wrap-break-word">
+      <span aria-hidden className="astra:shrink-0 astra:[&>svg]:size-[1lh]">
+        <SeverityIcon severity={severity} />
+      </span>
+      <div className="astra:min-w-0 astra:flex-1 astra:wrap-break-word">
         <div className="astra:font-control">{title}</div>
         {description && <div className="astra:text-content-text">{description}</div>}
       </div>

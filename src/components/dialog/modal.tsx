@@ -24,6 +24,7 @@ function OpenModal({
   onClose,
   className,
   children,
+  actions,
   ref,
   ...props
 }: Omit<DialogProps, "open"> & { look: string }) {
@@ -106,6 +107,11 @@ function OpenModal({
             </Button>
           </div>
           {children}
+          {actions && (
+            <div className="astra:mt-(--astra-dialog-gap) astra:flex astra:flex-wrap astra:justify-end astra:gap-control-gap">
+              {actions}
+            </div>
+          )}
         </>
       )}
     </dialog>

@@ -102,6 +102,7 @@ test("adds className to its own classes, which are all in the layer that classNa
   expect(dialog().classList.contains("bg-amber-200")).toBe(true);
   expect(dialog().classList.contains("astra:bg-content")).toBe(true);
 
-  rerender(<Dialog open onOpenChange={vi.fn()} title="Details" />);
+  rerender(<Dialog open onOpenChange={vi.fn()} title="Details" actions="Save" />);
+  expect(dialog().textContent).toBe("DetailsSave");
   await expectOwnClasses([dialog(), ...dialog().querySelectorAll("*")]);
 });

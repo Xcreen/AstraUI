@@ -11,7 +11,7 @@ export function FilterDemo() {
     <>
       <Button onClick={() => setOpen(true)}>Filter</Button>
       <span>{inStock ? "Only products in stock" : "All products"}</span>
-      <Drawer open={open} onOpenChange={setOpen} position="right" title="Filter">
+      <Drawer open={open} onOpenChange={setOpen} position="right" title="Filter" actions={<Button onClick={() => setOpen(false)}>Done</Button>}>
         <Checkbox checked={inStock} onCheckedChange={setInStock}>
           In stock
         </Checkbox>

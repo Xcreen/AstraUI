@@ -82,7 +82,10 @@ test("adds className to its own classes, which are all in the layer that classNa
   rerender(
     <Menu id="own">
       <MenuItem>Own</MenuItem>
+      <MenuItem severity="danger">Delete</MenuItem>
     </Menu>,
   );
+  expect(screen.getByText("Own").classList.contains("astra:text-danger-text")).toBe(false);
+  expect(screen.getByText("Delete").classList.contains("astra:text-danger-text")).toBe(true);
   await expectOwnClasses([...container.querySelectorAll("*")]);
 });

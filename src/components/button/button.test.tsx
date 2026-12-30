@@ -152,7 +152,7 @@ test("every class of its own exists and is in the layer that className wins agai
     for (const severity of severities)
       for (const size of sizes)
         for (const on of [true, false])
-          render(<Button variant={variant} severity={severity} size={size} raised={on} rounded={on} iconOnly={on} loading={on} />);
+          render(<Button variant={variant} severity={severity} size={size} raised={on} rounded={on} iconOnly={on} fluid={on} loading={on} />);
 
   await expectOwnClasses(screen.getAllByRole("button").flatMap((button) => [button, ...button.querySelectorAll("svg")]));
 });

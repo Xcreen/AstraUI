@@ -32,10 +32,10 @@ test("says that there are no rows, over the full width", () => {
   expect(screen.getByRole<HTMLTableCellElement>("cell", { name: "No entries" }).colSpan).toBe(3);
   expect(screen.getAllByRole("columnheader")).toHaveLength(3);
 
-  rerender(<Table caption="Team" columns={columns} rows={[]} rowKey={id} empty="Nobody yet" />);
+  rerender(<Table caption="Team" columns={columns} rows={[]} rowKey={id} emptyMessage="Nobody yet" />);
   expect(screen.getByRole("cell").textContent).toBe("Nobody yet");
 
-  rerender(<Table caption="Team" columns={columns} rows={people} rowKey={id} empty="Nobody yet" />);
+  rerender(<Table caption="Team" columns={columns} rows={people} rowKey={id} emptyMessage="Nobody yet" />);
   expect(screen.queryByText("Nobody yet")).toBeNull();
 });
 

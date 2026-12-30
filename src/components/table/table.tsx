@@ -28,7 +28,7 @@ export function Table<Row>({
   columns,
   rows,
   rowKey,
-  empty = "No entries",
+  emptyMessage = "No entries",
   size,
   className,
   style,
@@ -86,7 +86,7 @@ export function Table<Row>({
           {rows.length === 0 && (
             <tr>
               <td colSpan={columns.length} className={`${padding} astra:text-center astra:text-content-muted`}>
-                {empty}
+                {emptyMessage}
               </td>
             </tr>
           )}
