@@ -4,6 +4,9 @@
   "description": "React UI components for Next.js, styled with Tailwind CSS",
   "repository": "github:Xcreen/AstraUI",
   "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": "./dist/index.js",
     "./theme.css": "./theme.css"

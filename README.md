@@ -33,6 +33,27 @@ Components are imported from the package:
 import { Button } from "astraui";
 ```
 
+## A whole form
+
+`Field` puts a label, a help text and an error message around an input. Everything works in a native form, so
+`FormData`, `required` and a reset need no state:
+
+```tsx
+<form onSubmit={save}>
+  <Field label="Name" name="name" required />
+  <Field as={Select} label="Country" name="country" options={countries} required />
+  <Field as={TextArea} label="Details" name="details" rows={3} />
+  <RadioGroup legend="Access" name="access" defaultValue="public">
+    <Radio value="public">Public</Radio>
+    <Radio value="invited">Only with an invitation</Radio>
+  </RadioGroup>
+  <Checkbox name="terms" required>I accept the terms</Checkbox>
+  <Button type="submit">Create</Button>
+</form>
+```
+
+The browser checks the fields before it sends the form. For errors from your server, use the `error` prop.
+
 ## Button
 
 ```tsx

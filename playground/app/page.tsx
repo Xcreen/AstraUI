@@ -241,6 +241,11 @@ export default function Home() {
               Switch
             </Link>
           </li>
+          <li>
+            <Link href="/form" className="text-primary-text hover:underline">
+              A whole form
+            </Link>
+          </li>
         </ul>
       </nav>
 
