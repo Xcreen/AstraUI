@@ -6,7 +6,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox), [Select](#select),
 [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip), [Disclosure](#disclosure), [Accordion](#accordion),
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
-[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton).
+[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar).
 
 ## Use it in a Next.js project
 
@@ -768,6 +768,28 @@ Keeps the space free while content is loading:
 
 Use the size of the content that will follow, so that the page does not jump: `h-[3lh]` for three lines of text,
 `size-16` for a picture. Screen readers skip skeletons, so set `aria-busy` on the element that is loading.
+
+## ProgressBar
+
+Shows how far some work is, or only that it is running:
+
+```tsx
+<Label htmlFor="upload">Upload</Label>
+<ProgressBar id="upload" value={40} />
+
+<ProgressBar aria-label="Searching" />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `value` | number from 0 to `max` | the bar keeps moving, for work of unknown duration |
+| `max` | number at which the work is done | `100` |
+| `severity` | `secondary`, `success`, `info`, `warn`, `danger`, `contrast` | primary color |
+| `size` | `small`, `large` | normal size |
+| `className` | your own classes, see below | |
+
+All other props and the `ref` go to the native `<progress>`. It needs a [Label](#label) or an `aria-label`. To change
+the color of the bar, use a text color such as `className="text-amber-500"`, `bg-*` changes the background.
 
 ## Your own classes
 
