@@ -3,9 +3,9 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label), [Spinner](#spinner),
-[Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [Disclosure](#disclosure),
-[Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination),
-[Table](#table), [Avatar](#avatar).
+[Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox), [Select](#select),
+[ComboBox](#combobox), [Disclosure](#disclosure), [Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar),
+[Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table), [Avatar](#avatar).
 
 ## Use it in a Next.js project
 
@@ -346,6 +346,108 @@ you when it opens or closes. React also calls `onToggle` for popovers inside it,
 It needs no portal: the browser shows it above everything else, also in an open `<dialog>`. There, Escape closes the
 popover first and the dialog the next time. Render it inside the dialog, everything outside is blocked. The position needs
 Chrome 133, Firefox 147 or Safari 26.
+
+## ListBox
+
+A list that is always visible, with one or several selected options:
+
+```tsx
+const countries = [
+  { value: "de", label: "Germany" },
+  { value: "gr", label: "Greece", disabled: true },
+];
+
+<ListBox aria-label="Country" options={countries} defaultValue="de" />
+<ListBox multiple aria-label="Countries" options={countries} value={selected} onValueChange={setSelected} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `options` | array of `{ value, label, disabled }`, required. Every `value` must be unique | |
+| `multiple` | boolean: several options can be selected | one at a time |
+| `value` | string or `null`, with `multiple` an array of strings, if you keep the state yourself | the list keeps the state |
+| `defaultValue` | same as `value`: selected at the start | none selected |
+| `onValueChange` | function that gets the new `value` | |
+| `size` | `small`, `large` | normal size |
+| `disabled` | boolean | usable |
+| `className` | your own classes, see below | |
+
+All other props and the `ref` go to the `<ul role="listbox">`. Give it an `aria-label`.
+
+Arrow keys, Home, End and the first letters of a label move through the list without selecting. Enter or Space selects.
+To limit the height, use `className="max-h-60"`, the list then scrolls. For your own look of the selected options, use
+`className="[&>[aria-selected=true]]:bg-amber-200"`.
+
+## Select
+
+A button that opens a list to choose from:
+
+```tsx
+<Label htmlFor="country">Country</Label>
+<Select id="country" name="country" options={countries} placeholder="Choose a country" />
+
+<Select multiple aria-label="Countries" options={countries} value={selected} onValueChange={setSelected} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `options`, `multiple`, `value`, `defaultValue`, `onValueChange` | as for [ListBox](#listbox) | |
+| `placeholder` | text to show while nothing is selected | empty |
+| `name`, `form`, `required` | as for a native `<select>` | not part of a form |
+| `variant`, `size`, `invalid`, `fluid` | as for [Input](#input) | |
+| `disabled` | boolean | usable |
+| `className` | your own classes for the button, see below | |
+
+All other props and the `ref` go to the `<button>`. Every select needs a [Label](#label) or an `aria-label`. The label
+follows `required`, `invalid` and `disabled` as for an input.
+
+In a form it submits the `value` of every selected option under its `name`, and nothing if none is selected. Without a
+`required` value the form is not sent, and the select turns red and gets the focus. It does not show the browser's own
+message, so write one next to it if you need it.
+
+Enter, Space and the arrow keys open the list, where the keyboard works as in a [ListBox](#listbox). With `multiple`, the
+list stays open after a choice. Escape closes it, in an open dialog too.
+
+The width does not depend on the selected text. Set it with `className="w-60"` or `fluid`.
+
+## ComboBox
+
+A text field that suggests options while you type:
+
+```tsx
+<Label htmlFor="country">Country</Label>
+<ComboBox id="country" name="country" options={countries} />
+
+<ComboBox allowCustom aria-label="Tag" options={tags} value={tag} onValueChange={setTag} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `options` | as for [ListBox](#listbox), required | |
+| `value` | string or `null`, if you keep the state yourself | the field keeps the state |
+| `defaultValue` | same as `value`: chosen at the start | none chosen |
+| `onValueChange` | function that gets the new `value`, or `null` after the text was deleted | |
+| `allowCustom` | boolean: other text is allowed too and becomes the `value` | only options |
+| `onInputValueChange` | function that gets the text on every keystroke | |
+| `filter` | `false`: show all `options`, because they already fit the text | options that contain the text |
+| `loading` | boolean: shows `loadingMessage` in the list | not loading |
+| `loadingMessage`, `emptyMessage` | text | "Loading…", "No results" |
+
+All other props and the `ref` go to the [Input](#input), for example `size`, `variant`, `invalid`, `required` and
+`placeholder`. In a form it submits the `value` of the option under its `name`, not the visible label.
+
+The list opens on typing, on a click and with the arrow keys. Enter takes the marked option, Escape closes the list. On
+leaving the field, a text that matches a label is taken, and any other text goes back to the last choice unless
+`allowCustom` is set.
+
+To search on a server, load the options yourself and turn off the filter:
+
+```tsx
+<ComboBox aria-label="City" filter={false} loading={loading} options={cities} onInputValueChange={search} />
+```
+
+The field remembers the label of the chosen option, so later results do not need to contain it. If you set a `value` from
+the start, its option must be in the first `options`. Otherwise the field shows the bare `value`.
 
 ## Disclosure
 

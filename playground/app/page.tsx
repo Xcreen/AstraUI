@@ -97,6 +97,21 @@ export default function Home() {
             </Link>
           </li>
           <li>
+            <Link href="/list-box" className="text-primary-text hover:underline">
+              ListBox
+            </Link>
+          </li>
+          <li>
+            <Link href="/select" className="text-primary-text hover:underline">
+              Select
+            </Link>
+          </li>
+          <li>
+            <Link href="/combo-box" className="text-primary-text hover:underline">
+              ComboBox
+            </Link>
+          </li>
+          <li>
             <Link href="/disclosure" className="text-primary-text hover:underline">
               Disclosure
             </Link>

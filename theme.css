@@ -198,6 +198,9 @@
     /* Overlays: popovers, menus, lists */
     --astra-overlay-gap: 0.25rem;
     --astra-overlay-padding: 0.75rem;
+    --astra-list-padding: 0.25rem;
+    --astra-list-height: 18rem;
+    --astra-select-width: 10rem;
   }
 
   .dark {
