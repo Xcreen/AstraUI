@@ -1,4 +1,4 @@
-import { TextArea, TextField } from "astraui";
+import { TextArea, Field } from "astraui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Example } from "../example";
@@ -24,8 +24,8 @@ export default function TextAreaPage() {
       </Example>
 
       <Example page="text-area" title="With label, help text and error">
-        <TextField as={TextArea} label="Bio" rows={4} description="Visible on your profile." />
-        <TextField as={TextArea} label="Reason" rows={4} required error="Enter a reason." />
+        <Field as={TextArea} label="Bio" rows={4} description="Visible on your profile." />
+        <Field as={TextArea} label="Reason" rows={4} required error="Enter a reason." />
       </Example>
 
       <Example page="text-area" title="Filled">

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, TextField } from "astraui";
+import { Button, Field } from "astraui";
 import { useState } from "react";
 
 export function ValidationDemo() {
@@ -17,7 +17,7 @@ export function ValidationDemo() {
         if (!email.validity.valid) email.focus();
       }}
     >
-      <TextField
+      <Field
         label="Work email"
         name="email"
         type="email"

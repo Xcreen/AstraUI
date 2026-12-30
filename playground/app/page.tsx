@@ -207,8 +207,8 @@ export default function Home() {
             </Link>
           </li>
           <li>
-            <Link href="/text-field" className="text-primary-text hover:underline">
-              TextField
+            <Link href="/field" className="text-primary-text hover:underline">
+              Field
             </Link>
           </li>
           <li>

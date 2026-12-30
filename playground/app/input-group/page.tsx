@@ -1,4 +1,4 @@
-import { Button, InputGroup, TextField } from "astraui";
+import { Button, InputGroup, Field } from "astraui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "../demo-icon";
@@ -36,7 +36,7 @@ export default function InputGroupPage() {
       </Example>
 
       <Example page="input-group" title="With label, help text and error">
-        <TextField
+        <Field
           as={InputGroup}
           label="Budget in euros"
           after="€"
@@ -44,8 +44,8 @@ export default function InputGroupPage() {
           required
           description="Per month, without tax."
         />
-        <TextField as={InputGroup} label="Website" before="https://" error="Enter an address." />
-        <TextField as={InputGroup} label="Discount in percent" after="%" disabled defaultValue="10" />
+        <Field as={InputGroup} label="Website" before="https://" error="Enter an address." />
+        <Field as={InputGroup} label="Discount in percent" after="%" disabled defaultValue="10" />
       </Example>
 
       <Example page="input-group" title="Sizes">

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("an invalid email address is announced with help text and error", async ({ page }) => {
-  await page.goto("/text-field");
+  await page.goto("/field");
   const email = page.getByRole("textbox", { name: "Work email", exact: true });
   await expect(email).toHaveAccessibleDescription("We only use it for receipts.");
 
@@ -13,7 +13,7 @@ test("an invalid email address is announced with help text and error", async ({ 
 });
 
 test("a long help text wraps at the width of the input", async ({ page }) => {
-  await page.goto("/text-field");
+  await page.goto("/field");
   const width = async (locator: ReturnType<typeof page.locator>) => (await locator.boundingBox())!.width;
   const input = page.getByRole("textbox", { name: "Project" });
   expect(await width(input)).toBe(320);
@@ -21,7 +21,7 @@ test("a long help text wraps at the width of the input", async ({ page }) => {
 });
 
 test("a required input that was left empty looks invalid, like its label", async ({ page }) => {
-  await page.goto("/text-field");
+  await page.goto("/field");
   const [input, label] = [page.getByLabel("Name", { exact: true }), page.locator("label", { hasText: "Name" }).first()];
   const color = await label.evaluate((element) => getComputedStyle(element).color);
   await input.fill("Ada");

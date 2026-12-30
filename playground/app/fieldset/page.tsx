@@ -1,4 +1,4 @@
-import { Button, Checkbox, Fieldset, TextField } from "astraui";
+import { Button, Checkbox, Fieldset, Field } from "astraui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Example } from "../example";
@@ -21,21 +21,21 @@ export default function FieldsetPage() {
 
       <Example page="fieldset" title="Basic">
         <Fieldset legend="Address" description="We send the invoice here.">
-          <TextField label="Street" autoComplete="street-address" />
-          <TextField label="City" autoComplete="address-level2" />
+          <Field label="Street" autoComplete="street-address" />
+          <Field label="City" autoComplete="address-level2" />
         </Fieldset>
       </Example>
 
       <Example page="fieldset" title="Error for the whole group">
         <Fieldset legend="Period" error="The end must be after the start.">
-          <TextField label="Start" type="date" defaultValue="2027-02-01" />
-          <TextField label="End" type="date" defaultValue="2027-01-01" />
+          <Field label="Start" type="date" defaultValue="2027-02-01" />
+          <Field label="End" type="date" defaultValue="2027-01-01" />
         </Fieldset>
       </Example>
 
       <Example page="fieldset" title="Disabled">
         <Fieldset disabled legend="Payment" description="Choose a plan first.">
-          <TextField label="Card number" />
+          <Field label="Card number" />
           <Checkbox>Save for next time</Checkbox>
           <Button>Pay</Button>
         </Fieldset>
@@ -46,8 +46,8 @@ export default function FieldsetPage() {
           className="gap-5 rounded-content border border-amber-400 p-4 [&>legend]:px-2 [&>legend]:text-heading-5"
           legend="Profile"
         >
-          <TextField label="Name" />
-          <TextField label="Nickname" />
+          <Field label="Name" />
+          <Field label="Nickname" />
         </Fieldset>
       </Example>
     </main>
