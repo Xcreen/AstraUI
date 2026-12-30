@@ -117,6 +117,11 @@ export default function Home() {
             </Link>
           </li>
           <li>
+            <Link href="/tooltip" className="text-primary-text hover:underline">
+              Tooltip
+            </Link>
+          </li>
+          <li>
             <Link href="/disclosure" className="text-primary-text hover:underline">
               Disclosure
             </Link>

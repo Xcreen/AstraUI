@@ -15,6 +15,7 @@ for (const route of [
   "/select",
   "/combo-box",
   "/menu",
+  "/tooltip",
   "/disclosure",
   "/accordion",
   "/tabs",
