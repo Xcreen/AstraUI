@@ -97,6 +97,31 @@ export default function Home() {
             </Link>
           </li>
           <li>
+            <Link href="/list-box" className="text-primary-text hover:underline">
+              ListBox
+            </Link>
+          </li>
+          <li>
+            <Link href="/select" className="text-primary-text hover:underline">
+              Select
+            </Link>
+          </li>
+          <li>
+            <Link href="/combo-box" className="text-primary-text hover:underline">
+              ComboBox
+            </Link>
+          </li>
+          <li>
+            <Link href="/menu" className="text-primary-text hover:underline">
+              Menu
+            </Link>
+          </li>
+          <li>
+            <Link href="/tooltip" className="text-primary-text hover:underline">
+              Tooltip
+            </Link>
+          </li>
+          <li>
             <Link href="/disclosure" className="text-primary-text hover:underline">
               Disclosure
             </Link>
@@ -124,6 +149,16 @@ export default function Home() {
           <li>
             <Link href="/pagination" className="text-primary-text hover:underline">
               Pagination
+            </Link>
+          </li>
+          <li>
+            <Link href="/table" className="text-primary-text hover:underline">
+              Table
+            </Link>
+          </li>
+          <li>
+            <Link href="/avatar" className="text-primary-text hover:underline">
+              Avatar
             </Link>
           </li>
           <li>

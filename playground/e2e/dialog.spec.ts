@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 
 test.beforeEach(({ page }) => page.goto("/dialog"));
 
@@ -52,20 +52,34 @@ test("Escape closes only the inner dialog and never bypasses the parent", async 
   await expect(outer).toBeHidden();
 });
 
-test("Escape closes an open popover first, then the dialog", async ({ page }) => {
-  await page.getByRole("button", { name: "Show details" }).click();
-  const dialog = page.getByRole("dialog", { name: "Order details" });
-  await dialog.evaluate((element) => {
-    element.insertAdjacentHTML("beforeend", `<button popovertarget="tip">Tip</button><div id="tip" popover>Tip text</div>`);
-  });
-  await page.getByRole("button", { name: "Tip" }).click();
-  await expect(page.getByText("Tip text")).toBeVisible();
+test("Escape closes whatever is open inside first, then the dialog", async ({ page }) => {
+  const task = page.getByRole("button", { name: "Task", exact: true });
+  await task.press("Enter");
+  await page.getByRole("menuitem", { name: "Edit…" }).press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Edit task" });
+  await expect(dialog).toBeFocused();
+
+  const escape = async (inside: Locator) => {
+    await expect(inside).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Escape");
+    await expect(inside).toBeHidden();
+    await expect(dialog).toBeVisible();
+  };
+  await dialog.getByRole("combobox", { name: "Owner" }).click();
+  await escape(dialog.getByRole("option", { name: "Grace" }));
+  await dialog.getByRole("combobox", { name: "Reviewer" }).pressSequentially("gr");
+  await escape(dialog.getByRole("option", { name: "Grace" }));
+  await dialog.getByRole("button", { name: "Details" }).press("Enter");
+  await escape(dialog.getByText("Created yesterday"));
+  await dialog.getByRole("button", { name: "More" }).press("Enter");
+  await escape(dialog.getByRole("menuitem", { name: "Duplicate" }));
+  await dialog.getByRole("button", { name: "Details" }).focus();
+  await page.keyboard.press("Tab");
+  await escape(dialog.getByRole("tooltip"));
 
   await page.keyboard.press("Escape");
-  await expect(page.getByText("Tip text")).toBeHidden();
-  await expect(dialog).toBeVisible();
-  await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+  await expect(task).toBeFocused();
 });
 
 test("fits narrow screens, keeps the page still and closes on a click outside", async ({ page }) => {

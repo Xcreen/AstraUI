@@ -7,6 +7,7 @@ import { ClassesDemo } from "./classes-demo";
 import { ConfirmDemo } from "./confirm-demo";
 import { FormDemo } from "./form-demo";
 import { LongDemo } from "./long-demo";
+import { OverlaysDemo } from "./overlays-demo";
 
 export const metadata: Metadata = { title: "Dialog · AstraUI playground" };
 
@@ -33,6 +34,10 @@ export default function DialogPage() {
 
       <Example page="dialog" title="Dialog in a dialog">
         <ConfirmDemo />
+      </Example>
+
+      <Example page="dialog" title="Opened from a menu, with other overlays inside">
+        <OverlaysDemo />
       </Example>
 
       <Example page="dialog" title="Long content, closes on a click outside">
