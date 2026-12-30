@@ -14,6 +14,7 @@ export * from "./components/popover/index.ts";
 export * from "./components/list-box/index.ts";
 export * from "./components/select/index.ts";
 export * from "./components/combo-box/index.ts";
+export * from "./components/menu/index.ts";
 export * from "./components/disclosure/index.ts";
 export * from "./components/accordion/index.ts";
 export * from "./components/tabs/index.ts";

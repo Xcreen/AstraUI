@@ -112,6 +112,11 @@ export default function Home() {
             </Link>
           </li>
           <li>
+            <Link href="/menu" className="text-primary-text hover:underline">
+              Menu
+            </Link>
+          </li>
+          <li>
             <Link href="/disclosure" className="text-primary-text hover:underline">
               Disclosure
             </Link>
