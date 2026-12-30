@@ -24,6 +24,10 @@ for (const route of [
   "/pagination",
   "/table",
   "/avatar",
+  "/badge",
+  "/chip",
+  "/skeleton",
+  "/progress-bar",
   "/dialog",
 ]) {
   test(`${route} fits narrow screens without horizontal scrolling`, async ({ page }) => {

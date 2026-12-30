@@ -188,6 +188,11 @@
     --astra-control-leading: 1.5;
     --astra-control-weight: 500;
 
+    /* Progress bar */
+    --astra-progress-height-sm: 0.25rem;
+    --astra-progress-height: 0.5rem;
+    --astra-progress-height-lg: 0.75rem;
+
     /* Spinner sizes */
     --astra-spinner-sm: 1rem;
     --astra-spinner: 1.5rem;
@@ -441,6 +446,18 @@
   --spacing-control-icon: var(--astra-control-icon);
   --leading-control: var(--astra-control-leading);
   --font-weight-control: var(--astra-control-weight);
+
+  --animate-progress: astra-progress 1.5s ease-in-out infinite;
+
+  /* From just outside the start to just outside the end, for a bar that is 40% wide. */
+  @keyframes astra-progress {
+    from {
+      background-position-x: -66.7%;
+    }
+    to {
+      background-position-x: 166.7%;
+    }
+  }
 
   --spacing-spinner-sm: var(--astra-spinner-sm);
   --spacing-spinner: var(--astra-spinner);

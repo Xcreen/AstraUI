@@ -162,6 +162,26 @@ export default function Home() {
             </Link>
           </li>
           <li>
+            <Link href="/badge" className="text-primary-text hover:underline">
+              Badge
+            </Link>
+          </li>
+          <li>
+            <Link href="/chip" className="text-primary-text hover:underline">
+              Chip
+            </Link>
+          </li>
+          <li>
+            <Link href="/skeleton" className="text-primary-text hover:underline">
+              Skeleton
+            </Link>
+          </li>
+          <li>
+            <Link href="/progress-bar" className="text-primary-text hover:underline">
+              ProgressBar
+            </Link>
+          </li>
+          <li>
             <Link href="/dialog" className="text-primary-text hover:underline">
               Dialog
             </Link>

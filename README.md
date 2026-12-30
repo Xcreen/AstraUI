@@ -6,7 +6,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox), [Select](#select),
 [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip), [Disclosure](#disclosure), [Accordion](#accordion),
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
-[Avatar](#avatar), [Dialog](#dialog).
+[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar), [Dialog](#dialog).
 
 ## Use it in a Next.js project
 
@@ -702,6 +702,94 @@ A profile picture with initials or an icon in its place:
 | `className` | your own classes, see below | |
 
 Screen readers announce `alt` as the name in all cases and skip the initials. With `alt=""` they skip the avatar.
+
+## Badge
+
+A count or a status dot, on its own or at the corner of another element:
+
+```tsx
+<Badge value={3} severity="danger">
+  <Button iconOnly aria-label="Messages, 3 unread"><MailIcon /></Button>
+</Badge>
+<Badge severity="success" aria-label="Online" />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `value` | number or short text, `0` is shown too | dot |
+| `children` | the element to attach the badge to | the badge stands on its own |
+| `severity` | `secondary`, `success`, `info`, `warn`, `danger`, `contrast` | primary color |
+| `size` | `small`, `large` | normal size |
+| `className` | your own classes for the badge, see below | |
+
+All other props and the `ref` go to the badge, not to the element it is attached to.
+
+Screen readers cannot see a dot, and a number alone does not say what it counts. So give the badge an `aria-label`. On
+a button, put the count into the button's name as in the example, and add `aria-hidden` to the badge so that it is not
+announced twice.
+
+## Chip
+
+A compact keyword or status label, with a remove button if you want one:
+
+```tsx
+<Chip severity="success">Active</Chip>
+<Chip onRemove={() => removeFilter("react")}>React</Chip>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `severity` | `secondary`, `success`, `info`, `warn`, `danger`, `contrast` | primary color |
+| `variant` | `outlined` | filled |
+| `size` | `small`, `large` | normal size |
+| `rounded` | boolean | normal radius |
+| `onRemove` | function: shows a remove button and is called on a click on it | no button |
+| `removeLabel` | name of the remove button in your language | `"Remove"` |
+| `className` | your own classes, see below | |
+
+The chip does not disappear by itself, take it out of your list in `onRemove`. The remove button goes away with it, so
+move the focus to a useful place, otherwise keyboard users start again at the top of the page. Screen readers announce the
+button together with the text of the chip, for example "Remove React".
+
+## Skeleton
+
+Keeps the space free while content is loading:
+
+```tsx
+<div aria-busy={loading}>
+  {loading ? <Skeleton className="h-[3lh]" /> : <p>{text}</p>}
+</div>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `className` | the size and your own classes, see below | full width, as high as one line of the text around it |
+| `rounded` | boolean, for example for round pictures | normal radius |
+
+Use the size of the content that will follow, so that the page does not jump: `h-[3lh]` for three lines of text,
+`size-16` for a picture. Screen readers skip skeletons, so set `aria-busy` on the element that is loading.
+
+## ProgressBar
+
+Shows how far some work is, or only that it is running:
+
+```tsx
+<Label htmlFor="upload">Upload</Label>
+<ProgressBar id="upload" value={40} />
+
+<ProgressBar aria-label="Searching" />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `value` | number from 0 to `max` | the bar keeps moving, for work of unknown duration |
+| `max` | number at which the work is done | `100` |
+| `severity` | `secondary`, `success`, `info`, `warn`, `danger`, `contrast` | primary color |
+| `size` | `small`, `large` | normal size |
+| `className` | your own classes, see below | |
+
+All other props and the `ref` go to the native `<progress>`. It needs a [Label](#label) or an `aria-label`. To change
+the color of the bar, use a text color such as `className="text-amber-500"`, `bg-*` changes the background.
 
 ## Dialog
 
