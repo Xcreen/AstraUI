@@ -1,4 +1,4 @@
-import { Button, Input, Label, Tooltip } from "astraui";
+import { Button, Input, Label, Menu, MenuItem, Tooltip } from "astraui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "../demo-icon";
@@ -60,6 +60,17 @@ export default function TooltipPage() {
         <Tooltip id="code-tip" placement="right">
           Six digits from the app
         </Tooltip>
+      </Example>
+
+      <Example page="tooltip" title="On a button that opens a menu">
+        <Button severity="secondary" popoverTarget="more" aria-haspopup="menu" aria-describedby="more-tip">
+          More
+        </Button>
+        <Tooltip id="more-tip">Rename or delete the page</Tooltip>
+        <Menu id="more" aria-label="More">
+          <MenuItem>Rename</MenuItem>
+          <MenuItem>Delete</MenuItem>
+        </Menu>
       </Example>
 
       <Example page="tooltip" title="In a dialog">

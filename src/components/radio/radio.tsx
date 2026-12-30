@@ -1,7 +1,7 @@
 "use client";
 
 import { type ChangeEvent, useContext, useId } from "react";
-import { Choice, choiceBox, choiceColors, choiceInput } from "../../utils/choice.tsx";
+import { Choice, choiceBox, choiceColors, choiceInput, choiceUserInvalid } from "../../utils/choice.tsx";
 import { RadioGroupContext } from "../radio-group/radio-group.context.ts";
 import type { RadioProps } from "./radio.types.ts";
 
@@ -10,6 +10,7 @@ const mark = "astra:invisible astra:absolute astra:inset-0 astra:[:checked~&]:vi
 export function Radio({
   children,
   description,
+  "aria-describedby": describedBy,
   value,
   onChange,
   size,
@@ -44,13 +45,13 @@ export function Radio({
       control={
         <span className={choiceBox}>
           <input
-            aria-describedby={description ? descriptionId : undefined}
             {...props}
+            aria-describedby={[description && descriptionId, describedBy].filter(Boolean).join(" ") || undefined}
             {...inGroup}
             type="radio"
             value={value}
             onChange={handleChange}
-            className={`${choiceInput} ${choiceColors[state]} astra:rounded-pill`}
+            className={`${choiceInput} ${choiceColors[state]} ${group?.invalid === undefined ? choiceUserInvalid : ""} astra:rounded-pill`}
           />
           {/* Drawn, because high contrast mode would remove a background. */}
           <svg

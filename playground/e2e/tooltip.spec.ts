@@ -53,3 +53,18 @@ test("in a modal dialog, Escape hides the tooltip first", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
+
+for (const how of ["keyboard", "mouse"]) {
+  test(`comes back without an error when a menu of the same button closes, opened by ${how}`, async ({ page }) => {
+    const errors: Error[] = [];
+    page.on("pageerror", (error) => errors.push(error));
+    const more = page.getByRole("button", { name: "More" });
+    await (how === "keyboard" ? more.press("Enter") : more.click());
+    await expect(page.getByRole("menuitem", { name: "Rename" })).toBeFocused();
+    await expect(page.locator("#more-tip")).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect(more).toBeFocused();
+    await expect(page.locator("#more-tip")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}

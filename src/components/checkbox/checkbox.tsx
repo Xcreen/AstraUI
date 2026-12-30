@@ -1,7 +1,7 @@
 "use client";
 
 import { type ChangeEvent, useContext, useId, useImperativeHandle, useLayoutEffect, useRef } from "react";
-import { Choice, choiceBox, choiceColors, choiceInput } from "../../utils/choice.tsx";
+import { Choice, choiceBox, choiceColors, choiceInput, choiceUserInvalid } from "../../utils/choice.tsx";
 import { CheckboxGroupContext } from "../checkbox-group/checkbox-group.context.ts";
 import type { CheckboxProps } from "./checkbox.types.ts";
 
@@ -33,6 +33,7 @@ function Mark({ path }: { path: string }) {
 export function Checkbox({
   children,
   description,
+  "aria-describedby": describedBy,
   onChange,
   onCheckedChange,
   value,
@@ -84,8 +85,8 @@ export function Checkbox({
         <span className={choiceBox}>
           <input
             aria-invalid={invalid}
-            aria-describedby={description ? descriptionId : undefined}
             {...props}
+            aria-describedby={[description && descriptionId, describedBy].filter(Boolean).join(" ") || undefined}
             // The group decides which checkboxes are checked. A default of their own would only cause a warning.
             {...(inSelection && { defaultChecked: undefined })}
             value={value}
@@ -95,7 +96,7 @@ export function Checkbox({
             ref={inputRef}
             type="checkbox"
             onChange={handleChange}
-            className={`${choiceInput} ${choiceColors[state]} ${colors[state].input} ${rounded ? "astra:rounded-pill" : "astra:rounded-control"}`}
+            className={`${choiceInput} ${choiceColors[state]} ${colors[state].input} ${invalid === undefined ? choiceUserInvalid : ""} ${rounded ? "astra:rounded-pill" : "astra:rounded-control"}`}
           />
           <span aria-hidden className={`${mark} ${colors[state].mark}`}>
             {indeterminate ? <Mark path="M6 12h12" /> : (icon ?? <Mark path="m5 13 4 4L19 7" />)}

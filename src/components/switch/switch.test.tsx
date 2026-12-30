@@ -47,6 +47,16 @@ test("is named by its label, described by the description, and does not change w
   );
 });
 
+test("keeps its description next to an aria-describedby from outside", () => {
+  render(
+    <>
+      <Switch description="Uses more power" aria-describedby="tip" />
+      <span id="tip">Also with Alt+W</span>
+    </>,
+  );
+  expect(screen.getByRole("switch", { description: "Uses more power Also with Alt+W" })).toBe(input());
+});
+
 test("is part of forms and passes native props and the ref to the input", () => {
   const ref = { current: null as HTMLInputElement | null };
   render(

@@ -26,6 +26,11 @@ const colors = {
   invalid: "astra:border-danger-text astra:focus-visible:outline-danger-text",
 };
 
+// Without `invalid`, the browser decides: after an attempt to send the form, or on leaving a field with a mistake.
+const userInvalid =
+  "astra:user-invalid:border-danger-text astra:enabled:user-invalid:hover:border-danger-text " +
+  "astra:enabled:user-invalid:focus-visible:border-danger-text astra:user-invalid:focus-visible:outline-danger-text";
+
 /** Look of a text input, shared by `Input` and `TextArea`. */
 export function inputClasses({
   variant,
@@ -39,6 +44,7 @@ export function inputClasses({
     sizes[size ?? "normal"],
     variants[variant ?? "normal"],
     colors[invalid ? "invalid" : "normal"],
+    invalid === undefined && userInvalid,
     fluid && "astra:w-full",
     className,
   ];

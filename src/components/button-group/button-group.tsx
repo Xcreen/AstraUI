@@ -7,13 +7,14 @@ import type { ButtonGroupProps, ButtonGroupSharedProps } from "./button-group.ty
 const base = "astra:isolate astra:[&>:focus-visible]:z-1";
 
 // Only the outer corners stay round. The border between two buttons becomes one line in the text color.
+// A menu, tooltip or dialog in the group opens above the page, so it does not count as a neighbor.
 const orientations = {
   horizontal:
-    "astra:[&>:not(:first-child)]:rounded-s-none astra:[&>:not(:first-child)]:border-s-0 " +
-    "astra:[&>:not(:last-child)]:rounded-e-none astra:[&>:not(:last-child)]:border-e-current/25",
+    "astra:[&>:not([popover],dialog)~:not([popover],dialog)]:rounded-s-none astra:[&>:not([popover],dialog)~:not([popover],dialog)]:border-s-0 " +
+    "astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:rounded-e-none astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:border-e-current/25",
   vertical:
-    "astra:flex-col astra:[&>:not(:first-child)]:rounded-t-none astra:[&>:not(:first-child)]:border-t-0 " +
-    "astra:[&>:not(:last-child)]:rounded-b-none astra:[&>:not(:last-child)]:border-b-current/25",
+    "astra:flex-col astra:[&>:not([popover],dialog)~:not([popover],dialog)]:rounded-t-none astra:[&>:not([popover],dialog)~:not([popover],dialog)]:border-t-0 " +
+    "astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:rounded-b-none astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:border-b-current/25",
 };
 
 export function ButtonGroup({

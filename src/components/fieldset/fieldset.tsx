@@ -11,11 +11,14 @@ const legendBase =
   "astra:[:disabled>&]:opacity-(--astra-disabled-opacity) " +
   "astra:[[data-required]>&]:after:text-danger-text astra:[[data-required]>&]:after:content-['_*'/'']";
 
+// The browser found that no option of a required group is chosen. A Fieldset without data-required leaves that to its fields.
+const legendUserInvalid = "astra:text-content-text astra:[[data-required]:has(:user-invalid)>&]:text-danger-text";
+
 export function Fieldset({
   legend,
   description,
   error,
-  invalid = Boolean(error),
+  invalid = error ? true : undefined,
   "aria-describedby": describedBy,
   className,
   children,
@@ -24,6 +27,7 @@ export function Fieldset({
   const id = useId();
   const descriptionId = description ? `${id}-description` : undefined;
   const errorId = error ? `${id}-error` : undefined;
+  const legendColor = invalid ? "astra:text-danger-text" : invalid === undefined ? legendUserInvalid : "astra:text-content-text";
 
   return (
     <fieldset
@@ -32,7 +36,7 @@ export function Fieldset({
       className={className ? `${base} ${className}` : base}
     >
       {legend && (
-        <legend className={`${legendBase} ${invalid ? "astra:text-danger-text" : "astra:text-content-text"}`}>
+        <legend className={`${legendBase} ${legendColor}`}>
           {legend}
         </legend>
       )}

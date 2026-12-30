@@ -1,7 +1,7 @@
 "use client";
 
 import { type ChangeEvent, useId } from "react";
-import { Choice, choiceColors, choiceInput } from "../../utils/choice.tsx";
+import { Choice, choiceColors, choiceInput, choiceUserInvalid } from "../../utils/choice.tsx";
 import type { SwitchProps } from "./switch.types.ts";
 
 const track = "astra:relative astra:h-[1lh] astra:w-[1.75lh] astra:shrink-0";
@@ -15,6 +15,7 @@ const thumb =
 export function Switch({
   children,
   description,
+  "aria-describedby": describedBy,
   onChange,
   onCheckedChange,
   size,
@@ -40,12 +41,12 @@ export function Switch({
       control={
         <span className={track}>
           <input
-            aria-describedby={description ? descriptionId : undefined}
             {...props}
+            aria-describedby={[description && descriptionId, describedBy].filter(Boolean).join(" ") || undefined}
             type="checkbox"
             role="switch"
             onChange={handleChange}
-            className={`${choiceInput} ${choiceColors.normal} astra:rounded-pill`}
+            className={`${choiceInput} ${choiceColors.normal} ${choiceUserInvalid} astra:rounded-pill`}
           />
           {/* Drawn, because high contrast mode would remove a background. */}
           <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className={thumb}>

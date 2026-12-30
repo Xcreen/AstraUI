@@ -97,13 +97,14 @@ test("a radio passes native props and the ref to the input, and is described by 
   const onChange = vi.fn();
   render(
     <RadioGroup>
-      <Radio ref={ref} value="team" description="Up to ten people" onChange={onChange} id="team">
+      <Radio ref={ref} value="team" description="Up to ten people" aria-describedby="tip" onChange={onChange} id="team">
         Team
       </Radio>
+      <span id="tip">Most popular</span>
     </RadioGroup>,
   );
 
-  const radio = screen.getByRole("radio", { name: "Team", description: "Up to ten people" });
+  const radio = screen.getByRole("radio", { name: "Team", description: "Up to ten people Most popular" });
   expect(ref.current).toBe(radio);
   expect(radio.id).toBe("team");
   fireEvent.click(radio);

@@ -66,11 +66,11 @@ export default function MenuPage() {
           <Button iconOnly popoverTarget="save-options" aria-haspopup="menu" aria-label="More save options">
             <Icon name="down" />
           </Button>
+          <Menu id="save-options" aria-label="More save options">
+            <MenuItem>Save as a copy</MenuItem>
+            <MenuItem>Save as a template</MenuItem>
+          </Menu>
         </ButtonGroup>
-        <Menu id="save-options" aria-label="More save options">
-          <MenuItem>Save as a copy</MenuItem>
-          <MenuItem>Save as a template</MenuItem>
-        </Menu>
       </Example>
 
       <Example page="menu" title="With a dialog">
