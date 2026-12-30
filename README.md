@@ -6,7 +6,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox), [Select](#select),
 [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip), [Disclosure](#disclosure), [Accordion](#accordion),
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
-[Avatar](#avatar), [Badge](#badge), [Chip](#chip).
+[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton).
 
 ## Use it in a Next.js project
 
@@ -750,6 +750,24 @@ A compact keyword or status label, with a remove button if you want one:
 The chip does not disappear by itself, take it out of your list in `onRemove`. The remove button goes away with it, so
 move the focus to a useful place, otherwise keyboard users start again at the top of the page. Screen readers announce the
 button together with the text of the chip, for example "Remove React".
+
+## Skeleton
+
+Keeps the space free while content is loading:
+
+```tsx
+<div aria-busy={loading}>
+  {loading ? <Skeleton className="h-[3lh]" /> : <p>{text}</p>}
+</div>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `className` | the size and your own classes, see below | full width, as high as one line of the text around it |
+| `rounded` | boolean, for example for round pictures | normal radius |
+
+Use the size of the content that will follow, so that the page does not jump: `h-[3lh]` for three lines of text,
+`size-16` for a picture. Screen readers skip skeletons, so set `aria-busy` on the element that is loading.
 
 ## Your own classes
 
