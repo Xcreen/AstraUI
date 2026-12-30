@@ -2,9 +2,10 @@
 
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
-[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
-[Spinner](#spinner), [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox),
-[Select](#select), [ComboBox](#combobox).
+[ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label), [Spinner](#spinner),
+[Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [Disclosure](#disclosure),
+[Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination),
+[Table](#table), [ListBox](#listbox), [Select](#select), [ComboBox](#combobox).
 
 ## Use it in a Next.js project
 
@@ -345,6 +346,187 @@ you when it opens or closes. React also calls `onToggle` for popovers inside it,
 It needs no portal: the browser shows it above everything else, also in an open `<dialog>`. There, Escape closes the
 popover first and the dialog the next time. Render it inside the dialog, everything outside is blocked. The position needs
 Chrome 133, Firefox 147 or Safari 26.
+
+## Disclosure
+
+A section that opens and closes with a click on its title:
+
+```tsx
+<Disclosure title="Shipping">Two to three working days.</Disclosure>
+<Disclosure title={<h3>Payment</h3>} defaultOpen>Card or invoice.</Disclosure>
+<Disclosure title="Details" open={open} onOpenChange={setOpen}>3 items</Disclosure>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `title` | text or elements, required | |
+| `open` | boolean, if you keep the state yourself | the section keeps the state |
+| `defaultOpen` | boolean: open at the start | closed |
+| `onOpenChange` | function that gets the new state | |
+| `className` | your own classes, see below | |
+
+It is a native `<details>` element, and all other props go to it. So it works before JavaScript has loaded, and browsers
+that support it open the section when their page search finds text inside. Without a click, `onOpenChange` reports
+that too. Do not put buttons or links in the title, they would compete with opening the section.
+
+## Accordion
+
+Joins several [Disclosure](#disclosure) sections. Opening one closes the other:
+
+```tsx
+<Accordion>
+  <Disclosure title="Shipping" defaultOpen>Two to three working days.</Disclosure>
+  <Disclosure title="Returns">Within 30 days.</Disclosure>
+</Accordion>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `multiple` | boolean: several sections can be open at once | one at a time |
+| `className` | your own classes, see below | |
+
+All other props go to the `<div>`. Each section keeps its own `open`, `defaultOpen` and `onOpenChange`. A section that
+closes because another one opens reports that through its `onOpenChange` too.
+
+## Tabs
+
+Switches between panels that share the same place:
+
+```tsx
+<Tabs defaultValue="profile">
+  <TabList aria-label="Settings">
+    <Tab value="profile">Profile</Tab>
+    <Tab value="billing">Billing</Tab>
+  </TabList>
+  <TabPanel value="profile">Name and picture</TabPanel>
+  <TabPanel value="billing">Invoices</TabPanel>
+</Tabs>
+```
+
+| Prop of `Tabs` | Values | Without it |
+| --- | --- | --- |
+| `value` | string, if you keep the state yourself | the component keeps the state |
+| `defaultValue` | string: tab selected at the start | needs a `value` |
+| `onValueChange` | function that gets the new `value` | |
+
+`Tab` and `TabPanel` belong together when their `value` is the same. The selected `value` must be one of the tabs,
+otherwise the keyboard cannot reach them. A `Tab` can be `disabled`, except while it is selected.
+
+The left and right arrow keys, Home and End select a tab, the Tab key goes on to its panel. Give the `TabList` an
+`aria-label`. If the tabs do not fit, the list scrolls.
+
+Hidden panels stay on the page, so inputs in them keep their text. All four parts accept `className` and the props of
+their element.
+
+## Toolbar
+
+Puts different tools in one bar:
+
+```tsx
+<Toolbar aria-label="Text">
+  <ToggleButtonGroup multiple aria-label="Format">
+    <ToggleButton value="bold">Bold</ToggleButton>
+    <ToggleButton value="italic">Italic</ToggleButton>
+  </ToggleButtonGroup>
+  <Button variant="text">Undo</Button>
+</Toolbar>
+```
+
+The Tab key stops at the toolbar only once. Inside, the left and right arrow keys, Home and End move between the tools,
+also between those in a group. Text fields, radio buttons and selects need the arrow keys themselves. From there, the Tab key
+goes on to the next tool.
+
+Give the toolbar an `aria-label`. All props, such as `className` and the `ref`, go to the `<div role="toolbar">`.
+
+## Breadcrumb
+
+Shows the path to the current page:
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbItem as={Link} href="/">Home</BreadcrumbItem>
+  <BreadcrumbItem as={Link} href="/shop">Shop</BreadcrumbItem>
+  <BreadcrumbItem>Sneakers</BreadcrumbItem>
+</Breadcrumb>
+```
+
+| Prop of `BreadcrumbItem` | Values | Without it |
+| --- | --- | --- |
+| `href` | address of the level | the item is the current page |
+| `as` | the Next.js `Link` or another link component | `"a"` |
+| `className` | your own classes, see below | |
+
+All other props go to the link, or to the `<span>` of the current page. For a level in between that has no page of its
+own, leave out the `href` and set `aria-current={undefined}`.
+
+The props of `Breadcrumb` go to the `<nav>`. Screen readers call it "Breadcrumb", change that with `aria-label`.
+
+## Pagination
+
+Page numbers with arrows to the previous and the next page:
+
+```tsx
+<Pagination page={page} pageCount={20} onPageChange={setPage} />
+<Pagination page={page} pageCount={20} getHref={(page) => `/orders?page=${page}`} as={Link} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `page` | number of the current page, starting at 1, required | |
+| `pageCount` | how many pages there are, required | |
+| `onPageChange` | function that gets the number of the chosen page | needs `getHref` |
+| `getHref` | function that returns the address of a page | needs `onPageChange` |
+| `as` | with `getHref`: the Next.js `Link` or another link component | `"a"` |
+| `size` | `small`, `large` | normal size |
+| `previousLabel`, `nextLabel` | names of the arrows for screen readers | "Previous page", "Next page" |
+| `className` | your own classes, see below | |
+
+The current page is always yours to keep, in a state or in the address. With `getHref` the pages are links, so in a
+Server Component you can read the page from the address and load only its data.
+
+From 8 pages on, gaps take the place of the pages far from the current one. All other props go to the `<nav>`. Screen
+readers call it "Pagination", change that with `aria-label`.
+
+## Table
+
+A table with a caption and column headers:
+
+```tsx
+<Table
+  caption="Team"
+  columns={[
+    { header: "Name", cell: "name", rowHeader: true },
+    { header: "Role", cell: "role" },
+    { header: "Joined", cell: (person) => person.joined.getFullYear(), className: "text-end" },
+  ]}
+  rows={people}
+  rowKey={(person) => person.id}
+  empty="Nobody has joined yet."
+/>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `caption` | title above the table, also its name for screen readers | required |
+| `columns` | list of columns, see below | required |
+| `rows` | list with one object per row | required |
+| `rowKey` | function that returns what identifies a row | required |
+| `empty` | shown when there are no rows | `"No entries"` |
+| `size` | `small`, `large` | normal size |
+| `className`, `style` | for the element around the table | |
+
+| Column | Values | Without it |
+| --- | --- | --- |
+| `header` | column header | required |
+| `cell` | name of a field, or a function that gets the row and returns the content | required |
+| `rowHeader` | boolean: these cells name their row, for example the name of a person | normal cells |
+| `className` | your own classes for the header and all cells of the column | |
+
+All other props and the `ref` go to the `<table>`. Give each table one column with `rowHeader`, then screen readers
+announce it with every cell of the row.
+
+A table that is wider than its container scrolls sideways. For that it takes the keyboard focus, so that the arrow keys
+work too. To hide the caption but keep the name, use `className="[&_caption]:sr-only"`.
 
 ## ListBox
 
