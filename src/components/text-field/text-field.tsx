@@ -18,6 +18,7 @@ export function TextField<T extends Exclude<ElementType, string> = typeof Input>
   invalid = error ? true : undefined,
   id,
   "aria-describedby": describedBy,
+  size,
   fluid,
   className,
   style,
@@ -32,19 +33,24 @@ export function TextField<T extends Exclude<ElementType, string> = typeof Input>
   return (
     <div className={[base, fluid && "astra:w-full", className].filter(Boolean).join(" ")} style={style}>
       {/* Directly before the input, so that the label can follow its state. */}
-      {label && <Label htmlFor={inputId}>{label}</Label>}
+      {label && (
+        <Label htmlFor={inputId} size={size}>
+          {label}
+        </Label>
+      )}
       <Control
         {...props}
         id={inputId}
+        size={size}
         invalid={invalid}
         aria-describedby={[descriptionId, errorId, describedBy].filter(Boolean).join(" ") || undefined}
       />
       {description && (
-        <Description id={descriptionId} className={text}>
+        <Description id={descriptionId} size={size} className={text}>
           {description}
         </Description>
       )}
-      <FieldError id={errorId} className={text}>
+      <FieldError id={errorId} size={size} className={text}>
         {error}
       </FieldError>
     </div>

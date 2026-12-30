@@ -37,6 +37,14 @@ test("has no leftovers of missing parts", () => {
   expect(input.hasAttribute("aria-invalid")).toBe(false);
 });
 
+test("has one text size in all parts", async () => {
+  const { container } = render(<TextField size="small" label="City" description="Help" error="Error" />);
+  const parts = [...container.firstElementChild!.children];
+  expect(parts).toHaveLength(4);
+  for (const { classList } of parts) expect(classList.contains("astra:text-control-sm")).toBe(true);
+  await expectOwnClasses(parts);
+});
+
 test("can be invalid without a message, and valid with one", () => {
   render(
     <>

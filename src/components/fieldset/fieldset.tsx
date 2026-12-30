@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { controlText } from "../../utils/control-text.ts";
 import { Description } from "../description/index.ts";
 import { FieldError } from "../field-error/index.ts";
 import type { FieldsetProps } from "./fieldset.types.ts";
@@ -7,7 +8,7 @@ const base = "astra:flex astra:min-w-0 astra:flex-col astra:items-start astra:ga
 
 // Groups that can be required, such as CheckboxGroup, set data-required to get the same asterisk as a Label.
 const legendBase =
-  "astra:mb-control-gap astra:text-control astra:leading-control astra:font-control " +
+  "astra:mb-control-gap astra:leading-control astra:font-control " +
   "astra:[:disabled>&]:opacity-(--astra-disabled-opacity) " +
   "astra:[[data-required]>&]:after:text-danger-text astra:[[data-required]>&]:after:content-['_*'/'']";
 
@@ -19,6 +20,7 @@ export function Fieldset({
   description,
   error,
   invalid = error ? true : undefined,
+  size,
   "aria-describedby": describedBy,
   className,
   children,
@@ -36,13 +38,19 @@ export function Fieldset({
       className={className ? `${base} ${className}` : base}
     >
       {legend && (
-        <legend className={`${legendBase} ${legendColor}`}>
+        <legend className={`${legendBase} ${legendColor} ${controlText[size ?? "normal"]}`}>
           {legend}
         </legend>
       )}
-      {description && <Description id={descriptionId}>{description}</Description>}
+      {description && (
+        <Description id={descriptionId} size={size}>
+          {description}
+        </Description>
+      )}
       {children}
-      <FieldError id={errorId}>{error}</FieldError>
+      <FieldError id={errorId} size={size}>
+        {error}
+      </FieldError>
     </fieldset>
   );
 }

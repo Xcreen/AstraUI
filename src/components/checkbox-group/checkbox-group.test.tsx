@@ -99,7 +99,7 @@ test("is sent and reset with its form", () => {
 
 test("hands its look to the checkboxes, whose own props win", () => {
   render(
-    <CheckboxGroup invalid size="small" name="topics">
+    <CheckboxGroup legend="Topics" invalid size="small" name="topics">
       <Checkbox value="group">Group</Checkbox>
       <Checkbox value="own" invalid={false} size="large" name="other">
         Own
@@ -111,6 +111,7 @@ test("hands its look to the checkboxes, whose own props win", () => {
   expect(group.getAttribute("aria-invalid")).toBe("true");
   expect(own.getAttribute("aria-invalid")).toBe("false");
   expect([group.name, own.name]).toEqual(["topics", "other"]);
+  expect(screen.getByText("Topics").classList.contains("astra:text-control-sm")).toBe(true);
   expect(group.closest("div")!.classList.contains("astra:text-control-sm")).toBe(true);
   expect(own.closest("div")!.classList.contains("astra:text-control-lg")).toBe(true);
 });

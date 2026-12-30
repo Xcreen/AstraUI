@@ -28,6 +28,7 @@ export function RadioGroup({
         aria-required={required}
         aria-invalid={invalid}
         data-required={required || undefined}
+        size={size}
         error={error}
         invalid={invalid}
       />

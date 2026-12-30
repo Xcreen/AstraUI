@@ -33,6 +33,7 @@ function Mark({ path }: { path: string }) {
 export function Checkbox({
   children,
   description,
+  error,
   "aria-describedby": describedBy,
   onChange,
   onCheckedChange,
@@ -52,10 +53,11 @@ export function Checkbox({
 }: CheckboxProps) {
   const group = useContext(CheckboxGroupContext);
   const inSelection = group && value !== undefined;
-  const invalid = ownInvalid ?? group?.invalid;
+  const invalid = ownInvalid ?? (error ? true : group?.invalid);
   const size = ownSize ?? group?.size;
   const inputRef = useRef<HTMLInputElement>(null);
   const descriptionId = useId();
+  const errorId = useId();
   const state = invalid ? "invalid" : "normal";
 
   useImperativeHandle(ref, () => inputRef.current!, []);
@@ -77,7 +79,8 @@ export function Checkbox({
     <Choice
       description={description}
       descriptionId={descriptionId}
-      invalid={invalid}
+      error={error}
+      errorId={errorId}
       size={size}
       className={className}
       style={style}
@@ -86,7 +89,7 @@ export function Checkbox({
           <input
             aria-invalid={invalid}
             {...props}
-            aria-describedby={[description && descriptionId, describedBy].filter(Boolean).join(" ") || undefined}
+            aria-describedby={[description && descriptionId, error && errorId, describedBy].filter(Boolean).join(" ") || undefined}
             // The group decides which checkboxes are checked. A default of their own would only cause a warning.
             {...(inSelection && { defaultChecked: undefined })}
             value={value}

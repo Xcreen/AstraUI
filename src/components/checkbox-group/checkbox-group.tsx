@@ -38,7 +38,7 @@ export function CheckboxGroup({
     <CheckboxGroupContext
       value={{ selected, toggle, name, size, invalid, required: required && selected.length === 0 }}
     >
-      <Fieldset {...props} ref={fieldsetRef} error={error} invalid={invalid} data-required={required || undefined} />
+      <Fieldset {...props} ref={fieldsetRef} size={size} error={error} invalid={invalid} data-required={required || undefined} />
     </CheckboxGroupContext>
   );
 }
