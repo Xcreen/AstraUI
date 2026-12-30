@@ -27,6 +27,10 @@ export const choiceColors = {
   invalid: "astra:border-danger-text astra:checked:bg-danger astra:enabled:checked:hover:bg-danger-hover",
 };
 
+/** Without `invalid`, the browser decides, for example after an attempt to send a form without a required choice. */
+export const choiceUserInvalid =
+  "astra:user-invalid:border-danger-text astra:enabled:user-invalid:hover:border-danger-text";
+
 type ChoiceProps = {
   /** The native input with its mark. */
   control: ReactNode;

@@ -74,6 +74,16 @@ test("is named by its label only and described by the description", () => {
   expect(document.getElementById(input.getAttribute("aria-describedby")!)?.textContent).toBe("Required to continue");
 });
 
+test("keeps its description next to an aria-describedby from outside", () => {
+  render(
+    <>
+      <Checkbox description="Once a month" aria-describedby="tip" />
+      <span id="tip">You can stop at any time</span>
+    </>,
+  );
+  expect(screen.getByRole("checkbox", { description: "Once a month You can stop at any time" })).toBe(checkbox());
+});
+
 test("can be named by a label elsewhere", () => {
   render(
     <>

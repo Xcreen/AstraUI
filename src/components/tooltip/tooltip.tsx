@@ -92,14 +92,18 @@ export function Tooltip({ id, placement = "top", className, ref, ...props }: Too
       "focusin",
       (event) => {
         const trigger = triggerOf(event.target);
-        if (trigger && (event.target as Element).matches(":focus-visible")) show(trigger);
+        if (!trigger || !(event.target as Element).matches(":focus-visible")) return;
+        clearTimeout(timer);
+        // A menu that closes returns the focus before it is gone, and meanwhile the browser shows no other popover.
+        timer = setTimeout(() => show(trigger));
       },
       options,
     );
     document.addEventListener(
       "focusout",
       (event) => {
-        if (shownAt && triggerOf(event.target) === shownAt) hide();
+        // Also when it is not shown yet.
+        if (triggerOf(event.target)) hide();
       },
       options,
     );

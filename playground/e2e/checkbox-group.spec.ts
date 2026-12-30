@@ -9,11 +9,17 @@ test("a required group blocks the form until one checkbox is checked", async ({ 
   await page.getByRole("button", { name: "Send" }).click();
   await expect(email).toBeFocused();
   await expect(output).toBeEmpty();
+  // The legend and every checkbox show what is missing.
+  const legend = group.locator("legend");
+  const error = await legend.evaluate((element) => getComputedStyle(element).color);
+  await expect(email).toHaveCSS("border-top-color", error);
+  await expect(phone).toHaveCSS("border-top-color", error);
 
   await page.keyboard.press("Tab");
   await page.keyboard.press("Space");
   await page.keyboard.press("Enter");
   await expect(output).toHaveText("Sent: phone");
+  await expect(legend).not.toHaveCSS("color", error);
 
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(phone).not.toBeChecked();

@@ -54,3 +54,14 @@ test("single and multiple selections work after hydration", async ({ page }) => 
   await format.getByRole("button", { name: "Underline" }).press("Space");
   await expect(format.getByRole("button", { pressed: true })).toHaveText(["Bold", "Italic", "Underline"]);
 });
+
+test("a menu in a group keeps its frame, and the last button its round corners", async ({ page }) => {
+  await page.goto("/menu");
+  const more = page.getByRole("button", { name: "More save options" });
+  await expect(more).not.toHaveCSS("border-top-right-radius", "0px");
+  await expect(more).toHaveCSS("border-top-left-radius", "0px");
+  await more.click();
+  const menu = page.getByRole("menu", { name: "More save options" });
+  await expect(menu).toHaveCSS("border-left-width", "1px");
+  await expect(menu).not.toHaveCSS("border-top-left-radius", "0px");
+});

@@ -8,6 +8,8 @@ const base =
   "astra:has-[+:required]:after:text-danger-text astra:has-[+:required]:after:content-['_*'/''] " +
   "astra:has-[+[data-input-group]>input:disabled]:opacity-(--astra-disabled-opacity) " +
   "astra:has-[+[data-input-group]>[aria-invalid=true]]:text-danger-text " +
+  "astra:has-[+:user-invalid:not([aria-invalid=false])]:text-danger-text " +
+  "astra:has-[+[data-input-group]>:user-invalid:not([aria-invalid=false])]:text-danger-text " +
   "astra:has-[+[data-input-group]>:required]:after:text-danger-text " +
   "astra:has-[+[data-input-group]>:required]:after:content-['_*'/'']";
 

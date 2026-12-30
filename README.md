@@ -195,12 +195,15 @@ A native text field:
 | --- | --- | --- |
 | `variant` | `filled`: tinted background | background of the page |
 | `size` | `small`, `large`: as high as a [Button](#button) of the same size | normal size |
-| `invalid` | boolean: error color for the border and the focus ring | |
+| `invalid` | boolean: error color for the border and the focus ring | follows the browser, see below |
 | `fluid` | boolean: full width of the container | the browser's default width |
 | `className` | your own classes, see below | |
 
 All other props and the `ref` go to the `<input>`, for example `type`, `name`, `required`, `disabled` and `readOnly`.
 Only the native `size` is not available, set the width with `className="w-80"` instead.
+
+Without `invalid`, the input turns red by itself when the browser finds a mistake, for example after an attempt to send
+the form while a `required` input is empty. All fields and their labels do that. To turn it off, set `invalid={false}`.
 
 Every input needs a [Label](#label) or an `aria-label`, a placeholder does not replace them. To have screen readers announce
 an error text too, connect it with `aria-describedby`:
@@ -227,7 +230,7 @@ after the label, the label also follows its state, without props of its own:
 | Input | Label |
 | --- | --- |
 | `required` | red asterisk, which screen readers skip because they already announce the input as required |
-| `invalid` | error color |
+| `invalid`, or the browser found a mistake | error color |
 | `disabled` | faded like the input |
 
 With any other element in between, only the connection through `htmlFor` works. To hide the asterisk, use
