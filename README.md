@@ -3,9 +3,10 @@
 React UI component library for Next.js, styled with Tailwind CSS v4. The package has no runtime dependencies.
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label), [Spinner](#spinner),
-[Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [Disclosure](#disclosure),
-[Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination),
-[Table](#table), [ListBox](#listbox), [Select](#select), [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip).
+[Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox), [Select](#select),
+[ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip), [Disclosure](#disclosure), [Accordion](#accordion),
+[Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
+[Avatar](#avatar).
 
 ## Use it in a Next.js project
 
@@ -347,6 +348,160 @@ It needs no portal: the browser shows it above everything else, also in an open 
 popover first and the dialog the next time. Render it inside the dialog, everything outside is blocked. The position needs
 Chrome 133, Firefox 147 or Safari 26.
 
+## ListBox
+
+A list that is always visible, with one or several selected options:
+
+```tsx
+const countries = [
+  { value: "de", label: "Germany" },
+  { value: "gr", label: "Greece", disabled: true },
+];
+
+<ListBox aria-label="Country" options={countries} defaultValue="de" />
+<ListBox multiple aria-label="Countries" options={countries} value={selected} onValueChange={setSelected} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `options` | array of `{ value, label, disabled }`, required. Every `value` must be unique | |
+| `multiple` | boolean: several options can be selected | one at a time |
+| `value` | string or `null`, with `multiple` an array of strings, if you keep the state yourself | the list keeps the state |
+| `defaultValue` | same as `value`: selected at the start | none selected |
+| `onValueChange` | function that gets the new `value` | |
+| `size` | `small`, `large` | normal size |
+| `disabled` | boolean | usable |
+| `className` | your own classes, see below | |
+
+All other props and the `ref` go to the `<ul role="listbox">`. Give it an `aria-label`.
+
+Arrow keys, Home, End and the first letters of a label move through the list without selecting. Enter or Space selects.
+To limit the height, use `className="max-h-60"`, the list then scrolls. For your own look of the selected options, use
+`className="[&>[aria-selected=true]]:bg-amber-200"`.
+
+## Select
+
+A button that opens a list to choose from:
+
+```tsx
+<Label htmlFor="country">Country</Label>
+<Select id="country" name="country" options={countries} placeholder="Choose a country" />
+
+<Select multiple aria-label="Countries" options={countries} value={selected} onValueChange={setSelected} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `options`, `multiple`, `value`, `defaultValue`, `onValueChange` | as for [ListBox](#listbox) | |
+| `placeholder` | text to show while nothing is selected | empty |
+| `name`, `form`, `required` | as for a native `<select>` | not part of a form |
+| `variant`, `size`, `invalid`, `fluid` | as for [Input](#input) | |
+| `disabled` | boolean | usable |
+| `className` | your own classes for the button, see below | |
+
+All other props and the `ref` go to the `<button>`. Every select needs a [Label](#label) or an `aria-label`. The label
+follows `required`, `invalid` and `disabled` as for an input.
+
+In a form it submits the `value` of every selected option under its `name`, and nothing if none is selected. Without a
+`required` value the form is not sent, and the select turns red and gets the focus. It does not show the browser's own
+message, so write one next to it if you need it.
+
+Enter, Space and the arrow keys open the list, where the keyboard works as in a [ListBox](#listbox). With `multiple`, the
+list stays open after a choice. Escape closes it, in an open dialog too.
+
+The width does not depend on the selected text. Set it with `className="w-60"` or `fluid`.
+
+## ComboBox
+
+A text field that suggests options while you type:
+
+```tsx
+<Label htmlFor="country">Country</Label>
+<ComboBox id="country" name="country" options={countries} />
+
+<ComboBox allowCustom aria-label="Tag" options={tags} value={tag} onValueChange={setTag} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `options` | as for [ListBox](#listbox), required | |
+| `value` | string or `null`, if you keep the state yourself | the field keeps the state |
+| `defaultValue` | same as `value`: chosen at the start | none chosen |
+| `onValueChange` | function that gets the new `value`, or `null` after the text was deleted | |
+| `allowCustom` | boolean: other text is allowed too and becomes the `value` | only options |
+| `onInputValueChange` | function that gets the text on every keystroke | |
+| `filter` | `false`: show all `options`, because they already fit the text | options that contain the text |
+| `loading` | boolean: shows `loadingMessage` in the list | not loading |
+| `loadingMessage`, `emptyMessage` | text | "Loading…", "No results" |
+
+All other props and the `ref` go to the [Input](#input), for example `size`, `variant`, `invalid`, `required` and
+`placeholder`. In a form it submits the `value` of the option under its `name`, not the visible label.
+
+The list opens on typing, on a click and with the arrow keys. Enter takes the marked option, Escape closes the list. On
+leaving the field, a text that matches a label is taken, and any other text goes back to the last choice unless
+`allowCustom` is set.
+
+To search on a server, load the options yourself and turn off the filter:
+
+```tsx
+<ComboBox aria-label="City" filter={false} loading={loading} options={cities} onInputValueChange={search} />
+```
+
+The field remembers the label of the chosen option, so later results do not need to contain it. If you set a `value` from
+the start, its option must be in the first `options`. Otherwise the field shows the bare `value`.
+
+## Menu
+
+A list of actions that a button opens. As for a [Popover](#popover), the `id` connects the two:
+
+```tsx
+<Button popoverTarget="actions" aria-haspopup="menu">Actions</Button>
+<Menu id="actions" aria-label="Actions">
+  <MenuItem onClick={edit}><EditIcon />Edit</MenuItem>
+  <MenuItem as={Link} href="/settings">Settings</MenuItem>
+  <hr />
+  <MenuItem className="text-danger-text" onClick={remove}>Delete</MenuItem>
+</Menu>
+```
+
+`Menu` takes the props of [Popover](#popover): `id`, `placement` and `className`. Give it an `aria-label`, and the button
+`aria-haspopup="menu"`, so that screen readers announce what it opens.
+
+| Prop of `MenuItem` | Values | Without it |
+| --- | --- | --- |
+| `onClick` | function that runs the action. The menu then closes on its own | |
+| `disabled` | boolean, not for links | usable |
+| `as` | `"a"`, the Next.js `Link` or another component | `"button"` |
+| `className` | your own classes, see below | |
+
+All other props go to the rendered element. An `<hr>` separates groups of items.
+
+The menu opens with the focus on its first item. Arrow keys, Home, End and first letters move between the items. After an
+action, Escape or Tab, the focus goes back to the button. For a choice that stays selected, use a [Select](#select).
+
+## Tooltip
+
+A short hint that appears when its trigger has the keyboard focus or the pointer rests on it. `aria-describedby` connects
+the two, so screen readers read it out as well:
+
+```tsx
+<Button iconOnly aria-label="Copy" aria-describedby="copy-tip"><CopyIcon /></Button>
+<Tooltip id="copy-tip">Copies the link to this page</Tooltip>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `id` | the same as `aria-describedby` of the trigger, required | |
+| `placement` | `top`, `bottom`, `left`, `right` | `top` |
+| `className` | your own classes, see below | |
+
+All other props and the `ref` go to the `<div role="tooltip">`. Any element that can take the focus can be a trigger, and
+several can share one tooltip.
+
+Escape hides it, and an open dialog around it stays open. Touch screens have no hover, so do not put anything there that
+people need to know. For links or buttons in it, use a [Popover](#popover). A `disabled` button never shows its tooltip,
+because it gets neither the focus nor the pointer.
+
 ## Disclosure
 
 A section that opens and closes with a click on its title:
@@ -528,159 +683,25 @@ announce it with every cell of the row.
 A table that is wider than its container scrolls sideways. For that it takes the keyboard focus, so that the arrow keys
 work too. To hide the caption but keep the name, use `className="[&_caption]:sr-only"`.
 
-## ListBox
+## Avatar
 
-A list that is always visible, with one or several selected options:
+A profile picture with initials or an icon in its place:
 
 ```tsx
-const countries = [
-  { value: "de", label: "Germany" },
-  { value: "gr", label: "Greece", disabled: true },
-];
-
-<ListBox aria-label="Country" options={countries} defaultValue="de" />
-<ListBox multiple aria-label="Countries" options={countries} value={selected} onValueChange={setSelected} />
+<Avatar src={user.picture} alt="Ada Lovelace">AL</Avatar>
+<Avatar rounded alt="Unknown person" />
 ```
 
 | Prop | Values | Without it |
 | --- | --- | --- |
-| `options` | array of `{ value, label, disabled }`, required. Every `value` must be unique | |
-| `multiple` | boolean: several options can be selected | one at a time |
-| `value` | string or `null`, with `multiple` an array of strings, if you keep the state yourself | the list keeps the state |
-| `defaultValue` | same as `value`: selected at the start | none selected |
-| `onValueChange` | function that gets the new `value` | |
-| `size` | `small`, `large` | normal size |
-| `disabled` | boolean | usable |
+| `alt` | name of the person, or `""` if it is already next to the avatar | required |
+| `src` | address of the picture | shows `children` |
+| `children` | initials or an SVG icon, also shown when the picture fails to load | person icon |
+| `size` | `small`, `large`: as high as a [Button](#button) of the same size | normal size |
+| `rounded` | boolean: round avatar | normal radius |
 | `className` | your own classes, see below | |
 
-All other props and the `ref` go to the `<ul role="listbox">`. Give it an `aria-label`.
-
-Arrow keys, Home, End and the first letters of a label move through the list without selecting. Enter or Space selects.
-To limit the height, use `className="max-h-60"`, the list then scrolls. For your own look of the selected options, use
-`className="[&>[aria-selected=true]]:bg-amber-200"`.
-
-## Select
-
-A button that opens a list to choose from:
-
-```tsx
-<Label htmlFor="country">Country</Label>
-<Select id="country" name="country" options={countries} placeholder="Choose a country" />
-
-<Select multiple aria-label="Countries" options={countries} value={selected} onValueChange={setSelected} />
-```
-
-| Prop | Values | Without it |
-| --- | --- | --- |
-| `options`, `multiple`, `value`, `defaultValue`, `onValueChange` | as for [ListBox](#listbox) | |
-| `placeholder` | text to show while nothing is selected | empty |
-| `name`, `form`, `required` | as for a native `<select>` | not part of a form |
-| `variant`, `size`, `invalid`, `fluid` | as for [Input](#input) | |
-| `disabled` | boolean | usable |
-| `className` | your own classes for the button, see below | |
-
-All other props and the `ref` go to the `<button>`. Every select needs a [Label](#label) or an `aria-label`. The label
-follows `required`, `invalid` and `disabled` as for an input.
-
-In a form it submits the `value` of every selected option under its `name`, and nothing if none is selected. Without a
-`required` value the form is not sent, and the select turns red and gets the focus. It does not show the browser's own
-message, so write one next to it if you need it.
-
-Enter, Space and the arrow keys open the list, where the keyboard works as in a [ListBox](#listbox). With `multiple`, the
-list stays open after a choice. Escape closes it, in an open dialog too.
-
-The width does not depend on the selected text. Set it with `className="w-60"` or `fluid`.
-
-## ComboBox
-
-A text field that suggests options while you type:
-
-```tsx
-<Label htmlFor="country">Country</Label>
-<ComboBox id="country" name="country" options={countries} />
-
-<ComboBox allowCustom aria-label="Tag" options={tags} value={tag} onValueChange={setTag} />
-```
-
-| Prop | Values | Without it |
-| --- | --- | --- |
-| `options` | as for [ListBox](#listbox), required | |
-| `value` | string or `null`, if you keep the state yourself | the field keeps the state |
-| `defaultValue` | same as `value`: chosen at the start | none chosen |
-| `onValueChange` | function that gets the new `value`, or `null` after the text was deleted | |
-| `allowCustom` | boolean: other text is allowed too and becomes the `value` | only options |
-| `onInputValueChange` | function that gets the text on every keystroke | |
-| `filter` | `false`: show all `options`, because they already fit the text | options that contain the text |
-| `loading` | boolean: shows `loadingMessage` in the list | not loading |
-| `loadingMessage`, `emptyMessage` | text | "Loading…", "No results" |
-
-All other props and the `ref` go to the [Input](#input), for example `size`, `variant`, `invalid`, `required` and
-`placeholder`. In a form it submits the `value` of the option under its `name`, not the visible label.
-
-The list opens on typing, on a click and with the arrow keys. Enter takes the marked option, Escape closes the list. On
-leaving the field, a text that matches a label is taken, and any other text goes back to the last choice unless
-`allowCustom` is set.
-
-To search on a server, load the options yourself and turn off the filter:
-
-```tsx
-<ComboBox aria-label="City" filter={false} loading={loading} options={cities} onInputValueChange={search} />
-```
-
-The field remembers the label of the chosen option, so later results do not need to contain it. If you set a `value` from
-the start, its option must be in the first `options`. Otherwise the field shows the bare `value`.
-
-## Menu
-
-A list of actions that a button opens. As for a [Popover](#popover), the `id` connects the two:
-
-```tsx
-<Button popoverTarget="actions" aria-haspopup="menu">Actions</Button>
-<Menu id="actions" aria-label="Actions">
-  <MenuItem onClick={edit}><EditIcon />Edit</MenuItem>
-  <MenuItem as={Link} href="/settings">Settings</MenuItem>
-  <hr />
-  <MenuItem className="text-danger-text" onClick={remove}>Delete</MenuItem>
-</Menu>
-```
-
-`Menu` takes the props of [Popover](#popover): `id`, `placement` and `className`. Give it an `aria-label`, and the button
-`aria-haspopup="menu"`, so that screen readers announce what it opens.
-
-| Prop of `MenuItem` | Values | Without it |
-| --- | --- | --- |
-| `onClick` | function that runs the action. The menu then closes on its own | |
-| `disabled` | boolean, not for links | usable |
-| `as` | `"a"`, the Next.js `Link` or another component | `"button"` |
-| `className` | your own classes, see below | |
-
-All other props go to the rendered element. An `<hr>` separates groups of items.
-
-The menu opens with the focus on its first item. Arrow keys, Home, End and first letters move between the items. After an
-action, Escape or Tab, the focus goes back to the button. For a choice that stays selected, use a [Select](#select).
-
-## Tooltip
-
-A short hint that appears when its trigger has the keyboard focus or the pointer rests on it. `aria-describedby` connects
-the two, so screen readers read it out as well:
-
-```tsx
-<Button iconOnly aria-label="Copy" aria-describedby="copy-tip"><CopyIcon /></Button>
-<Tooltip id="copy-tip">Copies the link to this page</Tooltip>
-```
-
-| Prop | Values | Without it |
-| --- | --- | --- |
-| `id` | the same as `aria-describedby` of the trigger, required | |
-| `placement` | `top`, `bottom`, `left`, `right` | `top` |
-| `className` | your own classes, see below | |
-
-All other props and the `ref` go to the `<div role="tooltip">`. Any element that can take the focus can be a trigger, and
-several can share one tooltip.
-
-Escape hides it, and an open dialog around it stays open. Touch screens have no hover, so do not put anything there that
-people need to know. For links or buttons in it, use a [Popover](#popover). A `disabled` button never shows its tooltip,
-because it gets neither the focus nor the pointer.
+Screen readers announce `alt` as the name in all cases and skip the initials. With `alt=""` they skip the avatar.
 
 ## Your own classes
 
