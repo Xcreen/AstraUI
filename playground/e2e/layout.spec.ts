@@ -25,6 +25,7 @@ for (const route of [
   "/table",
   "/avatar",
   "/badge",
+  "/chip",
 ]) {
   test(`${route} fits narrow screens without horizontal scrolling`, async ({ page }) => {
     await page.goto(route);

@@ -25,4 +25,5 @@ export * from "./components/pagination/index.ts";
 export * from "./components/table/index.ts";
 export * from "./components/avatar/index.ts";
 export * from "./components/badge/index.ts";
+export * from "./components/chip/index.ts";
 export type * from "./types/index.ts";
