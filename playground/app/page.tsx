@@ -166,6 +166,11 @@ export default function Home() {
               Badge
             </Link>
           </li>
+          <li>
+            <Link href="/chip" className="text-primary-text hover:underline">
+              Chip
+            </Link>
+          </li>
         </ul>
       </nav>
 

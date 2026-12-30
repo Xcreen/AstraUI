@@ -6,7 +6,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox), [Select](#select),
 [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip), [Disclosure](#disclosure), [Accordion](#accordion),
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
-[Avatar](#avatar), [Badge](#badge).
+[Avatar](#avatar), [Badge](#badge), [Chip](#chip).
 
 ## Use it in a Next.js project
 
@@ -727,6 +727,29 @@ All other props and the `ref` go to the badge, not to the element it is attached
 Screen readers cannot see a dot, and a number alone does not say what it counts. So give the badge an `aria-label`. On
 a button, put the count into the button's name as in the example, and add `aria-hidden` to the badge so that it is not
 announced twice.
+
+## Chip
+
+A compact keyword or status label, with a remove button if you want one:
+
+```tsx
+<Chip severity="success">Active</Chip>
+<Chip onRemove={() => removeFilter("react")}>React</Chip>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `severity` | `secondary`, `success`, `info`, `warn`, `danger`, `contrast` | primary color |
+| `variant` | `outlined` | filled |
+| `size` | `small`, `large` | normal size |
+| `rounded` | boolean | normal radius |
+| `onRemove` | function: shows a remove button and is called on a click on it | no button |
+| `removeLabel` | name of the remove button in your language | `"Remove"` |
+| `className` | your own classes, see below | |
+
+The chip does not disappear by itself, take it out of your list in `onRemove`. The remove button goes away with it, so
+move the focus to a useful place, otherwise keyboard users start again at the top of the page. Screen readers announce the
+button together with the text of the chip, for example "Remove React".
 
 ## Your own classes
 
