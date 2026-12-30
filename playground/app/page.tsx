@@ -131,6 +131,11 @@ export default function Home() {
               Table
             </Link>
           </li>
+          <li>
+            <Link href="/avatar" className="text-primary-text hover:underline">
+              Avatar
+            </Link>
+          </li>
         </ul>
       </nav>
 

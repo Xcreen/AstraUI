@@ -5,7 +5,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label), [Spinner](#spinner),
 [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [Disclosure](#disclosure),
 [Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination),
-[Table](#table).
+[Table](#table), [Avatar](#avatar).
 
 ## Use it in a Next.js project
 
@@ -527,6 +527,26 @@ announce it with every cell of the row.
 
 A table that is wider than its container scrolls sideways. For that it takes the keyboard focus, so that the arrow keys
 work too. To hide the caption but keep the name, use `className="[&_caption]:sr-only"`.
+
+## Avatar
+
+A profile picture with initials or an icon in its place:
+
+```tsx
+<Avatar src={user.picture} alt="Ada Lovelace">AL</Avatar>
+<Avatar rounded alt="Unknown person" />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `alt` | name of the person, or `""` if it is already next to the avatar | required |
+| `src` | address of the picture | shows `children` |
+| `children` | initials or an SVG icon, also shown when the picture fails to load | person icon |
+| `size` | `small`, `large`: as high as a [Button](#button) of the same size | normal size |
+| `rounded` | boolean: round avatar | normal radius |
+| `className` | your own classes, see below | |
+
+Screen readers announce `alt` as the name in all cases and skip the initials. With `alt=""` they skip the avatar.
 
 ## Your own classes
 
