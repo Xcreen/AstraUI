@@ -4,7 +4,8 @@ React UI component library for Next.js, styled with Tailwind CSS v4. The package
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label), [Spinner](#spinner),
 [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [Disclosure](#disclosure),
-[Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination).
+[Accordion](#accordion), [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination),
+[Table](#table).
 
 ## Use it in a Next.js project
 
@@ -485,6 +486,47 @@ Server Component you can read the page from the address and load only its data.
 
 From 8 pages on, gaps take the place of the pages far from the current one. All other props go to the `<nav>`. Screen
 readers call it "Pagination", change that with `aria-label`.
+
+## Table
+
+A table with a caption and column headers:
+
+```tsx
+<Table
+  caption="Team"
+  columns={[
+    { header: "Name", cell: "name", rowHeader: true },
+    { header: "Role", cell: "role" },
+    { header: "Joined", cell: (person) => person.joined.getFullYear(), className: "text-end" },
+  ]}
+  rows={people}
+  rowKey={(person) => person.id}
+  empty="Nobody has joined yet."
+/>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `caption` | title above the table, also its name for screen readers | required |
+| `columns` | list of columns, see below | required |
+| `rows` | list with one object per row | required |
+| `rowKey` | function that returns what identifies a row | required |
+| `empty` | shown when there are no rows | `"No entries"` |
+| `size` | `small`, `large` | normal size |
+| `className`, `style` | for the element around the table | |
+
+| Column | Values | Without it |
+| --- | --- | --- |
+| `header` | column header | required |
+| `cell` | name of a field, or a function that gets the row and returns the content | required |
+| `rowHeader` | boolean: these cells name their row, for example the name of a person | normal cells |
+| `className` | your own classes for the header and all cells of the column | |
+
+All other props and the `ref` go to the `<table>`. Give each table one column with `rowHeader`, then screen readers
+announce it with every cell of the row.
+
+A table that is wider than its container scrolls sideways. For that it takes the keyboard focus, so that the arrow keys
+work too. To hide the caption but keep the name, use `className="[&_caption]:sr-only"`.
 
 ## Your own classes
 

@@ -126,6 +126,11 @@ export default function Home() {
               Pagination
             </Link>
           </li>
+          <li>
+            <Link href="/table" className="text-primary-text hover:underline">
+              Table
+            </Link>
+          </li>
         </ul>
       </nav>
 
