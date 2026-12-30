@@ -30,6 +30,7 @@ for (const route of [
   "/progress-bar",
   "/dialog",
   "/drawer",
+  "/toast",
 ]) {
   test(`${route} fits narrow screens without horizontal scrolling`, async ({ page }) => {
     await page.goto(route);

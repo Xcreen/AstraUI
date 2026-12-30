@@ -215,6 +215,11 @@
     --astra-dialog-gap: 0.75rem;
     --astra-dialog-width: 32rem;
     --astra-drawer-width: 20rem;
+
+    /* Toasts */
+    --astra-toast-width: 22rem;
+    --astra-toast-inset: 1.25rem;
+    --astra-toast-gap: 0.75rem;
   }
 
   .dark {

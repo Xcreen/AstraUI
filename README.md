@@ -6,7 +6,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox), [Select](#select),
 [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip), [Disclosure](#disclosure), [Accordion](#accordion),
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
-[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar), [Dialog](#dialog), [Drawer](#drawer).
+[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar), [Dialog](#dialog), [Drawer](#drawer), [Toast](#toast).
 
 ## Use it in a Next.js project
 
@@ -846,6 +846,45 @@ A panel that slides in from the side, with the focus, Escape and scrolling behav
 | `open`, `onOpenChange`, `title`, `closeLabel`, `className` | as for [Dialog](#dialog) | |
 
 On small screens a strip of the page stays visible next to it. For another width use `className="w-96"`.
+
+## Toast
+
+Short messages in the corner of the screen. Put one `Toaster` into the page, best in `app/layout.tsx`:
+
+```tsx
+<body>
+  {children}
+  <Toaster />
+</body>
+```
+
+Then call `toast` from any event handler or effect in a Client Component:
+
+```tsx
+toast({ title: "Saved", severity: "success" });
+```
+
+| Option | Values | Without it |
+| --- | --- | --- |
+| `title` | text, required | |
+| `description` | more text or elements such as a button below the title | |
+| `severity` | as for [Button](#button) | primary color |
+| `duration` | milliseconds until the message hides itself, `Infinity`: it stays until the user closes it | `5000` |
+
+`toast` returns a function that removes the message, for example for an "Undo" button inside it.
+
+At most three messages are visible, the others wait until there is room. Their time only starts then. It stops while
+the mouse is over the messages or one of them has the keyboard focus. While a modal dialog is open, the messages move into
+it, because nothing outside it can be used. They then start their time again.
+
+| Prop of `Toaster` | Values | Without it |
+| --- | --- | --- |
+| `aria-label` | name of the area for screen readers | `Notifications` |
+| `closeLabel` | name of the close buttons for screen readers | `Close` |
+| `className` | your own classes, for example `top-5 bottom-auto` for the upper corner | |
+
+Screen readers announce messages without moving the focus. Do not put anything into a message that hides itself that
+people can only do there.
 
 ## Your own classes
 
