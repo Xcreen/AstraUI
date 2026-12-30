@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { expectOwnClasses } from "../../utils/own-classes.test.helper.ts";
 import { Button } from "../button/index.ts";
-import { TextField } from "../text-field/index.ts";
+import { Field } from "../field/index.ts";
 import { InputGroup } from "./index.ts";
 
 test("puts the parts around the input in reading order", () => {
@@ -37,7 +37,7 @@ test("passes native props and the ref to the input, className and style to the o
   await expectOwnClasses([...container.querySelectorAll("*")]);
 });
 
-test("takes the place of the input in a TextField", () => {
-  render(<TextField as={InputGroup} label="Price" after="€" description="Per month." />);
+test("takes the place of the input in a Field", () => {
+  render(<Field as={InputGroup} label="Price" after="€" description="Per month." />);
   expect(screen.getByRole("textbox", { name: "Price", description: "Per month." })).toBeTruthy();
 });

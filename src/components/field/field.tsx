@@ -3,14 +3,14 @@ import { Description } from "../description/index.ts";
 import { FieldError } from "../field-error/index.ts";
 import { Input } from "../input/index.ts";
 import { Label } from "../label/index.ts";
-import type { TextFieldProps } from "./text-field.types.ts";
+import type { FieldProps } from "./field.types.ts";
 
 const base = "astra:inline-flex astra:max-w-full astra:flex-col astra:gap-field-gap";
 
 // A long text wraps at the width of the input instead of widening it.
 const text = "astra:w-0 astra:min-w-full";
 
-export function TextField<T extends Exclude<ElementType, string> = typeof Input>({
+export function Field<T extends Exclude<ElementType, string> = typeof Input>({
   as,
   label,
   description,
@@ -23,7 +23,7 @@ export function TextField<T extends Exclude<ElementType, string> = typeof Input>
   className,
   style,
   ...props
-}: TextFieldProps<T>) {
+}: FieldProps<T>) {
   const Control: ElementType = as ?? Input;
   const ownId = useId();
   const inputId = id ?? ownId;

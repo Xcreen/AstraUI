@@ -33,7 +33,7 @@ for (const route of [
   "/toast",
   "/description",
   "/field-error",
-  "/text-field",
+  "/field",
   "/text-area",
   "/input-group",
   "/fieldset",

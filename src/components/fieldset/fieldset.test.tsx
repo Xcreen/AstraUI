@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { expectOwnClasses } from "../../utils/own-classes.test.helper.ts";
-import { TextField } from "../text-field/index.ts";
+import { Field } from "../field/index.ts";
 import { Fieldset } from "./index.ts";
 
 test("is a group with name, help text and error", () => {
@@ -9,7 +9,7 @@ test("is a group with name, help text and error", () => {
     <>
       <span id="note">Two fields.</span>
       <Fieldset legend="Address" description="For the invoice." error="Not found." aria-describedby="note">
-        <TextField label="Street" />
+        <Field label="Street" />
       </Fieldset>
     </>,
   );
@@ -31,7 +31,7 @@ test("disables all its fields and passes native props and the ref on", () => {
   const ref = { current: null as HTMLFieldSetElement | null };
   render(
     <Fieldset ref={ref} disabled legend="Address" id="address">
-      <TextField label="Street" />
+      <Field label="Street" />
     </Fieldset>,
   );
 

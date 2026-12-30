@@ -8,7 +8,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
 [Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar),
 [Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description), [FieldError](#fielderror),
-[TextField](#textfield), [TextArea](#textarea), [InputGroup](#inputgroup), [Fieldset](#fieldset),
+[Field](#field), [TextArea](#textarea), [InputGroup](#inputgroup), [Fieldset](#fieldset),
 [CheckboxGroup](#checkboxgroup), [RadioGroup](#radiogroup), [Switch](#switch).
 
 ## Use it in a Next.js project
@@ -409,7 +409,8 @@ A button that opens a list to choose from:
 | `className` | your own classes for the button, see below | |
 
 All other props and the `ref` go to the `<button>`. Every select needs a [Label](#label) or an `aria-label`. The label
-follows `required`, `invalid` and `disabled` as for an input.
+follows `required`, `invalid` and `disabled` as for an input. `<Field as={Select} label="Country" />` connects the two and
+adds a help text and an error message, see [Field](#field).
 
 In a form it submits the `value` of every selected option under its `name`, and nothing if none is selected. Without a
 `required` value the form is not sent, and the select turns red and gets the focus. It does not show the browser's own
@@ -932,13 +933,14 @@ It renders nothing while there is no message, so `error` can stay empty. To have
 soon as it appears, add `role="alert"`. `size` (`small`, `large`) sets the text size, all other props, such as
 `className` and the `ref`, go to the `<div>`.
 
-## TextField
+## Field
 
-An [Input](#input) with [Label](#label), [Description](#description) and [FieldError](#fielderror), already connected
-for screen readers:
+An [Input](#input), [Select](#select) or other input with [Label](#label), [Description](#description) and
+[FieldError](#fielderror), already connected for screen readers:
 
 ```tsx
-<TextField label="Email" type="email" description="We only use it for receipts." error={error} />
+<Field label="Email" type="email" description="We only use it for receipts." error={error} />
+<Field as={Select} label="Country" options={countries} />
 ```
 
 | Prop | Values | Without it |
@@ -964,11 +966,11 @@ A native multi-line text field that looks like an [Input](#input):
 
 ```tsx
 <TextArea rows={4} aria-label="Message" placeholder="Your message" />
-<TextField as={TextArea} label="Bio" rows={4} description="Visible on your profile." />
+<Field as={TextArea} label="Bio" rows={4} description="Visible on your profile." />
 ```
 
 `variant`, `size`, `invalid`, `fluid` and `className` work as for the [Input](#input). All other props and the `ref` go
-to the `<textarea>`, for example `rows`, `name` and `required`. As the input of a [TextField](#textfield), it gets a
+to the `<textarea>`, for example `rows`, `name` and `required`. As the input of a [Field](#field), it gets a
 label, a help text and an error message.
 
 To let it grow with the text, use `className="field-sizing-content"`, to fix its size `className="resize-none"`.
@@ -980,7 +982,7 @@ An [Input](#input) with text, an icon or a [Button](#button) joined to it:
 ```tsx
 <InputGroup after="€" type="number" aria-label="Price in euros" />
 <InputGroup before="https://" after={<Button>Copy</Button>} aria-label="Website" />
-<TextField as={InputGroup} label="Price in euros" after="€" error={error} />
+<Field as={InputGroup} label="Price in euros" after="€" error={error} />
 ```
 
 | Prop | Values | Without it |
@@ -991,7 +993,7 @@ An [Input](#input) with text, an icon or a [Button](#button) joined to it:
 | `className`, `style` | for the element around all parts | |
 
 All other props and the `ref` go to the `Input`. Screen readers do not announce the text together with the input, so
-name a unit in the label as well. As the input of a [TextField](#textfield), the group gets a label, a help text and an
+name a unit in the label as well. As the input of a [Field](#field), the group gets a label, a help text and an
 error message.
 
 ## Fieldset
@@ -1000,8 +1002,8 @@ Groups related fields under one legend and disables them together:
 
 ```tsx
 <Fieldset legend="Address" description="We send the invoice here." disabled={saving}>
-  <TextField label="Street" />
-  <TextField label="City" />
+  <Field label="Street" />
+  <Field label="City" />
 </Fieldset>
 ```
 

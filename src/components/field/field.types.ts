@@ -2,7 +2,7 @@ import type { ComponentProps, CSSProperties, ElementType, ReactNode } from "reac
 import type { Size } from "../../types/index.ts";
 import type { Input } from "../input/index.ts";
 
-type TextFieldOwnProps<T> = {
+type FieldOwnProps<T> = {
   /** Component to use as the input, for example `TextArea`, `InputGroup` or `Select`. Defaults to `Input`. */
   as?: T;
   /** Name of the field above the input. Without one, the field needs an `aria-label`. */
@@ -27,5 +27,5 @@ type TextFieldOwnProps<T> = {
 type OmitEach<Props, Key extends PropertyKey> = Props extends unknown ? Omit<Props, Key> : never;
 
 /** `className` and `style` go to the outer element, all other props and the `ref` to the input. */
-export type TextFieldProps<T extends Exclude<ElementType, string> = typeof Input> = TextFieldOwnProps<T> &
-  OmitEach<ComponentProps<T>, keyof TextFieldOwnProps<T>>;
+export type FieldProps<T extends Exclude<ElementType, string> = typeof Input> = FieldOwnProps<T> &
+  OmitEach<ComponentProps<T>, keyof FieldOwnProps<T>>;

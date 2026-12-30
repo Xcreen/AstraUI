@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { expectOwnClasses } from "../../utils/own-classes.test.helper.ts";
 import { Input } from "../input/index.ts";
-import { TextField } from "../text-field/index.ts";
+import { Field } from "../field/index.ts";
 import { TextArea } from "./index.ts";
 
 test("passes native props and the ref to the textarea", () => {
@@ -42,9 +42,9 @@ test("looks like an input with the same props, and adds className", async () => 
   await expectOwnClasses([plain]);
 });
 
-test("takes the place of the input in a TextField", () => {
+test("takes the place of the input in a Field", () => {
   const ref = { current: null as HTMLTextAreaElement | null };
-  render(<TextField as={TextArea} ref={ref} label="Bio" rows={4} description="Two sentences." error="Too long." />);
+  render(<Field as={TextArea} ref={ref} label="Bio" rows={4} description="Two sentences." error="Too long." />);
 
   const area = screen.getByRole<HTMLTextAreaElement>("textbox", {
     name: "Bio",
@@ -54,5 +54,5 @@ test("takes the place of the input in a TextField", () => {
   expect(area.rows).toBe(4);
   expect(area.getAttribute("aria-invalid")).toBe("true");
   // @ts-expect-error rows is only for a TextArea
-  void (<TextField label="Name" rows={4} />);
+  void (<Field label="Name" rows={4} />);
 });
