@@ -144,6 +144,8 @@
 
     --astra-focus-ring: var(--astra-primary-600);
 
+    --astra-backdrop: rgb(0 0 0 / 0.5);
+
     /* Typography */
     --astra-text-body-sm: 0.875rem;
     --astra-text-body: 1rem;
@@ -207,6 +209,11 @@
     --astra-list-height: 18rem;
     --astra-select-width: 10rem;
     --astra-tooltip-width: 20rem;
+
+    /* Dialogs and drawers */
+    --astra-dialog-padding: 1.25rem;
+    --astra-dialog-gap: 0.75rem;
+    --astra-dialog-width: 32rem;
   }
 
   .dark {
@@ -393,6 +400,7 @@
   --color-content-text: var(--astra-content-text);
   --color-content-muted: var(--astra-content-muted);
   --color-focus-ring: var(--astra-focus-ring);
+  --color-backdrop: var(--astra-backdrop);
 
   --radius-control: var(--astra-radius-control);
   --radius-content: var(--astra-radius-content);
