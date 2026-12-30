@@ -196,6 +196,11 @@ export default function Home() {
               Toast
             </Link>
           </li>
+          <li>
+            <Link href="/description" className="text-primary-text hover:underline">
+              Description
+            </Link>
+          </li>
         </ul>
       </nav>
 

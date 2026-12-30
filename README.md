@@ -6,7 +6,8 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox), [Select](#select),
 [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip), [Disclosure](#disclosure), [Accordion](#accordion),
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
-[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar), [Dialog](#dialog), [Drawer](#drawer), [Toast](#toast).
+[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar),
+[Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description).
 
 ## Use it in a Next.js project
 
@@ -885,6 +886,18 @@ it, because nothing outside it can be used. They then start their time again.
 
 Screen readers announce messages without moving the focus. Do not put anything into a message that hides itself that
 people can only do there.
+
+## Description
+
+Help text for a field. Connect both with `aria-describedby`, so that screen readers announce the text too:
+
+```tsx
+<Label htmlFor="email">Email</Label>
+<Input id="email" aria-describedby="email-help" />
+<Description id="email-help">We only use it for receipts.</Description>
+```
+
+All props, such as `className` and the `ref`, go to the `<div>`. A [Checkbox](#checkbox) has its own `description`.
 
 ## Your own classes
 

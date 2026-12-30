@@ -31,4 +31,5 @@ export * from "./components/progress-bar/index.ts";
 export * from "./components/dialog/index.ts";
 export * from "./components/drawer/index.ts";
 export * from "./components/toast/index.ts";
+export * from "./components/description/index.ts";
 export type * from "./types/index.ts";
