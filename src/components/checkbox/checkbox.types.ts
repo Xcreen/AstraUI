@@ -7,13 +7,15 @@ export type CheckboxProps = Omit<ComponentProps<"input">, "type" | "size"> & {
   value?: ComponentProps<"input">["value"];
   /** Label. Without one, the checkbox needs an `aria-label` or your own `<label htmlFor>`. */
   children?: ReactNode;
-  /** Help text below the label. With `invalid` it has the error color, so it can also say what is wrong. */
+  /** Help text below the label. */
   description?: ReactNode;
+  /** Error message below the label. Also marks the checkbox as wrong, unless you set `invalid` yourself. */
+  error?: ReactNode;
   /** Called with the new state. */
   onCheckedChange?: (checked: boolean) => void;
   /** Shows a dash instead of the check mark, for example for "Select all" when only some are selected. */
   indeterminate?: boolean;
-  /** Marks the checkbox as wrong. */
+  /** Marks the checkbox as wrong, with or without a message. */
   invalid?: boolean;
   size?: Size;
   /** Round box. */

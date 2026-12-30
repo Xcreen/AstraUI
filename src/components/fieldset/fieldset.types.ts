@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import type { Size } from "../../types/index.ts";
 
 /** Takes all native props of `<fieldset>` and the `ref`. `disabled` turns off everything in it, without exceptions. */
 export type FieldsetProps = ComponentProps<"fieldset"> & {
@@ -10,4 +11,6 @@ export type FieldsetProps = ComponentProps<"fieldset"> & {
   error?: ReactNode;
   /** Shows the legend in the error color, with or without a message. */
   invalid?: boolean;
+  /** Text size of legend, help text and error message. The fields keep their own. */
+  size?: Size;
 };

@@ -13,6 +13,6 @@ export type RadioGroupProps = Omit<FieldsetProps, "defaultValue" | "role"> & {
   name?: string;
   /** An option must be chosen before the form can be sent. */
   required?: boolean;
-  /** Size of all options. An option that sets one itself keeps its own. */
+  /** Size of the legend, the texts and all options. An option that sets one itself keeps its own. */
   size?: RadioProps["size"];
 };

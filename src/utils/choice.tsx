@@ -1,14 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Description } from "../components/description/index.ts";
+import { FieldError } from "../components/field-error/index.ts";
 import type { Size } from "../types/index.ts";
+import { controlText } from "./control-text.ts";
 
 const base =
   "astra:inline-flex astra:flex-col astra:leading-control astra:has-disabled:opacity-(--astra-disabled-opacity)";
-
-const sizes = {
-  small: "astra:text-control-sm",
-  normal: "astra:text-control",
-  large: "astra:text-control-lg",
-};
 
 const labelClasses =
   "astra:flex astra:cursor-pointer astra:items-start astra:gap-control-gap astra:font-control astra:has-disabled:cursor-default";
@@ -37,38 +34,43 @@ type ChoiceProps = {
   children?: ReactNode;
   description?: ReactNode;
   descriptionId: string;
-  /** Start of the description, below the label instead of the control. */
+  error?: ReactNode;
+  errorId?: string;
+  /** Start of the texts, below the label instead of the control. */
   indent?: string;
-  invalid?: boolean;
   size?: Size;
   className?: string;
   style?: CSSProperties;
 };
 
-/** Layout shared by `Checkbox`, `Radio` and `Switch`: a control, its label and a description below. */
+/** Layout shared by `Checkbox`, `Radio` and `Switch`: a control, its label and the texts below. */
 export function Choice({
   control,
   children,
   description,
   descriptionId,
+  error,
+  errorId,
   indent = "astra:ps-[calc(1lh+var(--astra-control-gap))]",
-  invalid,
   size,
   className,
   style,
 }: ChoiceProps) {
   return (
-    <div className={[base, sizes[size ?? "normal"], className].filter(Boolean).join(" ")} style={style}>
+    <div className={[base, controlText[size ?? "normal"], className].filter(Boolean).join(" ")} style={style}>
       <label className={labelClasses}>
         {control}
         {/* In one element, so that a link in the text does not become a flex item of its own. */}
         {children && <span>{children}</span>}
       </label>
       {description && (
-        <div id={descriptionId} className={`${indent} ${invalid ? "astra:text-danger-text" : "astra:text-content-muted"}`}>
+        <Description id={descriptionId} size={size} className={indent}>
           {description}
-        </div>
+        </Description>
       )}
+      <FieldError id={errorId} size={size} className={indent}>
+        {error}
+      </FieldError>
     </div>
   );
 }

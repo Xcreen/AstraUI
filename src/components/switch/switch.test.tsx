@@ -47,6 +47,11 @@ test("is named by its label, described by the description, and does not change w
   );
 });
 
+test("an error describes it and marks it as wrong", () => {
+  render(<Switch description="Every night" error="Could not save" />);
+  expect(screen.getByRole("switch", { description: "Every night Could not save" }).getAttribute("aria-invalid")).toBe("true");
+});
+
 test("keeps its description next to an aria-describedby from outside", () => {
   render(
     <>
@@ -76,9 +81,12 @@ test("adds className to its own classes, which are all in the layer that classNa
   expect(classList.contains("astra:text-control")).toBe(true);
 
   rerender(
-    <Switch description="Help" size="small">
-      Label
-    </Switch>,
+    <>
+      <Switch description="Help" size="small">
+        Label
+      </Switch>
+      <Switch error="Error" size="large" />
+    </>,
   );
   await expectOwnClasses([...container.querySelectorAll("*")]);
 });

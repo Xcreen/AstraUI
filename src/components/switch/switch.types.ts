@@ -7,6 +7,10 @@ export type SwitchProps = Omit<ComponentProps<"input">, "type" | "size" | "role"
   children?: ReactNode;
   /** Help text below the label. */
   description?: ReactNode;
+  /** Error message below the label. Also marks the switch as wrong, unless you set `invalid` yourself. */
+  error?: ReactNode;
+  /** Marks the switch as wrong, with or without a message. */
+  invalid?: boolean;
   /** Called with the new state. */
   onCheckedChange?: (checked: boolean) => void;
   size?: Size;

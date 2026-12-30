@@ -41,9 +41,7 @@ export default function CheckboxPage() {
       </Example>
 
       <Example page="checkbox" title="Invalid">
-        <Checkbox invalid description="Accept the terms to continue.">
-          Accept terms and conditions
-        </Checkbox>
+        <Checkbox error="Accept the terms to continue.">Accept terms and conditions</Checkbox>
         <Checkbox invalid defaultChecked>
           Checked
         </Checkbox>

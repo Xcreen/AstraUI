@@ -33,6 +33,10 @@ export default function SwitchPage() {
         <Switch description="Saves every change right away.">Autosave</Switch>
       </Example>
 
+      <Example page="switch" title="Error">
+        <Switch error="Could not save, try again.">Backup</Switch>
+      </Example>
+
       <Example page="switch" title="Disabled">
         <Switch disabled>Backup</Switch>
         <Switch disabled defaultChecked>

@@ -41,9 +41,9 @@ export default function TextFieldPage() {
       </Example>
 
       <Example page="text-field" title="Sizes and variant">
-        <TextField label="Small" size="small" />
-        <TextField label="Normal" />
-        <TextField label="Large" size="large" />
+        <TextField label="Small" size="small" description="Help text" />
+        <TextField label="Normal" description="Help text" />
+        <TextField label="Large" size="large" description="Help text" />
         <TextField label="Filled" variant="filled" />
       </Example>
 

@@ -62,16 +62,22 @@ test("does not change when disabled", () => {
   expect(onCheckedChange).not.toHaveBeenCalled();
 });
 
-test("is named by its label only and described by the description", () => {
+test("is named by its label only and described by description and error, which marks it as wrong", () => {
   render(
-    <Checkbox invalid description="Required to continue">
-      Accept
-    </Checkbox>,
+    <>
+      <Checkbox description="You can read them first" error="Required to continue">
+        Accept
+      </Checkbox>
+      <Checkbox invalid={false} error="Not saved" aria-label="Valid" />
+    </>,
   );
 
-  const input = screen.getByRole("checkbox", { name: "Accept" });
+  const input = screen.getByRole("checkbox", {
+    name: "Accept",
+    description: "You can read them first Required to continue",
+  });
   expect(input.getAttribute("aria-invalid")).toBe("true");
-  expect(document.getElementById(input.getAttribute("aria-describedby")!)?.textContent).toBe("Required to continue");
+  expect(screen.getByRole("checkbox", { name: "Valid", description: "Not saved" }).getAttribute("aria-invalid")).toBe("false");
 });
 
 test("keeps its description next to an aria-describedby from outside", () => {
@@ -127,7 +133,7 @@ test("adds className to its own classes, which are all in the layer that classNa
   rerender(
     <>
       <Checkbox description="Help">Label</Checkbox>
-      <Checkbox invalid rounded size="small" description="Error" />
+      <Checkbox error="Error" rounded size="small" />
       <Checkbox size="large" />
     </>,
   );

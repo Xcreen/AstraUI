@@ -1,4 +1,5 @@
 import type { ComponentProps, CSSProperties, ElementType, ReactNode } from "react";
+import type { Size } from "../../types/index.ts";
 import type { Input } from "../input/index.ts";
 
 type TextFieldOwnProps<T> = {
@@ -12,6 +13,8 @@ type TextFieldOwnProps<T> = {
   error?: ReactNode;
   /** Marks the input as wrong, with or without a message. */
   invalid?: boolean;
+  /** Size of the input and all texts around it. */
+  size?: Size;
   /** Takes the full width of the container. */
   fluid?: boolean;
   id?: string;

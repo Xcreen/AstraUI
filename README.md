@@ -155,7 +155,7 @@ A native checkbox with its label:
 ```tsx
 <Checkbox defaultChecked>Newsletter</Checkbox>
 <Checkbox checked={muted} onCheckedChange={setMuted}>Mute</Checkbox>
-<Checkbox invalid={!accepted} description="Accept the terms to continue.">Terms</Checkbox>
+<Checkbox error={accepted ? undefined : "Accept the terms to continue."}>Terms</Checkbox>
 ```
 
 | Prop | Values | Without it |
@@ -166,7 +166,8 @@ A native checkbox with its label:
 | `defaultChecked` | boolean: checked at the start | not checked |
 | `onCheckedChange` | function that gets the new state | |
 | `indeterminate` | boolean: shows a dash, for example for "Select all" when only some are selected | check mark or empty |
-| `invalid` | boolean: error color for the box and the description | |
+| `error` | error message below the label, also marks the checkbox as wrong | no message |
+| `invalid` | boolean: error color with or without a message | follows `error` |
 | `size` | `small`, `large` | normal size |
 | `rounded` | boolean: round box | normal radius |
 | `icon` | an SVG icon in place of the check mark | check mark |
@@ -234,7 +235,8 @@ after the label, the label also follows its state, without props of its own:
 | `disabled` | faded like the input |
 
 With any other element in between, only the connection through `htmlFor` works. To hide the asterisk, use
-`className="after:content-none"`. All props, such as `className` and the `ref`, go to the `<label>`.
+`className="after:content-none"`. `size` (`small`, `large`) sets the text size, use the same
+as for the input. All other props, such as `className` and the `ref`, go to the `<label>`.
 
 ## Spinner
 
@@ -902,7 +904,8 @@ Help text for a field. Connect both with `aria-describedby`, so that screen read
 <Description id="email-help">We only use it for receipts.</Description>
 ```
 
-All props, such as `className` and the `ref`, go to the `<div>`. A [Checkbox](#checkbox) has its own `description`.
+`size` (`small`, `large`) sets the text size, all other props, such as `className` and the `ref`, go to the `<div>`. A
+[Checkbox](#checkbox) has its own `description`.
 
 ## FieldError
 
@@ -915,7 +918,8 @@ too:
 ```
 
 It renders nothing while there is no message, so `error` can stay empty. To have screen readers announce a message as
-soon as it appears, add `role="alert"`. All props, such as `className` and the `ref`, go to the `<div>`.
+soon as it appears, add `role="alert"`. `size` (`small`, `large`) sets the text size, all other props, such as
+`className` and the `ref`, go to the `<div>`.
 
 ## TextField
 
@@ -933,10 +937,11 @@ for screen readers:
 | `description` | help text below the input | no help text |
 | `error` | error message below the input, also marks the input as wrong | no message |
 | `invalid` | boolean: error color with or without a message | follows `error` |
+| `size` | `small`, `large`: for the input and all texts around it | normal size |
 | `fluid` | boolean: full width of the container | the browser's default width |
 | `className`, `style` | for the element around all parts | |
 
-All other props and the `ref` go to the input, for example `variant`, `size`, `name` and `required`. The ids are set
+All other props and the `ref` go to the input, for example `variant`, `name` and `required`. The ids are set
 for you. If you pass your own `id` or `aria-describedby`, both are kept.
 
 The input is as wide as the field, so set the width there: `className="w-80"`. To style the input, reach it through
@@ -995,6 +1000,7 @@ Groups related fields under one legend and disables them together:
 | `description` | help text below the legend | no help text |
 | `error` | error message for the whole group below its fields | no message |
 | `invalid` | boolean: legend in the error color with or without a message | follows `error` |
+| `size` | `small`, `large`: for legend, help text and error message, the fields keep their own | normal size |
 | `disabled` | boolean: disables everything in it, a field cannot opt out | usable |
 | `className` | your own classes, see below | |
 
@@ -1028,7 +1034,8 @@ Groups several [Checkboxes](#checkbox) under one legend and keeps their values a
 
 Every checkbox needs its own `value`. The group then decides whether it is checked, and the checkbox's own `checked` and
 `defaultChecked` do nothing. A checkbox without a `value`, for example "Select all", is not part of the list. Its own
-`name`, `size` and `invalid` win over the group's. `error` marks all checkboxes as wrong.
+`name`, `size` and `invalid` win over the group's. The `size` of the group also applies to its legend and texts. `error`
+marks all checkboxes as wrong.
 
 To put the checkboxes side by side, wrap them in `<div className="flex gap-4">`. All other props and the `ref` go to
 the `<fieldset>`.
@@ -1053,7 +1060,7 @@ Exactly one of several options, made of native radio buttons:
 | `onValueChange` | function that gets the new `value` | |
 | `required` | boolean: an option must be chosen before the form can be sent | can stay empty |
 | `name` | name in forms | a generated name, which is sent as well |
-| `size` | `small`, `large`, applies to all options without a `size` of their own | normal size |
+| `size` | `small`, `large`: for the legend, the texts and all options without a `size` of their own | normal size |
 | `legend`, `description`, `error`, `invalid`, `disabled`, `className` | as for [Fieldset](#fieldset), `invalid` also for the options | |
 
 | Prop of `Radio` | Values | Without it |
@@ -1083,6 +1090,7 @@ Turns a setting on or off right away:
 | `checked` | boolean, if you keep the state yourself | the switch keeps the state |
 | `defaultChecked` | boolean: on at the start | off |
 | `onCheckedChange` | function that gets the new state | |
+| `error`, `invalid` | as for [Checkbox](#checkbox) | |
 | `size` | `small`, `large` | normal size |
 | `className`, `style` | for the element around switch, label and description | |
 
