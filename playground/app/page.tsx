@@ -211,6 +211,11 @@ export default function Home() {
               TextField
             </Link>
           </li>
+          <li>
+            <Link href="/text-area" className="text-primary-text hover:underline">
+              TextArea
+            </Link>
+          </li>
         </ul>
       </nav>
 

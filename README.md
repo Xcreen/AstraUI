@@ -8,7 +8,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
 [Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar),
 [Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description), [FieldError](#fielderror),
-[TextField](#textfield).
+[TextField](#textfield), [TextArea](#textarea).
 
 ## Use it in a Next.js project
 
@@ -924,6 +924,7 @@ for screen readers:
 
 | Prop | Values | Without it |
 | --- | --- | --- |
+| `as` | the component to use as the input, for example [TextArea](#textarea) | `Input` |
 | `label` | name above the input | needs an `aria-label` |
 | `description` | help text below the input | no help text |
 | `error` | error message below the input, also marks the input as wrong | no message |
@@ -931,11 +932,26 @@ for screen readers:
 | `fluid` | boolean: full width of the container | the browser's default width |
 | `className`, `style` | for the element around all parts | |
 
-All other props and the `ref` go to the `Input`, for example `variant`, `size`, `name` and `required`. The ids are set
+All other props and the `ref` go to the input, for example `variant`, `size`, `name` and `required`. The ids are set
 for you. If you pass your own `id` or `aria-describedby`, both are kept.
 
 The input is as wide as the field, so set the width there: `className="w-80"`. To style the input, reach it through
 `className`: `className="[&_input]:bg-amber-200"`. The space between the parts is `--astra-field-gap`.
+
+## TextArea
+
+A native multi-line text field that looks like an [Input](#input):
+
+```tsx
+<TextArea rows={4} aria-label="Message" placeholder="Your message" />
+<TextField as={TextArea} label="Bio" rows={4} description="Visible on your profile." />
+```
+
+`variant`, `size`, `invalid`, `fluid` and `className` work as for the [Input](#input). All other props and the `ref` go
+to the `<textarea>`, for example `rows`, `name` and `required`. As the input of a [TextField](#textfield), it gets a
+label, a help text and an error message.
+
+To let it grow with the text, use `className="field-sizing-content"`, to fix its size `className="resize-none"`.
 
 ## Your own classes
 

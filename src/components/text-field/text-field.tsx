@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { type ElementType, useId } from "react";
 import { Description } from "../description/index.ts";
 import { FieldError } from "../field-error/index.ts";
 import { Input } from "../input/index.ts";
@@ -10,7 +10,8 @@ const base = "astra:inline-flex astra:max-w-full astra:flex-col astra:gap-field-
 // A long text wraps at the width of the input instead of widening it.
 const text = "astra:w-0 astra:min-w-full";
 
-export function TextField({
+export function TextField<T extends Exclude<ElementType, string> = typeof Input>({
+  as,
   label,
   description,
   error,
@@ -21,7 +22,8 @@ export function TextField({
   className,
   style,
   ...props
-}: TextFieldProps) {
+}: TextFieldProps<T>) {
+  const Control: ElementType = as ?? Input;
   const ownId = useId();
   const inputId = id ?? ownId;
   const descriptionId = description ? `${inputId}-description` : undefined;
@@ -31,7 +33,7 @@ export function TextField({
     <div className={[base, fluid && "astra:w-full", className].filter(Boolean).join(" ")} style={style}>
       {/* Directly before the input, so that the label can follow its state. */}
       {label && <Label htmlFor={inputId}>{label}</Label>}
-      <Input
+      <Control
         {...props}
         id={inputId}
         invalid={invalid}
