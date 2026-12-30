@@ -231,6 +231,11 @@ export default function Home() {
               CheckboxGroup
             </Link>
           </li>
+          <li>
+            <Link href="/radio-group" className="text-primary-text hover:underline">
+              RadioGroup
+            </Link>
+          </li>
         </ul>
       </nav>
 

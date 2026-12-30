@@ -9,7 +9,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar),
 [Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description), [FieldError](#fielderror),
 [TextField](#textfield), [TextArea](#textarea), [InputGroup](#inputgroup), [Fieldset](#fieldset),
-[CheckboxGroup](#checkboxgroup).
+[CheckboxGroup](#checkboxgroup), [RadioGroup](#radiogroup).
 
 ## Use it in a Next.js project
 
@@ -1029,6 +1029,40 @@ Every checkbox needs its own `value`. The group then decides whether it is check
 
 To put the checkboxes side by side, wrap them in `<div className="flex gap-4">`. All other props and the `ref` go to
 the `<fieldset>`.
+
+## RadioGroup
+
+Exactly one of several options, made of native radio buttons:
+
+```tsx
+<RadioGroup legend="Plan" name="plan" defaultValue="free">
+  <Radio value="free">Free</Radio>
+  <Radio value="team" description="Up to ten people">Team</Radio>
+</RadioGroup>
+
+<RadioGroup legend="Shipping" value={shipping} onValueChange={setShipping}>…</RadioGroup>
+```
+
+| Prop of `RadioGroup` | Values | Without it |
+| --- | --- | --- |
+| `value` | string or `null` for none, if you keep the state yourself | the group keeps the state |
+| `defaultValue` | string: chosen at the start | none chosen |
+| `onValueChange` | function that gets the new `value` | |
+| `required` | boolean: an option must be chosen before the form can be sent | can stay empty |
+| `name` | name in forms | a generated name, which is sent as well |
+| `size` | `small`, `large`, applies to all options without a `size` of their own | normal size |
+| `legend`, `description`, `error`, `invalid`, `disabled`, `className` | as for [Fieldset](#fieldset), `invalid` also for the options | |
+
+| Prop of `Radio` | Values | Without it |
+| --- | --- | --- |
+| `value` | string, required | |
+| `children` | the label | needs an `aria-label` or your own `<label htmlFor>` |
+| `description` | help text below the label | no help text |
+| `size`, `disabled` | as for [Checkbox](#checkbox) | |
+| `className`, `style` | for the element around button, label and description | |
+
+All other props and the `ref` go to the `<fieldset>` or the `<input>`. The Tab key reaches the group once, the arrow keys
+then choose an option. To put the options side by side, wrap them in `<div className="flex gap-4">`.
 
 ## Your own classes
 
