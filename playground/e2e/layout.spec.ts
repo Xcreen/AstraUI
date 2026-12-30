@@ -33,6 +33,7 @@ for (const route of [
   "/toast",
   "/description",
   "/field-error",
+  "/text-field",
 ]) {
   test(`${route} fits narrow screens without horizontal scrolling`, async ({ page }) => {
     await page.goto(route);

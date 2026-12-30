@@ -188,6 +188,9 @@
     --astra-control-leading: 1.5;
     --astra-control-weight: 500;
 
+    /* Between the parts of a field: label, control, help text and error */
+    --astra-field-gap: 0.25rem;
+
     /* Progress bar */
     --astra-progress-height-sm: 0.25rem;
     --astra-progress-height: 0.5rem;
@@ -452,6 +455,7 @@
   --spacing-control-icon: var(--astra-control-icon);
   --leading-control: var(--astra-control-leading);
   --font-weight-control: var(--astra-control-weight);
+  --spacing-field-gap: var(--astra-field-gap);
 
   --animate-progress: astra-progress 1.5s ease-in-out infinite;
 

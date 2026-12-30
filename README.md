@@ -7,7 +7,8 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip), [Disclosure](#disclosure), [Accordion](#accordion),
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
 [Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar),
-[Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description), [FieldError](#fielderror).
+[Dialog](#dialog), [Drawer](#drawer), [Toast](#toast), [Description](#description), [FieldError](#fielderror),
+[TextField](#textfield).
 
 ## Use it in a Next.js project
 
@@ -911,6 +912,30 @@ too:
 
 It renders nothing while there is no message, so `error` can stay empty. To have screen readers announce a message as
 soon as it appears, add `role="alert"`. All props, such as `className` and the `ref`, go to the `<div>`.
+
+## TextField
+
+An [Input](#input) with [Label](#label), [Description](#description) and [FieldError](#fielderror), already connected
+for screen readers:
+
+```tsx
+<TextField label="Email" type="email" description="We only use it for receipts." error={error} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `label` | name above the input | needs an `aria-label` |
+| `description` | help text below the input | no help text |
+| `error` | error message below the input, also marks the input as wrong | no message |
+| `invalid` | boolean: error color with or without a message | follows `error` |
+| `fluid` | boolean: full width of the container | the browser's default width |
+| `className`, `style` | for the element around all parts | |
+
+All other props and the `ref` go to the `Input`, for example `variant`, `size`, `name` and `required`. The ids are set
+for you. If you pass your own `id` or `aria-describedby`, both are kept.
+
+The input is as wide as the field, so set the width there: `className="w-80"`. To style the input, reach it through
+`className`: `className="[&_input]:bg-amber-200"`. The space between the parts is `--astra-field-gap`.
 
 ## Your own classes
 
