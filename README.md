@@ -6,7 +6,7 @@ Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton
 [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox), [Select](#select),
 [ComboBox](#combobox), [Menu](#menu), [Tooltip](#tooltip), [Disclosure](#disclosure), [Accordion](#accordion),
 [Tabs](#tabs), [Toolbar](#toolbar), [Breadcrumb](#breadcrumb), [Pagination](#pagination), [Table](#table),
-[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar), [Dialog](#dialog).
+[Avatar](#avatar), [Badge](#badge), [Chip](#chip), [Skeleton](#skeleton), [ProgressBar](#progressbar), [Dialog](#dialog), [Drawer](#drawer).
 
 ## Use it in a Next.js project
 
@@ -827,6 +827,25 @@ An open native popover inside the dialog closes first on Escape. If something of
 `document.body`, they would be behind it.
 
 For another width use `className="w-160"`, for another backdrop `className="backdrop:bg-black/20"`.
+
+## Drawer
+
+A panel that slides in from the side, with the focus, Escape and scrolling behavior of the [Dialog](#dialog):
+
+```tsx
+<Button onClick={() => setOpen(true)}>Filter</Button>
+<Drawer open={open} onOpenChange={setOpen} position="right" title="Filter">
+  <Checkbox>In stock</Checkbox>
+</Drawer>
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `position` | `left`, `right`: side of the screen | `left` |
+| `closedby` | `closerequest`: a click outside does not close it | a click outside closes it, in browsers that support this native attribute |
+| `open`, `onOpenChange`, `title`, `closeLabel`, `className` | as for [Dialog](#dialog) | |
+
+On small screens a strip of the page stays visible next to it. For another width use `className="w-96"`.
 
 ## Your own classes
 
