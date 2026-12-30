@@ -171,6 +171,11 @@ export default function Home() {
               Chip
             </Link>
           </li>
+          <li>
+            <Link href="/skeleton" className="text-primary-text hover:underline">
+              Skeleton
+            </Link>
+          </li>
         </ul>
       </nav>
 
