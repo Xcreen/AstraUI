@@ -236,6 +236,11 @@ export default function Home() {
               RadioGroup
             </Link>
           </li>
+          <li>
+            <Link href="/switch" className="text-primary-text hover:underline">
+              Switch
+            </Link>
+          </li>
         </ul>
       </nav>
 
