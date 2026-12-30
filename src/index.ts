@@ -13,4 +13,5 @@ export * from "./components/card/index.ts";
 export * from "./components/popover/index.ts";
 export * from "./components/list-box/index.ts";
 export * from "./components/select/index.ts";
+export * from "./components/combo-box/index.ts";
 export type * from "./types/index.ts";

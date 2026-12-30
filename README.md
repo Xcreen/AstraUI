@@ -4,7 +4,7 @@ React UI component library for Next.js, styled with Tailwind CSS v4. The package
 Components so far: [Button](#button), [ButtonGroup](#buttongroup), [ToggleButton](#togglebutton),
 [ToggleButtonGroup](#togglebuttongroup), [Checkbox](#checkbox), [Input](#input), [Label](#label),
 [Spinner](#spinner), [Alert](#alert), [Divider](#divider), [Card](#card), [Popover](#popover), [ListBox](#listbox),
-[Select](#select).
+[Select](#select), [ComboBox](#combobox).
 
 ## Use it in a Next.js project
 
@@ -408,6 +408,45 @@ Enter, Space and the arrow keys open the list, where the keyboard works as in a 
 list stays open after a choice. Escape closes it, in an open dialog too.
 
 The width does not depend on the selected text. Set it with `className="w-60"` or `fluid`.
+
+## ComboBox
+
+A text field that suggests options while you type:
+
+```tsx
+<Label htmlFor="country">Country</Label>
+<ComboBox id="country" name="country" options={countries} />
+
+<ComboBox allowCustom aria-label="Tag" options={tags} value={tag} onValueChange={setTag} />
+```
+
+| Prop | Values | Without it |
+| --- | --- | --- |
+| `options` | as for [ListBox](#listbox), required | |
+| `value` | string or `null`, if you keep the state yourself | the field keeps the state |
+| `defaultValue` | same as `value`: chosen at the start | none chosen |
+| `onValueChange` | function that gets the new `value`, or `null` after the text was deleted | |
+| `allowCustom` | boolean: other text is allowed too and becomes the `value` | only options |
+| `onInputValueChange` | function that gets the text on every keystroke | |
+| `filter` | `false`: show all `options`, because they already fit the text | options that contain the text |
+| `loading` | boolean: shows `loadingMessage` in the list | not loading |
+| `loadingMessage`, `emptyMessage` | text | "Loading…", "No results" |
+
+All other props and the `ref` go to the [Input](#input), for example `size`, `variant`, `invalid`, `required` and
+`placeholder`. In a form it submits the `value` of the option under its `name`, not the visible label.
+
+The list opens on typing, on a click and with the arrow keys. Enter takes the marked option, Escape closes the list. On
+leaving the field, a text that matches a label is taken, and any other text goes back to the last choice unless
+`allowCustom` is set.
+
+To search on a server, load the options yourself and turn off the filter:
+
+```tsx
+<ComboBox aria-label="City" filter={false} loading={loading} options={cities} onInputValueChange={search} />
+```
+
+The field remembers the label of the chosen option, so later results do not need to contain it. If you set a `value` from
+the start, its option must be in the first `options`. Otherwise the field shows the bare `value`.
 
 ## Your own classes
 
