@@ -136,6 +136,11 @@ export default function Home() {
               Avatar
             </Link>
           </li>
+          <li>
+            <Link href="/badge" className="text-primary-text hover:underline">
+              Badge
+            </Link>
+          </li>
         </ul>
       </nav>
 
