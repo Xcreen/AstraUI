@@ -176,6 +176,11 @@ export default function Home() {
               Skeleton
             </Link>
           </li>
+          <li>
+            <Link href="/progress-bar" className="text-primary-text hover:underline">
+              ProgressBar
+            </Link>
+          </li>
         </ul>
       </nav>
 
