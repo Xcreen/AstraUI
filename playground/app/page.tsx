@@ -226,6 +226,11 @@ export default function Home() {
               Fieldset
             </Link>
           </li>
+          <li>
+            <Link href="/checkbox-group" className="text-primary-text hover:underline">
+              CheckboxGroup
+            </Link>
+          </li>
         </ul>
       </nav>
 

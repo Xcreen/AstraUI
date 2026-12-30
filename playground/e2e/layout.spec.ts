@@ -37,6 +37,7 @@ for (const route of [
   "/text-area",
   "/input-group",
   "/fieldset",
+  "/checkbox-group",
 ]) {
   test(`${route} fits narrow screens without horizontal scrolling`, async ({ page }) => {
     await page.goto(route);

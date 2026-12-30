@@ -1,6 +1,7 @@
 "use client";
 
-import { type ChangeEvent, useId, useImperativeHandle, useLayoutEffect, useRef } from "react";
+import { type ChangeEvent, useContext, useId, useImperativeHandle, useLayoutEffect, useRef } from "react";
+import { CheckboxGroupContext } from "../checkbox-group/checkbox-group.context.ts";
 import type { CheckboxProps } from "./checkbox.types.ts";
 
 const base =
@@ -57,9 +58,13 @@ export function Checkbox({
   description,
   onChange,
   onCheckedChange,
+  value,
+  checked,
+  name,
+  required,
   indeterminate = false,
-  invalid,
-  size,
+  invalid: ownInvalid,
+  size: ownSize,
   rounded,
   icon,
   className,
@@ -67,6 +72,10 @@ export function Checkbox({
   ref,
   ...props
 }: CheckboxProps) {
+  const group = useContext(CheckboxGroupContext);
+  const inSelection = group && value !== undefined;
+  const invalid = ownInvalid ?? group?.invalid;
+  const size = ownSize ?? group?.size;
   const inputRef = useRef<HTMLInputElement>(null);
   const descriptionId = useId();
   const color = colors[invalid ? "invalid" : "normal"];
@@ -82,6 +91,7 @@ export function Checkbox({
     // The browser ends the state on every click, but here the prop decides.
     event.currentTarget.indeterminate = indeterminate;
     onChange?.(event);
+    if (inSelection) group.toggle(String(value));
     onCheckedChange?.(event.currentTarget.checked);
   }
 
@@ -93,6 +103,12 @@ export function Checkbox({
             aria-invalid={invalid}
             aria-describedby={description ? descriptionId : undefined}
             {...props}
+            // The group decides which checkboxes are checked. A default of their own would only cause a warning.
+            {...(inSelection && { defaultChecked: undefined })}
+            value={value}
+            checked={inSelection ? group.selected.includes(String(value)) : checked}
+            name={name ?? (inSelection ? group.name : undefined)}
+            required={required ?? (inSelection ? group.required : undefined)}
             ref={inputRef}
             type="checkbox"
             onChange={handleChange}
