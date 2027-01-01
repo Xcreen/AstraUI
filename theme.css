@@ -239,7 +239,6 @@
     /* Toasts */
     --astra-toast-width: 28rem;
     --astra-toast-inset: 1.25rem;
-    --astra-toast-radius: 1.5rem;
     --astra-toast-x: 1rem;
     --astra-toast-y: 0.75rem;
     /* Between two messages, and how far the next one looks out behind the front one */

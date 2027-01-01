@@ -59,7 +59,7 @@ const room =
   "astra:motion-safe:transition-[grid-template-rows,min-height,padding] astra:motion-safe:duration-(--astra-toast-duration) astra:motion-safe:ease-out";
 
 const message =
-  `${fade} astra:relative astra:min-w-0 astra:rounded-(--astra-toast-radius) astra:border astra:border-content-border ` +
+  `${fade} astra:relative astra:min-w-0 astra:rounded-content astra:border astra:border-content-border ` +
   "astra:bg-content astra:text-body-sm astra:text-content-text astra:shadow-raised " +
   "astra:transition-opacity astra:motion-safe:transition-[opacity,scale] astra:duration-[var(--astra-overlay-duration),var(--astra-toast-duration)] astra:ease-out " +
   "astra:focus-visible:outline-(length:--astra-focus-ring-width) astra:focus-visible:outline-offset-(--astra-focus-ring-offset) astra:focus-visible:outline-focus-ring";
