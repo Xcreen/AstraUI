@@ -115,6 +115,11 @@ test("passes on native props, refs and className, and its own classes are in the
   expect(container.querySelectorAll(".mt-2[role=tablist], .mt-3[role=tab], .mt-4[role=tabpanel]")).toHaveLength(3);
   unmount();
 
-  const own = render(tabs());
+  const own = render(
+    <>
+      {tabs()}
+      {tabs({ variant: "filled" })}
+    </>,
+  );
   await expectOwnClasses([...own.container.querySelectorAll("*")]);
 });

@@ -1,2 +1,5 @@
 @import "tailwindcss";
 @import "astraui/theme.css";
+
+/* The dev server loses track of ./dist when it is missing for a moment, and then the components have no styles. */
+@source "../../src";

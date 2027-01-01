@@ -26,7 +26,7 @@ test("a tab outside of the visible area scrolls into view", async ({ page }) => 
   await expect(tabs.getByRole("tab", { name: "October" })).toBeInViewport({ ratio: 0.9 });
 });
 
-/** Where the line of a tab is, and where the tab itself is. */
+/** Where the line or background of a tab is, and where the tab itself is. */
 const positions = (tab: Locator) =>
   tab.evaluate((element: HTMLElement) => {
     const { left, width, visibility } = getComputedStyle(element, "::after");
@@ -34,35 +34,39 @@ const positions = (tab: Locator) =>
     const list = element.parentElement!;
     return {
       visibility,
-      line: [parseFloat(left), parseFloat(width)].map(Math.round),
+      indicator: [parseFloat(left), parseFloat(width)].map(Math.round),
       tab: [box.left - list.getBoundingClientRect().left + list.scrollLeft, box.width].map(Math.round),
     };
   });
 
-test("the line slides from the old tab to the new one", async ({ page }) => {
-  await page.goto("/tabs");
-  // So slow that it does not end on its own during a test.
-  await page.addStyleTag({ content: ":root { --astra-tab-duration: 60s; }" });
-  const tabs = page.getByRole("tablist", { name: "Month" });
-  const january = tabs.getByRole("tab", { name: "January" });
-  const march = tabs.getByRole("tab", { name: "March" });
-  const start = await positions(january);
-  expect(start).toEqual({ visibility: "visible", line: start.tab, tab: start.tab });
+for (const [indicator, list, from, to] of [
+  ["line", "Month", "January", "March"],
+  ["background", "Period", "Day", "Quarter"],
+])
+  test(`the ${indicator} slides from the old tab to the new one`, async ({ page }) => {
+    await page.goto("/tabs");
+    // So slow that it does not end on its own during a test.
+    await page.addStyleTag({ content: ":root { --astra-tab-duration: 60s; }" });
+    const tabs = page.getByRole("tablist", { name: list });
+    const oldTab = tabs.getByRole("tab", { name: from });
+    const newTab = tabs.getByRole("tab", { name: to });
+    const start = await positions(oldTab);
+    expect(start).toEqual({ visibility: "visible", indicator: start.tab, tab: start.tab });
 
-  await march.click();
-  await march.evaluate((element) =>
-    element.getAnimations({ subtree: true }).forEach((item) => {
-      item.pause();
-      item.currentTime = 0;
-    }),
-  );
-  expect(await positions(march)).toMatchObject({ visibility: "visible", line: start.tab });
-  expect((await positions(january)).visibility).toBe("hidden");
+    await newTab.click();
+    await newTab.evaluate((element) =>
+      element.getAnimations({ subtree: true }).forEach((item) => {
+        item.pause();
+        item.currentTime = 0;
+      }),
+    );
+    expect(await positions(newTab)).toMatchObject({ visibility: "visible", indicator: start.tab });
+    expect((await positions(oldTab)).visibility).toBe("hidden");
 
-  await march.evaluate((element) => element.getAnimations({ subtree: true }).forEach((item) => item.finish()));
-  const end = await positions(march);
-  expect(end.line).toEqual(end.tab);
-});
+    await newTab.evaluate((element) => element.getAnimations({ subtree: true }).forEach((item) => item.finish()));
+    const end = await positions(newTab);
+    expect(end.indicator).toEqual(end.tab);
+  });
 
 test("with reduced motion, the line is at the new tab at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -70,6 +74,6 @@ test("with reduced motion, the line is at the new tab at once", async ({ page })
   await page.addStyleTag({ content: ":root { --astra-tab-duration: 60s; }" });
   const billing = page.getByRole("tab", { name: "Billing" });
   await billing.click();
-  const { line, tab } = await positions(billing);
-  expect(line).toEqual(tab);
+  const { indicator, tab } = await positions(billing);
+  expect(indicator).toEqual(tab);
 });

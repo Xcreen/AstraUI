@@ -142,6 +142,8 @@
     --astra-content-text: var(--astra-surface-700);
     --astra-content-muted: var(--astra-surface-500);
 
+    --astra-tab-indicator: var(--astra-surface-0);
+
     --astra-focus-ring: var(--astra-primary-600);
 
     --astra-backdrop: rgb(0 0 0 / 0.5);
@@ -299,6 +301,8 @@
     --astra-content-border: var(--astra-surface-700);
     --astra-content-text: var(--astra-surface-0);
     --astra-content-muted: var(--astra-surface-400);
+
+    --astra-tab-indicator: var(--astra-surface-700);
 
     --astra-focus-ring: var(--astra-primary-300);
   }

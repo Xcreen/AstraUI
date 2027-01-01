@@ -608,6 +608,7 @@ Switches between panels that share the same place:
 | `value` | string, if you keep the state yourself | the component keeps the state |
 | `defaultValue` | string: tab selected at the start | needs a `value` |
 | `onValueChange` | function that gets the new `value` | |
+| `variant` | `filled`: tinted list, the selected tab has a background | a line below the selected tab |
 
 `Tab` and `TabPanel` belong together when their `value` is the same. The selected `value` must be one of the tabs,
 otherwise the keyboard cannot reach them. A `Tab` can be `disabled`, except while it is selected.
@@ -615,8 +616,9 @@ otherwise the keyboard cannot reach them. A `Tab` can be `disabled`, except whil
 The left and right arrow keys, Home and End select a tab, the Tab key goes on to its panel. Give the `TabList` an
 `aria-label`. If the tabs do not fit, the list scrolls.
 
-The line below the selected tab has its text color and slides to the next one, but not if people prefer reduced motion.
-`--astra-tab-duration` sets how long that takes, see [Theming](#theming).
+The line or background of the selected tab slides to the next one, but not if people prefer reduced motion.
+`--astra-tab-duration` sets how long that takes, `--astra-tab-indicator` is the color of the background, see
+[Theming](#theming). The line has the text color of its tab.
 
 Hidden panels stay on the page, so inputs in them keep their text. All four parts accept `className` and the props of
 their element.

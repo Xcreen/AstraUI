@@ -14,6 +14,8 @@ type TabsState =
 
 export type TabsProps = Omit<ComponentProps<"div">, "defaultValue"> &
   TabsState & {
+    /** Look of the tabs. Without a variant, a line marks the selected tab. */
+    variant?: "filled";
     /** Called with the `value` of the newly selected tab. */
     onValueChange?: (value: string) => void;
     /** A `TabList` and one `TabPanel` per tab. */

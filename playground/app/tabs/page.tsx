@@ -35,6 +35,23 @@ export default function TabsPage() {
         </Tabs>
       </Example>
 
+      <Example page="tabs" title="Filled">
+        <Tabs variant="filled" defaultValue="day" className="w-full">
+          <TabList aria-label="Period">
+            <Tab value="day">Day</Tab>
+            <Tab value="week">Week</Tab>
+            <Tab value="quarter">Quarter</Tab>
+            <Tab value="year" disabled>
+              Year
+            </Tab>
+          </TabList>
+          <TabPanel value="day">12 orders today.</TabPanel>
+          <TabPanel value="week">80 orders this week.</TabPanel>
+          <TabPanel value="quarter">950 orders this quarter.</TabPanel>
+          <TabPanel value="year">No orders yet.</TabPanel>
+        </Tabs>
+      </Example>
+
       <Example page="tabs" title="Disabled tab">
         <Tabs defaultValue="overview" className="w-full">
           <TabList aria-label="Project">
