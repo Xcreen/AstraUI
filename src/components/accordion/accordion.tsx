@@ -8,11 +8,11 @@ import type { AccordionProps } from "./accordion.types.ts";
 const base =
   "astra:[&>:not(:first-child)]:rounded-t-none astra:[&>:not(:first-child)]:border-t-0 astra:[&>:not(:last-child)]:rounded-b-none";
 
-export function Accordion({ multiple, className, ...props }: AccordionProps) {
+export function Accordion({ multiple, animation, className, ...props }: AccordionProps) {
   const name = useId();
 
   return (
-    <AccordionContext value={multiple ? undefined : name}>
+    <AccordionContext value={{ name: multiple ? undefined : name, animation }}>
       <div {...props} className={className ? `${base} ${className}` : base} />
     </AccordionContext>
   );

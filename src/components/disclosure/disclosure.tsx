@@ -16,17 +16,47 @@ const summary =
 const chevron =
   "astra:size-control-icon astra:shrink-0 astra:transition-transform astra:motion-reduce:transition-none astra:[[open]>summary>&]:rotate-180";
 
+// The height grows with the grid row, because browsers can animate that without knowing how high the content is.
+// Clipped only while it moves, so that the content can stick out of an open section. `content-visibility` keeps it visible
+// until it is closed. Browsers that cannot animate that close it at once.
+const transition =
+  "astra:details-content:grid astra:details-content:grid-cols-1 astra:details-content:grid-rows-[0fr] astra:open:details-content:grid-rows-[1fr] " +
+  "astra:not-open:details-content:overflow-hidden astra:details-content:transition-discrete astra:details-content:duration-(--astra-disclosure-duration) " +
+  "astra:motion-safe:details-content:transition-[grid-template-rows,opacity,translate,content-visibility] " +
+  "astra:motion-safe:open:details-content:transition-[grid-template-rows,opacity,translate,content-visibility,overflow] " +
+  "astra:motion-reduce:details-content:transition-none astra:motion-reduce:open:details-content:transition-opacity";
+
+// The same curve in both directions. In an accordion, one section then grows exactly as fast as the other one shrinks.
+const ease = "astra:details-content:ease-[ease] astra:motion-safe:open:details-content:ease-[ease,ease,ease,ease,step-end]";
+const fade = "astra:not-open:details-content:opacity-0";
+// For what stays visible while it moves. With reduced motion it does not move, so it fades.
+const reducedFade = "astra:motion-reduce:not-open:details-content:opacity-0";
+
+const animations = {
+  fade: `${ease} ${fade}`,
+  // At the lower edge, the content comes out from under the title. On its way, the row is smaller than the space it is in.
+  slide: `${ease} ${reducedFade} astra:details-content:content-end astra:details-content:items-end`,
+  // Overshoots only while opening. The height cannot, so the content moves.
+  spring:
+    `${fade} astra:motion-safe:open:details-content:duration-(--astra-spring-duration) ` +
+    "astra:motion-safe:open:details-content:ease-[var(--astra-spring-easing),var(--astra-spring-easing),var(--astra-spring-easing),ease,step-end] " +
+    "astra:motion-safe:not-open:details-content:-translate-y-[calc(2*var(--astra-overlay-slide))]",
+  reveal: `${ease} ${reducedFade}`,
+  none: null,
+};
+
 export function Disclosure({
   title,
   open,
   defaultOpen = false,
   onOpenChange,
   onToggle,
+  animation,
   className,
   children,
   ...props
 }: DisclosureProps) {
-  const name = useContext(AccordionContext);
+  const accordion = useContext(AccordionContext);
   const [ownOpen, setOwnOpen] = useState(defaultOpen);
   const isOpen = open ?? ownOpen;
 
@@ -49,13 +79,16 @@ export function Disclosure({
     change(event.currentTarget.open);
   }
 
+  const motion = animations[animation ?? accordion.animation ?? "reveal"];
+  const classes = [base, motion && transition, motion, className];
+
   return (
     <details
-      name={name}
+      name={accordion.name}
       {...props}
       open={isOpen}
       onToggle={handleToggle}
-      className={className ? `${base} ${className}` : base}
+      className={classes.filter(Boolean).join(" ")}
     >
       <summary onClick={handleClick} className={summary}>
         {/* In one element, so that a link or icon in the title does not become a flex item of its own. */}
@@ -64,9 +97,12 @@ export function Disclosure({
           <path d="m5 9 7 7 7-7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </summary>
-      <div className="astra:px-control-x-lg astra:py-control-y-lg">
-        {/* A section inside the content is not part of the accordion. With the same name, it would close this one. */}
-        <AccordionContext value={undefined}>{children}</AccordionContext>
+      {/* Without the padding, because the row could not get smaller than that. */}
+      <div className="astra:min-h-0">
+        <div className="astra:px-control-x-lg astra:py-control-y-lg">
+          {/* A section inside the content is not part of the accordion. With the same name, it would close this one. */}
+          <AccordionContext value={{}}>{children}</AccordionContext>
+        </div>
       </div>
     </details>
   );

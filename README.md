@@ -563,6 +563,7 @@ A section that opens and closes with a click on its title:
 | `open` | boolean, if you keep the state yourself | the section keeps the state |
 | `defaultOpen` | boolean: open at the start | closed |
 | `onOpenChange` | function that gets the new state | |
+| `animation` | `fade`, `slide`, `spring`, `reveal`, `none`, see [Animations](#animations) | that of the `Accordion`, otherwise `reveal` |
 | `className` | your own classes, see below | |
 
 It is a native `<details>` element, and all other props go to it. So it works before JavaScript has loaded, and browsers
@@ -583,6 +584,7 @@ Joins several [Disclosure](#disclosure) sections. Opening one closes the other:
 | Prop | Values | Without it |
 | --- | --- | --- |
 | `multiple` | boolean: several sections can be open at once | one at a time |
+| `animation` | `fade`, `slide`, `spring`, `reveal`, `none`, see [Animations](#animations). A section's own `animation` wins | `reveal` |
 | `className` | your own classes, see below | |
 
 All other props go to the `<div>`. Each section keeps its own `open`, `defaultOpen` and `onOpenChange`. A section that
@@ -1187,7 +1189,21 @@ dialogs and drawers, `--astra-overlay-duration` and `--astra-overlay-slide` for 
 `--astra-spring-easing`. `reveal` cuts off everything that is further than `--astra-reveal-margin` outside of the box, so
 raise it if you use a very large shadow.
 
-To see the closing animation, keep the dialog in the page and only change `open`. `{open && <Dialog open … />}` removes it
+The sections of a [Disclosure](#disclosure) or an [Accordion](#accordion) take the same values. There, the height always moves
+along, so that nothing below jumps:
+
+| Value | Content |
+| --- | --- |
+| `fade` | fades in |
+| `slide` | comes out from under the title |
+| `spring` | fades in, comes down and overshoots a little while it opens |
+| `reveal` | stays where it is and is uncovered from the top |
+| `none` | there at once |
+
+With reduced motion, the content fades in and the height changes at once. `--astra-disclosure-duration` sets how long it takes,
+for an opening `spring` it is `--astra-spring-duration`.
+
+To see the closing animation of a dialog, keep it in the page and only change `open`. `{open && <Dialog open … />}` removes it
 at once.
 
 ## Theming

@@ -1,4 +1,11 @@
 import { createContext } from "react";
+import type { OpenAnimation } from "../../types/index.ts";
 
-/** Native `name` for the sections of an `Accordion`. The browser keeps only one section with the same name open. */
-export const AccordionContext = createContext<string | undefined>(undefined);
+type AccordionContextValue = {
+  /** Native `name` for the sections. The browser keeps only one section with the same name open. */
+  name?: string;
+  animation?: OpenAnimation;
+};
+
+/** What an `Accordion` passes to its sections. */
+export const AccordionContext = createContext<AccordionContextValue>({});

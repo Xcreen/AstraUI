@@ -40,6 +40,21 @@ export default function AccordionPage() {
           <Disclosure title="Security">Password and devices.</Disclosure>
         </Accordion>
       </Example>
+
+      <Example page="accordion" title="Animations">
+        {(["fade", "slide", "spring", "reveal", "none"] as const).map((animation) => (
+          <Accordion key={animation} id={animation} animation={animation} className="w-full">
+            <Disclosure title={`${animation}: first section`} defaultOpen>
+              <p>Opens and closes with this animation.</p>
+              <p>The sections below move along with it.</p>
+            </Disclosure>
+            <Disclosure title={`${animation}: second section`}>
+              <p>Opening this one closes the other one.</p>
+              <p>Both move at the same time.</p>
+            </Disclosure>
+          </Accordion>
+        ))}
+      </Example>
     </main>
   );
 }

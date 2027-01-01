@@ -78,4 +78,9 @@ test("adds className to its own classes, which are all in the layer that classNa
 
   rerender(<Disclosure title="Shipping" />);
   await expectOwnClasses([details(), ...details().querySelectorAll("*")]);
+
+  for (const animation of ["fade", "slide", "spring", "none"] as const) {
+    rerender(<Disclosure title="Shipping" animation={animation} />);
+    await expectOwnClasses([details()]);
+  }
 });

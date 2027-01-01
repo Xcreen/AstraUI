@@ -70,6 +70,28 @@ test("does not affect other accordions or sections nested in its content", async
   expect(open()).toEqual(["a", "nested", "other"]);
 });
 
+test("passes its animation to its sections, but not to those nested in their content", () => {
+  const section = (id: string) => document.getElementById(id)!.className;
+  render(
+    <>
+      <Disclosure id="default" title="Default" />
+      <Disclosure id="fade" title="Fade" animation="fade" />
+      <Disclosure id="none" title="None" animation="none" />
+      <Accordion animation="fade">
+        <Disclosure id="a" title="First">
+          <Disclosure id="nested" title="Nested" />
+        </Disclosure>
+        <Disclosure id="b" title="Second" animation="none" />
+      </Accordion>
+    </>,
+  );
+
+  expect(new Set([section("default"), section("fade"), section("none")]).size).toBe(3);
+  expect(section("a")).toBe(section("fade"));
+  expect(section("b")).toBe(section("none"));
+  expect(section("nested")).toBe(section("default"));
+});
+
 test("passes on native props and the ref, and adds className to its own classes", async () => {
   const ref = { current: null as HTMLDivElement | null };
   const { rerender } = render(<Accordion ref={ref} data-testid="faq" className="mt-4" />);

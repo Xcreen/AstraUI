@@ -41,6 +41,14 @@ export default function DisclosurePage() {
       <Example page="disclosure" title="Controlled">
         <ControlledDemo />
       </Example>
+
+      <Example page="disclosure" title="Animations">
+        {(["fade", "slide", "spring", "reveal", "none"] as const).map((animation) => (
+          <Disclosure key={animation} title={animation} animation={animation} className="w-full">
+            Opens and closes with this animation.
+          </Disclosure>
+        ))}
+      </Example>
     </main>
   );
 }
