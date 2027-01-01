@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { expectOwnClasses } from "../../utils/own-classes.test.helper.ts";
 import { Label } from "../label/index.ts";
 import { Select } from "./index.ts";
@@ -104,6 +104,69 @@ test("leaves the state to the parent when it is controlled", () => {
   expect(trigger().textContent).toBe("None");
 });
 
+describe("with a search field", () => {
+  const search = () => screen.getByRole<HTMLInputElement>("combobox", { name: "Search", hidden: true });
+  const type = (value: string) => fireEvent.change(search(), { target: { value } });
+  const press = (...keys: string[]) => keys.map((key) => fireEvent.keyDown(search(), { key }));
+  const listed = () => [...document.querySelectorAll("li")].map((option) => option.textContent);
+  const active = () => document.getElementById(search().getAttribute("aria-activedescendant") ?? "")?.textContent;
+
+  test("lists what contains the text, and Enter takes the first match without submitting the form", () => {
+    const onValueChange = vi.fn();
+    render(
+      <form>
+        <Select filter name="country" aria-label="Country" options={options} onValueChange={onValueChange} />
+      </form>,
+    );
+    expect(listed()).toEqual(["Germany", "France", "Italy"]);
+    type(" AN");
+    expect(listed()).toEqual(["Germany", "France"]);
+    type("it");
+    expect(active()).toBe("Italy");
+    expect(press("Enter")).toEqual([false]);
+    expect(onValueChange.mock.calls).toEqual([["it"]]);
+    expect(submitted()).toEqual(["it"]);
+  });
+
+  test("starts at the selected option, and the arrow keys skip disabled ones", () => {
+    render(<Select filter aria-label="Country" options={options} defaultValue="it" />);
+    expect(active()).toBe("Italy");
+    press("ArrowDown");
+    expect(active()).toBe("Germany");
+    press("ArrowDown");
+    expect(active()).toBe("Italy");
+  });
+
+  test("says that nothing fits, and Enter then changes nothing", () => {
+    const onValueChange = vi.fn();
+    render(
+      <Select
+        filter
+        emptyMessage="Nichts gefunden"
+        aria-label="Country"
+        options={options}
+        defaultValue="de"
+        onValueChange={onValueChange}
+      />,
+    );
+    type("x");
+    expect(listed()).toEqual([]);
+    expect(screen.getByText("Nichts gefunden")).toBeTruthy();
+    expect(press("Enter")).toEqual([false]);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  test("with several options, the search stays after a choice", () => {
+    render(<Select filter multiple aria-label="Country" options={options} defaultValue={["it"]} />);
+    type("ger");
+    press("Enter");
+    expect(listed()).toEqual(["Germany"]);
+    expect(trigger().textContent).toBe("Italy, Germany");
+    press("Enter");
+    expect(trigger().textContent).toBe("Italy");
+  });
+});
+
 test("adds className to its own classes, which are all in the layer that className wins against", async () => {
   const { container, rerender } = render(<Select options={options} className="bg-amber-200" />);
   expect(trigger().classList.contains("bg-amber-200")).toBe(true);
@@ -114,6 +177,7 @@ test("adds className to its own classes, which are all in the layer that classNa
       <Select options={options} defaultValue="de" />
       <Select options={options} size="small" variant="filled" invalid />
       <Select options={options} size="large" fluid placeholder="None" />
+      <Select options={options} filter />
     </>,
   );
   await expectOwnClasses([...container.querySelectorAll("*")]);

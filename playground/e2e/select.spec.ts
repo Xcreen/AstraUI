@@ -86,3 +86,55 @@ test("in a modal dialog, Escape closes the list first", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
+
+test("with a search field, typing narrows the list, and the next time it starts again", async ({ page }) => {
+  const zone = page.getByRole("combobox", { name: "Time zone" });
+  const popup = page.getByRole("dialog", { name: "Time zone" });
+  const search = popup.getByRole("combobox", { name: "Search" });
+  const list = popup.getByRole("listbox", { name: "Time zone" });
+  await zone.press("Enter");
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("");
+  await list.hover();
+  await page.mouse.wheel(0, 2000);
+  await expect(list.locator("[data-active]")).not.toBeInViewport();
+
+  await page.keyboard.type("europe/b");
+  await expect(list.locator("[data-active]")).toBeInViewport({ ratio: 1 });
+  await page.keyboard.type("erl");
+  await expect(list.getByRole("option")).toHaveText(["Europe/Berlin"]);
+  expect((await popup.boundingBox())!.width).toBeGreaterThan((await zone.boundingBox())!.width - 1);
+  await page.keyboard.press("Enter");
+  await expect(popup).toBeHidden();
+  await expect(zone).toHaveText("Europe/Berlin");
+  await expect(zone).toBeFocused();
+
+  await zone.press("ArrowDown");
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("");
+  await expect(list.locator("[data-active]")).toHaveText("Europe/Berlin");
+  await expect(list.locator("[data-active]")).toBeInViewport({ ratio: 1 });
+  await page.keyboard.type("x");
+  await page.keyboard.press("Escape");
+  await expect(popup).toBeHidden();
+  await expect(zone).toHaveText("Europe/Berlin");
+  await expect(zone).toBeFocused();
+});
+
+test("with a search field, clicks leave the focus there, and Tab goes on to the next field", async ({ page }) => {
+  const destinations = page.getByRole("combobox", { name: "Destinations" });
+  const popup = page.getByRole("dialog", { name: "Destinations" });
+  const search = popup.getByRole("combobox", { name: "Search countries" });
+  await page.getByRole("combobox", { name: "Time zone" }).focus();
+  await destinations.click();
+  await popup.getByRole("option", { name: "Italy" }).click();
+  await expect(destinations).toHaveText("Italy");
+  await expect(search).toBeFocused();
+  await search.fill("narnia");
+  await popup.getByText("No such country").click();
+  await expect(search).toBeFocused();
+
+  await page.keyboard.press("Shift+Tab");
+  await expect(popup).toBeHidden();
+  await expect(page.getByRole("combobox", { name: "Time zone" })).toBeFocused();
+});
