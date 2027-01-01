@@ -10,4 +10,10 @@ export type AlertProps = ComponentProps<"div"> & {
   severity?: Severity;
   /** SVG icon to show in place of the severity's own, `null` for none. Screen readers skip it. */
   icon?: ReactNode;
+  /** Shows a close button that hides the alert. */
+  closable?: boolean;
+  /** Called after a click on the close button, for example to move the focus. */
+  onClose?: () => void;
+  /** Name of the close button for screen readers. Defaults to `"Close"`. */
+  closeLabel?: string;
 };

@@ -297,6 +297,9 @@ A message in the page, for example after saving:
 | --- | --- | --- |
 | `severity` | as for [Button](#button), sets color and icon | primary color |
 | `icon` | your own SVG icon, `null` for none | icon of the severity |
+| `closable` | boolean: close button that hides the alert | no button |
+| `onClose` | function: called after a click on the close button | |
+| `closeLabel` | name of the close button for screen readers | `"Close"` |
 | `className` | your own classes, see below | |
 
 Background and border follow the text color, so `className="text-teal-800"` changes all three.
@@ -304,6 +307,10 @@ Background and border follow the text color, so `className="text-teal-800"` chan
 All other props and the `ref` go to the `<div>`. When an alert appears, screen readers announce `warn` and `danger`
 immediately (`role="alert"`) and everything else when they are idle (`role="status"`). For a hint that is always on the
 page, set `role="note"`. The icon has no text, so the message itself must say what happened.
+
+A closed alert stays hidden until it is rendered anew. So if you show it from your own state, reset that state in
+`onClose`. The close button goes away with the alert, so also move the focus to a useful place there, otherwise keyboard
+users start again at the top of the page.
 
 ## Divider
 

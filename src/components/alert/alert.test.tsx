@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { expect, test, vi } from "vitest";
 import { expectOwnClasses } from "../../utils/own-classes.test.helper.ts";
 import { Alert } from "./index.ts";
 
@@ -34,6 +34,29 @@ test("shows its own icon, yours or none", () => {
   expect(container.querySelector("svg")).toBeNull();
 });
 
+test("has a close button only with closable, which hides the alert and does not submit forms", () => {
+  const onClose = vi.fn();
+  const onSubmit = vi.fn((event: { preventDefault(): void }) => event.preventDefault());
+  const { rerender } = render(<Alert>Text</Alert>);
+  expect(screen.queryByRole("button")).toBeNull();
+
+  rerender(
+    <form onSubmit={onSubmit}>
+      <Alert closable onClose={onClose}>
+        Text
+      </Alert>
+      <Alert closable closeLabel="Schließen" severity="danger" />
+    </form>,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  expect(screen.queryByText("Text")).toBeNull();
+  expect(onClose).toHaveBeenCalledExactlyOnceWith();
+  expect(onSubmit).not.toHaveBeenCalled();
+
+  fireEvent.click(screen.getByRole("button", { name: "Schließen" }));
+  expect(screen.queryByRole("alert")).toBeNull();
+});
+
 test("adds className to its own classes, which are all in the layer that className wins against", async () => {
   const { container, rerender } = render(<Alert className="text-amber-950">Text</Alert>);
   const { classList } = screen.getByRole("status");
@@ -43,7 +66,7 @@ test("adds className to its own classes, which are all in the layer that classNa
   rerender(
     <>
       {severities.map((severity) => (
-        <Alert key={severity ?? "primary"} severity={severity} />
+        <Alert key={severity ?? "primary"} severity={severity} closable />
       ))}
     </>,
   );

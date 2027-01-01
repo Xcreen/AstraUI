@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Icon } from "../demo-icon";
 import { Example } from "../example";
 import { ThemeToggle } from "../theme-toggle";
+import { CloseDemo } from "./close-demo";
 import { SaveDemo } from "./save-demo";
 
 export const metadata: Metadata = { title: "Alert · AstraUI playground" };
@@ -33,6 +34,10 @@ export default function AlertPage() {
 
       <Example page="alert" title="After an action">
         <SaveDemo />
+      </Example>
+
+      <Example page="alert" title="Closable">
+        <CloseDemo />
       </Example>
 
       <Example page="alert" title="Several lines">

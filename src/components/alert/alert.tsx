@@ -1,5 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import { SeverityIcon } from "../../utils/severity-icon.tsx";
 import { textColors } from "../../utils/text-colors.ts";
+import { Button } from "../button/index.ts";
 import type { AlertProps } from "./alert.types.ts";
 
 // Background and border are made from the text color, so that one class changes all three.
@@ -7,7 +11,19 @@ const base =
   "astra:flex astra:items-start astra:gap-control-gap astra:rounded-content astra:border astra:border-current/25 astra:bg-current/10 " +
   "astra:px-control-x-lg astra:py-control-y-lg astra:text-body-sm";
 
-export function Alert({ severity, icon, className, children, ...props }: AlertProps) {
+export function Alert({
+  severity,
+  icon,
+  closable,
+  onClose,
+  closeLabel = "Close",
+  className,
+  children,
+  ...props
+}: AlertProps) {
+  const [closed, setClosed] = useState(false);
+  if (closed) return null;
+
   const classes = [base, textColors[severity ?? "primary"], className];
 
   return (
@@ -24,6 +40,25 @@ export function Alert({ severity, icon, className, children, ...props }: AlertPr
       )}
       {/* min-w-0 lets long words break instead of widening the alert. */}
       <div className="astra:min-w-0 astra:flex-1 astra:wrap-break-word">{children}</div>
+      {closable && (
+        <Button
+          variant="text"
+          severity="secondary"
+          size="small"
+          iconOnly
+          aria-label={closeLabel}
+          onClick={() => {
+            setClosed(true);
+            onClose?.();
+          }}
+          // Reaches over the padding, so that an alert with one line does not get higher.
+          className="astra:-my-control-y-sm astra:shrink-0"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} aria-hidden>
+            <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
+          </svg>
+        </Button>
+      )}
     </div>
   );
 }
