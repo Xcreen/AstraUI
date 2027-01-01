@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { Button } from "../button/index.ts";
+import { Select } from "../select/index.ts";
 import type { PaginationProps } from "./pagination.types.ts";
 import { visiblePages } from "./visible-pages.ts";
 
@@ -22,9 +24,11 @@ export function Pagination({
   onPageChange,
   getHref,
   as = "a",
+  variant,
   size,
   previousLabel = "Previous page",
   nextLabel = "Next page",
+  selectLabel = "Page",
   ...props
 }: PaginationProps) {
   const look = { variant: "text", severity: "secondary", size } as const;
@@ -47,24 +51,39 @@ export function Pagination({
             <Chevron path="m15 5-7 7 7 7" />
           </Button>
         </li>
-        {visiblePages(page, pageCount).map((item, index) =>
-          item === null ? (
-            <li key={`gap-${index}`} aria-hidden>
-              …
-            </li>
-          ) : (
-            <li key={item}>
-              {item === page ? (
-                <Button size={size} {...goTo(item)} aria-current="page" className={currentPage}>
-                  {item}
-                </Button>
-              ) : (
-                <Button {...look} {...goTo(item)}>
-                  {item}
-                </Button>
-              )}
-            </li>
-          ),
+        {variant === "select" ? (
+          <li>
+            <Select
+              aria-label={selectLabel}
+              size={size}
+              options={Array.from({ length: pageCount }, (_, index) => ({ value: `${index + 1}`, label: `${index + 1}` }))}
+              value={`${page}`}
+              onValueChange={(value) => onPageChange(Number(value))}
+              disabled={pageCount <= 1}
+              // Room for the longest number, so that the next arrow keeps its place.
+              style={{ "--astra-select-width": `${`${pageCount}`.length + 1}ch` } as CSSProperties}
+            />
+          </li>
+        ) : (
+          visiblePages(page, pageCount).map((item, index) =>
+            item === null ? (
+              <li key={`gap-${index}`} aria-hidden>
+                …
+              </li>
+            ) : (
+              <li key={item}>
+                {item === page ? (
+                  <Button size={size} {...goTo(item)} aria-current="page" className={currentPage}>
+                    {item}
+                  </Button>
+                ) : (
+                  <Button {...look} {...goTo(item)}>
+                    {item}
+                  </Button>
+                )}
+              </li>
+            ),
+          )
         )}
         <li>
           <Button {...look} {...goTo(next)} iconOnly aria-label={nextLabel} aria-disabled={page >= pageCount}>

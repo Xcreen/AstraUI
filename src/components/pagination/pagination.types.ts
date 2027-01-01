@@ -7,6 +7,8 @@ type PaginationTarget =
       onPageChange: (page: number) => void;
       getHref?: undefined;
       as?: undefined;
+      /** Look of the page numbers. Without a variant, each one is a button. With `"select"`, they are in a `Select`. */
+      variant?: "select";
     }
   | {
       /** Returns the address of a page. The pages are links, which also works in Server Components. */
@@ -14,6 +16,7 @@ type PaginationTarget =
       /** Link component to render, for example the Next.js `Link`. Defaults to `"a"`. */
       as?: ElementType;
       onPageChange?: undefined;
+      variant?: undefined;
     };
 
 export type PaginationProps = Omit<ComponentProps<"nav">, "children"> &
@@ -27,6 +30,8 @@ export type PaginationProps = Omit<ComponentProps<"nav">, "children"> &
     previousLabel?: string;
     /** What screen readers call the button to the next page. Defaults to `"Next page"`. */
     nextLabel?: string;
+    /** What screen readers call the select of `variant="select"`. Defaults to `"Page"`. */
+    selectLabel?: string;
     /** Added to the component's own classes. Wins if both set the same property. */
     className?: string;
   };

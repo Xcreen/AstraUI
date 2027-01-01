@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Example } from "../example";
 import { ThemeToggle } from "../theme-toggle";
 import { ControlledDemo } from "./controlled-demo";
+import { SelectDemo } from "./select-demo";
 import { ServerDemo } from "./server-demo";
 
 export const metadata: Metadata = { title: "Pagination · AstraUI playground" };
@@ -27,6 +28,10 @@ export default function PaginationPage({ searchParams }: PageProps<"/pagination"
 
       <Example page="pagination" title="With links, for data from the server">
         <ServerDemo searchParams={searchParams} />
+      </Example>
+
+      <Example page="pagination" title="Pages in a select">
+        <SelectDemo />
       </Example>
 
       <Example page="pagination" title="Sizes">

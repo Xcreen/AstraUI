@@ -685,6 +685,7 @@ Page numbers with arrows to the previous and the next page:
 ```tsx
 <Pagination page={page} pageCount={20} onPageChange={setPage} />
 <Pagination page={page} pageCount={20} getHref={(page) => `/orders?page=${page}`} as={Link} />
+<Pagination variant="select" page={page} pageCount={20} onPageChange={setPage} />
 ```
 
 | Prop | Values | Without it |
@@ -695,7 +696,9 @@ Page numbers with arrows to the previous and the next page:
 | `getHref` | function that returns the address of a page | needs `onPageChange` |
 | `as` | with `getHref`: the Next.js `Link` or another link component | `"a"` |
 | `size` | `small`, `large` | normal size |
+| `variant` | `select`: the pages are options of a [Select](#select), only with `onPageChange` | every page is a button or link |
 | `previousLabel`, `nextLabel` | names of the arrows for screen readers | "Previous page", "Next page" |
+| `selectLabel` | name of the select for screen readers | "Page" |
 | `className` | your own classes, see below | |
 
 The current page is always yours to keep, in a state or in the address. With `getHref` the pages are links, so in a
