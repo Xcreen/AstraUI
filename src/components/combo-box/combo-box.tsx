@@ -14,13 +14,13 @@ import {
 import { useFormReset } from "../../hooks/use-form-reset.ts";
 import { labelText } from "../../utils/label-text.ts";
 import { moveInList } from "../../utils/move-in-list.ts";
+import { normalize } from "../../utils/normalize.ts";
 import { Input } from "../input/index.ts";
 import type { ListBoxOption } from "../list-box/index.ts";
+import { ListMessage } from "../list-box/list-message.tsx";
 import { activeOptionId, Options } from "../list-box/options.tsx";
 import { Overlay } from "../popover/overlay.tsx";
 import type { ComboBoxProps } from "./combo-box.types.ts";
-
-const message = "astra:px-control-x astra:py-control-y astra:text-content-muted astra:empty:hidden";
 
 /** Keeps its last content while closed. Otherwise the whole list would come back while the popup fades out. */
 const PopupContent = memo(
@@ -193,9 +193,7 @@ export function ComboBox({
         className="astra:min-w-[anchor-size(width)]"
       >
         <PopupContent isShown={isShown}>
-          <div role="status" className={message}>
-            {loading ? loadingMessage : matches.length === 0 ? emptyMessage : null}
-          </div>
+          <ListMessage>{loading ? loadingMessage : matches.length === 0 ? emptyMessage : null}</ListMessage>
           <Options
             {...listProps}
             id={id}
@@ -210,8 +208,4 @@ export function ComboBox({
       </Overlay>
     </>
   );
-}
-
-function normalize(text: string) {
-  return text.trim().toLowerCase();
 }

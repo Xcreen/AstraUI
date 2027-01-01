@@ -26,3 +26,22 @@ test("a chosen page number keeps the focus when the numbers move", async ({ page
   await expect(five).toHaveAttribute("aria-current", "page");
   await expect(five).toBeFocused();
 });
+
+test("a page chosen in the select moves neither the arrows nor the focus", async ({ page }) => {
+  await page.goto("/pagination");
+  const invoices = page.getByRole("navigation", { name: "Invoices" });
+  const select = invoices.getByRole("combobox", { name: "Page" });
+  const next = invoices.getByRole("button", { name: "Next page" });
+  const { x } = (await next.boundingBox())!;
+
+  await select.press("Enter");
+  await page.keyboard.press("End");
+  await page.keyboard.press("Enter");
+  await expect(select).toHaveText("20");
+  await expect(select).toBeFocused();
+  await expect(next).toHaveAttribute("aria-disabled", "true");
+  expect((await next.boundingBox())!.x).toBe(x);
+
+  await invoices.getByRole("button", { name: "Previous page" }).click();
+  await expect(select).toHaveText("19");
+});

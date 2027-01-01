@@ -5,6 +5,9 @@ import { expectOwnClasses } from "../../utils/own-classes.test.helper.ts";
 import { Pagination } from "./index.ts";
 import { visiblePages } from "./visible-pages.ts";
 
+// jsdom has no popovers. Opening the select is tested in playground/e2e.
+HTMLElement.prototype.hidePopover = vi.fn();
+
 const button = (name: string) => screen.getByRole<HTMLButtonElement>("button", { name });
 
 test.each([
@@ -60,11 +63,36 @@ test("renders links for pages from the server", () => {
   expect(links[1].getAttribute("aria-current")).toBe("page");
 });
 
+test("the select variant offers every page between the arrows", () => {
+  const onPageChange = vi.fn();
+  const pagination = (page: number, pageCount: number) => (
+    <Pagination variant="select" page={page} pageCount={pageCount} onPageChange={onPageChange} selectLabel="Seite" />
+  );
+  const { rerender } = render(pagination(5, 20));
+
+  const select = screen.getByRole<HTMLButtonElement>("combobox", { name: "Seite" });
+  const option = (name: string) => screen.getByRole("option", { name, hidden: true });
+  expect(select.textContent).toBe("5");
+  expect(document.querySelectorAll("[role=option]")).toHaveLength(20);
+  expect(option("5").getAttribute("aria-selected")).toBe("true");
+
+  fireEvent.click(button("Previous page"));
+  fireEvent.click(option("5"));
+  fireEvent.click(option("12"));
+  fireEvent.click(button("Next page"));
+  expect(onPageChange.mock.calls).toEqual([[4], [12], [6]]);
+
+  rerender(pagination(1, 1));
+  expect(select.disabled).toBe(true);
+});
+
 test("needs either a handler or addresses", () => {
   // @ts-expect-error without either, the pages would do nothing
   void (<Pagination page={1} pageCount={3} />);
   // @ts-expect-error only links can be rendered by another component
   void (<Pagination page={1} pageCount={3} onPageChange={() => {}} as="a" />);
+  // @ts-expect-error a select cannot contain links
+  void (<Pagination variant="select" page={1} pageCount={3} getHref={(page) => `?page=${page}`} />);
 });
 
 test("passes on labels, native props, the ref and className", () => {

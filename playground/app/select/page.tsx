@@ -23,6 +23,8 @@ const months = Array.from({ length: 12 }, (_, month) => ({
   label: new Date(2000, month).toLocaleString("en", { month: "long" }),
 }));
 
+const timeZones = Intl.supportedValuesOf("timeZone").map((zone) => ({ value: zone, label: zone }));
+
 export default function SelectPage() {
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-10 px-6 py-12">
@@ -49,6 +51,19 @@ export default function SelectPage() {
 
       <Example page="select" title="Long list">
         <Select aria-label="Month" options={months} defaultValue="12" />
+      </Example>
+
+      <Example page="select" title="With a search field">
+        <Select filter aria-label="Time zone" options={timeZones} placeholder="Choose a time zone" />
+        <Select
+          filter
+          multiple
+          filterPlaceholder="Search countries"
+          emptyMessage="No such country"
+          aria-label="Destinations"
+          options={countries}
+          placeholder="Destinations"
+        />
       </Example>
 
       <Example page="select" title="In a form">

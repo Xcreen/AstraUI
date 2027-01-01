@@ -17,4 +17,10 @@ export type SelectProps = Omit<
     options: ListBoxOption[];
     /** Text to show while nothing is selected. */
     placeholder?: string;
+    /** Shows a search field above the options. */
+    filter?: boolean;
+    /** Text in the empty search field and its name for screen readers. Defaults to "Search". */
+    filterPlaceholder?: string;
+    /** Shown when no option fits the search. Defaults to "No results". */
+    emptyMessage?: string;
   };

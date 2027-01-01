@@ -434,6 +434,8 @@ A button that opens a list to choose from:
 | --- | --- | --- |
 | `options`, `multiple`, `value`, `defaultValue`, `onValueChange` | as for [ListBox](#listbox) | |
 | `placeholder` | text to show while nothing is selected | empty |
+| `filter` | boolean: shows a search field above the options | no search field |
+| `filterPlaceholder`, `emptyMessage` | text in the empty search field, and text when no option fits | "Search", "No results" |
 | `name`, `form`, `required` | as for a native `<select>` | not part of a form |
 | `variant`, `size`, `invalid`, `fluid` | as for [Input](#input) | |
 | `animation` | `fade`, `slide`, `spring`, `reveal`, `none`, see [Animations](#animations) | `fade` |
@@ -450,6 +452,15 @@ message, so write one next to it if you need it.
 
 Enter, Space and the arrow keys open the list, where the keyboard works as in a [ListBox](#listbox). With `multiple`, the
 list stays open after a choice. Escape closes it, in an open dialog too.
+
+For a long list, turn on the search. It shows the options whose label contains the text:
+
+```tsx
+<Select filter aria-label="Time zone" options={timeZones} />
+```
+
+The search field has the focus as long as the list is open. The arrow keys move through the list, Enter takes the marked
+option, which is the first match after typing.
 
 The width does not depend on the selected text. Set it with `className="w-60"` or `fluid`.
 
@@ -674,6 +685,7 @@ Page numbers with arrows to the previous and the next page:
 ```tsx
 <Pagination page={page} pageCount={20} onPageChange={setPage} />
 <Pagination page={page} pageCount={20} getHref={(page) => `/orders?page=${page}`} as={Link} />
+<Pagination variant="select" page={page} pageCount={20} onPageChange={setPage} />
 ```
 
 | Prop | Values | Without it |
@@ -684,7 +696,9 @@ Page numbers with arrows to the previous and the next page:
 | `getHref` | function that returns the address of a page | needs `onPageChange` |
 | `as` | with `getHref`: the Next.js `Link` or another link component | `"a"` |
 | `size` | `small`, `large` | normal size |
+| `variant` | `select`: the pages are options of a [Select](#select), only with `onPageChange` | every page is a button or link |
 | `previousLabel`, `nextLabel` | names of the arrows for screen readers | "Previous page", "Next page" |
+| `selectLabel` | name of the select for screen readers | "Page" |
 | `className` | your own classes, see below | |
 
 The current page is always yours to keep, in a state or in the address. With `getHref` the pages are links, so in a

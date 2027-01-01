@@ -7,6 +7,7 @@ import { inputClasses } from "../input/input-classes.ts";
 import { List } from "../list-box/list.tsx";
 import { useSelection } from "../list-box/use-selection.ts";
 import { Overlay } from "../popover/overlay.tsx";
+import { FilterList } from "./filter-list.tsx";
 import type { SelectProps } from "./select.types.ts";
 
 const base =
@@ -33,6 +34,9 @@ export function Select({
   defaultValue,
   onValueChange,
   placeholder,
+  filter,
+  filterPlaceholder = "Search",
+  emptyMessage = "No results",
   variant,
   size,
   invalid,
@@ -54,11 +58,13 @@ export function Select({
 
   const { selected, choose, reset } = useSelection({ multiple, value, defaultValue, onValueChange } as SelectProps);
   const [isOpen, setIsOpen] = useState(false);
+  const [openings, setOpenings] = useState(0);
   const [listName, setListName] = useState<string>();
   const [isMissing, setIsMissing] = useState(false);
   const fieldRef = useRef<HTMLSelectElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   useFormReset(fieldRef, () => {
     reset();
@@ -78,14 +84,34 @@ export function Select({
 
   function handleBeforeToggle(event: ToggleEvent<HTMLDivElement>) {
     setIsOpen(event.newState === "open");
+    if (event.newState === "open") setOpenings((count) => count + 1);
     setListName(labelText(document.getElementById(triggerId) as HTMLButtonElement));
   }
 
   function handleToggle(event: ToggleEvent<HTMLDivElement>) {
     if (event.newState !== "open") return;
-    listRef.current?.focus();
+    (searchRef.current ?? listRef.current)?.focus();
     listRef.current?.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
   }
+
+  const names = { "aria-label": props["aria-label"] ?? listName, "aria-labelledby": props["aria-labelledby"] };
+  const listProps = {
+    ...names,
+    id: listId,
+    options,
+    selected,
+    multiple,
+    size,
+    onChoose(item: string) {
+      choose(item);
+      if (!multiple) popupRef.current?.hidePopover();
+    },
+    onKeyDown(event: KeyboardEvent) {
+      // Closing puts the focus back on the button, and from there Tab goes on to the next field.
+      if (event.key === "Tab") popupRef.current?.hidePopover();
+    },
+    className: "astra:max-h-(--astra-list-height)",
+  };
 
   return (
     <>
@@ -115,9 +141,9 @@ export function Select({
         id={triggerId}
         type="button"
         role="combobox"
-        aria-haspopup="listbox"
+        aria-haspopup={filter ? "dialog" : "listbox"}
         aria-expanded={isOpen}
-        aria-controls={listId}
+        aria-controls={filter ? popupId : listId}
         aria-required={required}
         disabled={disabled}
         popoverTarget={popupId}
@@ -148,30 +174,25 @@ export function Select({
       <Overlay
         ref={popupRef}
         id={popupId}
+        {...(filter && { ...names, role: "dialog" })}
         animation={animation}
         onBeforeToggle={handleBeforeToggle}
         onToggle={handleToggle}
         className="astra:min-w-[anchor-size(width)]"
       >
-        <List
-          ref={listRef}
-          id={listId}
-          aria-label={props["aria-label"] ?? listName}
-          aria-labelledby={props["aria-labelledby"]}
-          options={options}
-          selected={selected}
-          multiple={multiple}
-          size={size}
-          onChoose={(item) => {
-            choose(item);
-            if (!multiple) popupRef.current?.hidePopover();
-          }}
-          onKeyDown={(event) => {
-            // Closing puts the focus back on the button, and from there Tab goes on to the next field.
-            if (event.key === "Tab") popupRef.current?.hidePopover();
-          }}
-          className="astra:max-h-(--astra-list-height)"
-        />
+        {filter ? (
+          <FilterList
+            // Starts again without a search text each time it opens.
+            key={openings}
+            {...listProps}
+            listRef={listRef}
+            searchRef={searchRef}
+            filterPlaceholder={filterPlaceholder}
+            emptyMessage={emptyMessage}
+          />
+        ) : (
+          <List ref={listRef} {...listProps} />
+        )}
       </Overlay>
     </>
   );
