@@ -201,6 +201,9 @@ forms it works like any native checkbox.
 `indeterminate` only changes the look and what screen readers announce. It stays until you change the prop, and a click
 still reports `checked` as usual.
 
+The check mark, or your `icon`, is drawn from left to right when the checkbox gets checked, but not if people prefer reduced
+motion. `--astra-checkmark-duration` sets how long that takes, see [Theming](#theming).
+
 To style the box, reach it through `className`: `className="[&_input]:checked:bg-amber-200"`.
 
 ## Input
@@ -364,6 +367,7 @@ A box next to its trigger, for example for filters or details. The button opens 
 | --- | --- | --- |
 | `id` | the same as `popoverTarget` of the button, required | |
 | `placement` | `top`, `bottom`, `left`, `right` | `bottom` |
+| `animation` | `fade`, `slide`, `spring`, `reveal`, `none`, see [Animations](#animations) | `fade` |
 | `className` | your own classes, see below | |
 
 If there is not enough space on that side, it opens on the opposite one. Escape and a click outside close it, and the
@@ -426,6 +430,7 @@ A button that opens a list to choose from:
 | `placeholder` | text to show while nothing is selected | empty |
 | `name`, `form`, `required` | as for a native `<select>` | not part of a form |
 | `variant`, `size`, `invalid`, `fluid` | as for [Input](#input) | |
+| `animation` | `fade`, `slide`, `spring`, `reveal`, `none`, see [Animations](#animations) | `fade` |
 | `disabled` | boolean | usable |
 | `className` | your own classes for the button, see below | |
 
@@ -464,6 +469,7 @@ A text field that suggests options while you type:
 | `filter` | `false`: show all `options`, because they already fit the text | options that contain the text |
 | `loading` | boolean: shows `loadingMessage` in the list | not loading |
 | `loadingMessage`, `emptyMessage` | text | "Loading…", "No results" |
+| `animation` | `fade`, `slide`, `spring`, `reveal`, `none`, see [Animations](#animations) | `fade` |
 
 All other props and the `ref` go to the [Input](#input), for example `size`, `variant`, `invalid`, `required` and
 `placeholder`. In a form it submits the `value` of the option under its `name`, not the visible label.
@@ -495,8 +501,8 @@ A list of actions that a button opens. As for a [Popover](#popover), the `id` co
 </Menu>
 ```
 
-`Menu` takes the props of [Popover](#popover): `id`, `placement` and `className`. Give it an `aria-label`, and the button
-`aria-haspopup="menu"`, so that screen readers announce what it opens.
+`Menu` takes the props of [Popover](#popover): `id`, `placement`, `animation` and `className`. Give it an `aria-label`, and
+the button `aria-haspopup="menu"`, so that screen readers announce what it opens.
 
 | Prop of `MenuItem` | Values | Without it |
 | --- | --- | --- |
@@ -844,9 +850,11 @@ const [open, setOpen] = useState(false);
 | `actions` | buttons or links in a row below the content | no row |
 | `closeLabel` | name of the close button for screen readers, for example in another language | `Close` |
 | `closedby` | `any`: a click outside closes the dialog too, in browsers that support this native attribute | close button and Escape |
+| `animation` | `fade`, `slide`, `spring`, `reveal`, `none`, see [Animations](#animations) | `fade` |
 | `className` | your own classes, see below | |
 
-All other props and the `ref` go to the native `<dialog>`. Its content only exists while it is open.
+All other props and the `ref` go to the native `<dialog>`. Its content only exists while it is open and until the closing
+animation is over. So do not clear what it shows when you set `open` to `false`, clear it before you open it again.
 
 At first the dialog itself has the focus, so that screen readers read its title. `autoFocus` on an element inside moves it
 there. While the dialog is open, the page behind it cannot be used or scrolled. Afterwards the focus returns to where it
@@ -884,6 +892,7 @@ A panel that slides in from the side, with the focus, Escape and scrolling behav
 | --- | --- | --- |
 | `position` | `left`, `right`: side of the screen | `left` |
 | `closedby` | `closerequest`: a click outside does not close it | a click outside closes it, in browsers that support this native attribute |
+| `animation` | `fade`, `slide`, `reveal`, `none`, see [Animations](#animations) | `slide` |
 | `open`, `onOpenChange`, `title`, `actions`, `closeLabel`, `className` | as for [Dialog](#dialog) | |
 
 On small screens a strip of the page stays visible next to it. For another width use `className="w-96"`.
@@ -1144,6 +1153,30 @@ Every component accepts `className`. If your class and the component set the sam
 
 This includes states: with `bg-amber-200` alone, the color stays the same on hover. It works for Tailwind utilities and
 for unlayered CSS, but not for classes you define in `@layer components`.
+
+## Animations
+
+Dialogs, drawers, popovers, menus and the lists of `Select` and `ComboBox` take the prop `animation`. They close with the same
+animation backwards:
+
+| Value | [Dialog](#dialog) | [Drawer](#drawer) | [Popover](#popover), [Menu](#menu), [Select](#select), [ComboBox](#combobox) |
+| --- | --- | --- | --- |
+| `fade` | fades in | fades in | fades in |
+| `slide` | fades in and moves up a little | comes in from its edge | fades in and moves away from the trigger a little |
+| `spring` | like `slide`, but overshoots a little while it opens | not available, it would leave a gap at the edge | like `slide`, but overshoots a little while it opens |
+| `reveal` | unrolls from the middle | unrolls from its edge | unrolls from the trigger |
+| `none` | there at once | there at once | there at once |
+
+If people prefer reduced motion in their system settings, all of them except `none` only fade. Firefox and Safari cannot keep a
+closing popover above the page yet. There, a popover, menu or list animates only when it opens.
+
+Duration and distance are variables, see [Theming](#theming): `--astra-dialog-duration` and `--astra-dialog-slide` for
+dialogs and drawers, `--astra-overlay-duration` and `--astra-overlay-slide` for the others. `spring` opens with `--astra-spring-duration` and
+`--astra-spring-easing`. `reveal` cuts off everything that is further than `--astra-reveal-margin` outside of the box, so
+raise it if you use a very large shadow.
+
+To see the closing animation, keep the dialog in the page and only change `open`. `{open && <Dialog open … />}` removes it
+at once.
 
 ## Theming
 

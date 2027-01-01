@@ -1,3 +1,4 @@
+import type { OpenAnimation } from "../../types/index.ts";
 import type { InputProps } from "../input/index.ts";
 import type { ListBoxOption } from "../list-box/index.ts";
 
@@ -25,4 +26,6 @@ export type ComboBoxProps = Omit<InputProps, "type" | "value" | "defaultValue"> 
   loadingMessage?: string;
   /** Shown when no option fits. Defaults to "No results". */
   emptyMessage?: string;
+  /** How the list opens and closes. Defaults to `"fade"`. */
+  animation?: OpenAnimation;
 };

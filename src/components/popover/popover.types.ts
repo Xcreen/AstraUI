@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import type { Placement } from "../../types/index.ts";
+import type { OpenAnimation, Placement } from "../../types/index.ts";
 
 /** Takes all native props of `<div>` and the `ref`, for example for `ref.current.hidePopover()`. */
 export type PopoverProps = ComponentProps<"div"> & {
@@ -7,4 +7,6 @@ export type PopoverProps = ComponentProps<"div"> & {
   id: string;
   /** Side of the trigger. Without enough space there, it opens on the opposite side. Defaults to `"bottom"`. */
   placement?: Placement;
+  /** How it opens and closes. `"slide"` moves away from the trigger. Defaults to `"fade"`. */
+  animation?: OpenAnimation;
 };

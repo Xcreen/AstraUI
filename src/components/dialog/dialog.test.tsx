@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import "../../utils/native-dialog.test.helper.ts";
 import { expectOwnClasses } from "../../utils/own-classes.test.helper.ts";
@@ -97,6 +97,44 @@ test("passes native props and the ref to the dialog", () => {
   expect(element.getAttribute("closedby")).toBe("any");
 });
 
+test("stays until its transitions are over, and does not ask again meanwhile", async () => {
+  class Transition {
+    finish = () => {};
+    finished = new Promise<void>((resolve) => (this.finish = resolve));
+  }
+  vi.stubGlobal("CSSTransition", Transition);
+  const onOpenChange = vi.fn();
+  const rendered = (open: boolean) => (
+    <Dialog open={open} onOpenChange={onOpenChange} aria-label="Details">
+      Text
+    </Dialog>
+  );
+  const { rerender } = render(rendered(true));
+  const element = dialog();
+  const close = () => {
+    const transition = new Transition();
+    // The second one is an endless animation from className.
+    element.getAnimations = () => [transition, { finished: new Promise(() => {}) }] as unknown as Animation[];
+    rerender(rendered(false));
+    return () => act(async () => transition.finish());
+  };
+
+  const finishFirst = close();
+  expect(element.open).toBe(true);
+  expect(element.hasAttribute("inert")).toBe(true);
+  fireEvent(element, new Event("cancel", { cancelable: true }));
+  expect(onOpenChange).not.toHaveBeenCalled();
+
+  rerender(rendered(true));
+  await finishFirst();
+  expect(dialog()).toBe(element);
+  expect(element.hasAttribute("inert")).toBe(false);
+
+  await close()();
+  expect(document.querySelector("dialog")).toBeNull();
+  vi.unstubAllGlobals();
+});
+
 test("adds className to its own classes, which are all in the layer that className wins against", async () => {
   const { rerender } = render(<Dialog open onOpenChange={vi.fn()} title="Details" className="bg-amber-200" />);
   expect(dialog().classList.contains("bg-amber-200")).toBe(true);
@@ -105,4 +143,9 @@ test("adds className to its own classes, which are all in the layer that classNa
   rerender(<Dialog open onOpenChange={vi.fn()} title="Details" actions="Save" />);
   expect(dialog().textContent).toBe("DetailsSave");
   await expectOwnClasses([dialog(), ...dialog().querySelectorAll("*")]);
+
+  for (const animation of ["slide", "spring", "reveal", "none"] as const) {
+    rerender(<Dialog open onOpenChange={vi.fn()} title="Details" animation={animation} />);
+    await expectOwnClasses([dialog()]);
+  }
 });

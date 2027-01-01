@@ -48,8 +48,10 @@ test("returns the focus to the button that opened it, but only if the focus is s
   beforeToggle(popover, "closed");
   expect(document.activeElement).toBe(button("Second"));
   expect(onBeforeToggle).toHaveBeenCalledTimes(2);
+  expect(popover.inert).toBe(true);
 
   beforeToggle(popover, "open");
+  expect(popover.inert).toBe(false);
   button("Outside").focus();
   beforeToggle(popover, "closed");
   expect(document.activeElement).toBe(button("Outside"));
@@ -59,9 +61,17 @@ test("adds className to its own classes, which are all in the layer that classNa
   const { container } = render(
     <>
       <Popover id="own" />
-      {(["top", "bottom", "left", "right"] as const).map((placement) => (
-        <Popover key={placement} id={placement} placement={placement} />
-      ))}
+      {(["top", "bottom", "left", "right"] as const).flatMap((placement) =>
+        (["slide", "spring", "reveal"] as const).map((animation) => (
+          <Popover
+            key={`${placement}-${animation}`}
+            id={`${placement}-${animation}`}
+            placement={placement}
+            animation={animation}
+          />
+        )),
+      )}
+      <Popover id="none" animation="none" />
     </>,
   );
   await expectOwnClasses([...container.querySelectorAll("*")]);

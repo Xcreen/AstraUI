@@ -75,6 +75,18 @@ export default function SelectPage() {
         <Select fluid aria-label="Full width" options={countries} placeholder="Full width" />
       </Example>
 
+      <Example page="select" title="Animations">
+        {(["fade", "slide", "spring", "reveal", "none"] as const).map((animation) => (
+          <Select
+            key={animation}
+            aria-label={animation}
+            options={countries}
+            placeholder={animation}
+            animation={animation}
+          />
+        ))}
+      </Example>
+
       <Example page="select" title="Your own classes">
         <Select
           aria-label="Amber"

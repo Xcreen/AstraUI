@@ -1,6 +1,16 @@
 "use client";
 
-import { type ChangeEvent, type KeyboardEvent, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
+import {
+  type ChangeEvent,
+  type KeyboardEvent,
+  memo,
+  type ReactNode,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { useFormReset } from "../../hooks/use-form-reset.ts";
 import { labelText } from "../../utils/label-text.ts";
 import { moveInList } from "../../utils/move-in-list.ts";
@@ -11,6 +21,13 @@ import { Overlay } from "../popover/overlay.tsx";
 import type { ComboBoxProps } from "./combo-box.types.ts";
 
 const message = "astra:px-control-x astra:py-control-y astra:text-content-muted astra:empty:hidden";
+
+/** Keeps its last content while closed. Otherwise the whole list would come back while the popup fades out. */
+const PopupContent = memo(
+  ({ children }: { isShown: boolean; children: ReactNode }) => children,
+  (_, { isShown }) => !isShown,
+);
+PopupContent.displayName = "PopupContent";
 
 export function ComboBox({
   options,
@@ -23,6 +40,7 @@ export function ComboBox({
   loading,
   loadingMessage = "Loading…",
   emptyMessage = "No results",
+  animation,
   size,
   name,
   form,
@@ -169,23 +187,26 @@ export function ComboBox({
         id={`${id}-popup`}
         // Opened and closed here, because the browser would already close it on a click into the input.
         popover="manual"
+        animation={animation}
         // Keeps the focus in the input.
         onMouseDown={(event) => event.preventDefault()}
         className="astra:min-w-[anchor-size(width)]"
       >
-        <div role="status" className={message}>
-          {loading ? loadingMessage : matches.length === 0 ? emptyMessage : null}
-        </div>
-        <Options
-          {...listProps}
-          id={id}
-          aria-label={props["aria-label"] ?? listName}
-          aria-labelledby={props["aria-labelledby"]}
-          selected={current === null ? [] : [current]}
-          size={size}
-          onChoose={choose}
-          className="astra:max-h-(--astra-list-height) astra:empty:hidden"
-        />
+        <PopupContent isShown={isShown}>
+          <div role="status" className={message}>
+            {loading ? loadingMessage : matches.length === 0 ? emptyMessage : null}
+          </div>
+          <Options
+            {...listProps}
+            id={id}
+            aria-label={props["aria-label"] ?? listName}
+            aria-labelledby={props["aria-labelledby"]}
+            selected={current === null ? [] : [current]}
+            size={size}
+            onChoose={choose}
+            className="astra:max-h-(--astra-list-height) astra:empty:hidden"
+          />
+        </PopupContent>
       </Overlay>
     </>
   );

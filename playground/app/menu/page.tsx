@@ -1,6 +1,7 @@
 import { Button, ButtonGroup, Menu, MenuItem } from "astraui";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import { Icon } from "../demo-icon";
 import { Example } from "../example";
 import { ThemeToggle } from "../theme-toggle";
@@ -75,6 +76,21 @@ export default function MenuPage() {
 
       <Example page="menu" title="With a dialog">
         <DialogDemo />
+      </Example>
+
+      <Example page="menu" title="Animations">
+        {(["fade", "slide", "spring", "reveal", "none"] as const).map((animation) => (
+          <Fragment key={animation}>
+            <Button severity="secondary" popoverTarget={animation} aria-haspopup="menu">
+              {animation}
+            </Button>
+            <Menu id={animation} aria-label={animation} animation={animation}>
+              <MenuItem>Copy</MenuItem>
+              <MenuItem>Move</MenuItem>
+              <MenuItem>Rename</MenuItem>
+            </Menu>
+          </Fragment>
+        ))}
       </Example>
 
       <Example page="menu" title="Your own classes">

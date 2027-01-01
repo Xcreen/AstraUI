@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import type { OpenAnimation } from "../../types/index.ts";
 
 /** All other native props and the `ref` go to the `<dialog>`. */
 export type DialogProps = Omit<ComponentProps<"dialog">, "open" | "title"> & {
@@ -11,6 +12,8 @@ export type DialogProps = Omit<ComponentProps<"dialog">, "open" | "title"> & {
   actions?: ReactNode;
   /** Name of the close button for screen readers. Defaults to `"Close"`. */
   closeLabel?: string;
+  /** How it opens and closes. Defaults to `"fade"`. */
+  animation?: OpenAnimation;
   /** Added to the dialog's own classes. Wins if both set the same property. */
   className?: string;
 };

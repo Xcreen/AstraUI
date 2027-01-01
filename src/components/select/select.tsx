@@ -38,6 +38,7 @@ export function Select({
   invalid,
   fluid,
   required,
+  animation,
   disabled,
   name,
   form,
@@ -147,6 +148,7 @@ export function Select({
       <Overlay
         ref={popupRef}
         id={popupId}
+        animation={animation}
         onBeforeToggle={handleBeforeToggle}
         onToggle={handleToggle}
         className="astra:min-w-[anchor-size(width)]"

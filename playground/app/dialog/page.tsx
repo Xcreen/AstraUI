@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Example } from "../example";
 import { ThemeToggle } from "../theme-toggle";
+import { AnimationDemo } from "./animation-demo";
 import { BasicDemo } from "./basic-demo";
 import { ClassesDemo } from "./classes-demo";
 import { ConfirmDemo } from "./confirm-demo";
@@ -42,6 +43,10 @@ export default function DialogPage() {
 
       <Example page="dialog" title="Long content, closes on a click outside">
         <LongDemo />
+      </Example>
+
+      <Example page="dialog" title="Animations">
+        <AnimationDemo />
       </Example>
 
       <Example page="dialog" title="Your own classes">

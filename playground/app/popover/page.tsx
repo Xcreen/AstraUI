@@ -1,6 +1,7 @@
 import { Button, Checkbox, Input, Label, Popover } from "astraui";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import { Example } from "../example";
 import { ThemeToggle } from "../theme-toggle";
 import { DialogDemo } from "./dialog-demo";
@@ -83,6 +84,19 @@ export default function PopoverPage() {
 
       <Example page="popover" title="In a dialog">
         <DialogDemo />
+      </Example>
+
+      <Example page="popover" title="Animations">
+        {(["fade", "slide", "spring", "reveal", "none"] as const).map((animation) => (
+          <Fragment key={animation}>
+            <Button severity="secondary" popoverTarget={animation}>
+              {animation}
+            </Button>
+            <Popover id={animation} placement="right" animation={animation}>
+              Opens and closes with this animation
+            </Popover>
+          </Fragment>
+        ))}
       </Example>
 
       <Example page="popover" title="Your own classes">

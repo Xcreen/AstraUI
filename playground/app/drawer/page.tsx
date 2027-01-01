@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Example } from "../example";
 import { ThemeToggle } from "../theme-toggle";
+import { AnimationDemo } from "./animation-demo";
 import { ClassesDemo } from "./classes-demo";
 import { FilterDemo } from "./filter-demo";
 import { NavigationDemo } from "./navigation-demo";
@@ -27,6 +28,10 @@ export default function DrawerPage() {
 
       <Example page="drawer" title="Right">
         <FilterDemo />
+      </Example>
+
+      <Example page="drawer" title="Animations">
+        <AnimationDemo />
       </Example>
 
       <Example page="drawer" title="Your own classes">

@@ -172,6 +172,7 @@
     --astra-focus-ring-width: 2px;
     --astra-focus-ring-offset: 2px;
     --astra-disabled-opacity: 0.6;
+    --astra-checkmark-duration: 250ms;
 
     /* Control sizes */
     --astra-control-text-sm: 0.75rem;
@@ -220,6 +221,16 @@
     --astra-dialog-gap: 0.75rem;
     --astra-dialog-width: 32rem;
     --astra-drawer-width: 20rem;
+
+    /* Opening and closing */
+    --astra-dialog-duration: 200ms;
+    --astra-dialog-slide: 1rem;
+    --astra-overlay-duration: 150ms;
+    --astra-overlay-slide: 0.5rem;
+    --astra-spring-duration: 300ms;
+    --astra-spring-easing: cubic-bezier(0.34, 1.7, 0.64, 1);
+    /* Room for the shadow around something that reveals itself */
+    --astra-reveal-margin: 2rem;
 
     /* Toasts */
     --astra-toast-width: 22rem;

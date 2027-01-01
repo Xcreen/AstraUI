@@ -33,5 +33,7 @@ test("adds className to its own classes, which are all in the layer that classNa
   for (const position of ["left", "right"] as const) {
     rerender(<Drawer open onOpenChange={vi.fn()} title="Filter" position={position} />);
     await expectOwnClasses([drawer, ...drawer.querySelectorAll("*")]);
+    rerender(<Drawer open onOpenChange={vi.fn()} title="Filter" position={position} animation="reveal" />);
+    await expectOwnClasses([drawer]);
   }
 });

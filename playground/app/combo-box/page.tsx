@@ -62,6 +62,18 @@ export default function ComboBoxPage() {
         <ComboBox disabled aria-label="Disabled" options={countries} defaultValue="de" />
       </Example>
 
+      <Example page="combo-box" title="Animations">
+        {(["fade", "slide", "spring", "reveal", "none"] as const).map((animation) => (
+          <ComboBox
+            key={animation}
+            aria-label={animation}
+            options={countries}
+            placeholder={animation}
+            animation={animation}
+          />
+        ))}
+      </Example>
+
       <Example page="combo-box" title="Your own classes">
         <ComboBox
           aria-label="Amber"
