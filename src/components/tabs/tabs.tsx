@@ -8,15 +8,24 @@ import type { TabListProps, TabPanelProps, TabProps, TabsProps } from "./tabs.ty
 const focusRing =
   "astra:focus-visible:outline-(length:--astra-focus-ring-width) astra:focus-visible:-outline-offset-(--astra-focus-ring-width) astra:focus-visible:outline-focus-ring";
 
-const list = "astra:flex astra:overflow-x-auto astra:border-b astra:border-content-border";
+const list = "astra:relative astra:flex astra:overflow-x-auto astra:border-b astra:border-content-border";
 
-// High contrast mode also shows transparent borders, so without a system color of its own every tab would look selected.
+// Every tab has a line, and all of them are at the selected tab, so they slide there together. Only the selected tab shows
+// its line, in its own text color. The second values are for a tab that `className` makes `relative`.
+const line =
+  "astra:aria-selected:[anchor-name:--astra-tab] astra:not-aria-selected:after:invisible " +
+  "astra:after:absolute astra:after:border-b-2 " +
+  "astra:after:bottom-[anchor(--astra-tab_bottom,-2px)] astra:after:left-[anchor(--astra-tab_left,0px)] astra:after:w-[anchor-size(--astra-tab_width,100%)] " +
+  "astra:motion-safe:after:transition-[left,width] astra:motion-safe:after:duration-(--astra-tab-duration)";
+
+// The border keeps the place for the line, and is the line in browsers without anchors. High contrast mode also shows
+// transparent borders, so without a system color of its own every tab would look selected.
 const tab =
   "astra:shrink-0 astra:cursor-pointer astra:border-b-2 astra:border-transparent astra:px-control-x-lg astra:py-control-y-lg " +
   "astra:text-control astra:leading-control astra:font-control astra:text-content-muted astra:transition-colors " +
-  "astra:hover:text-content-text astra:aria-selected:border-current astra:aria-selected:text-primary-text " +
+  "astra:hover:text-content-text astra:aria-selected:text-primary-text astra:not-supports-[anchor-name:--a]:aria-selected:border-current " +
   "astra:disabled:pointer-events-none astra:disabled:opacity-(--astra-disabled-opacity) " +
-  `astra:forced-colors:not-aria-selected:border-[Canvas] ${focusRing}`;
+  `astra:forced-colors:border-[Canvas] ${line} ${focusRing}`;
 
 const panel = `astra:py-control-y-lg ${focusRing}`;
 

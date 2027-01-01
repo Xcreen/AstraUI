@@ -173,6 +173,7 @@
     --astra-focus-ring-offset: 2px;
     --astra-disabled-opacity: 0.6;
     --astra-checkmark-duration: 250ms;
+    --astra-tab-duration: 250ms;
 
     /* Control sizes */
     --astra-control-text-sm: 0.75rem;

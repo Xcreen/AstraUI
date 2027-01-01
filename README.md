@@ -615,6 +615,9 @@ otherwise the keyboard cannot reach them. A `Tab` can be `disabled`, except whil
 The left and right arrow keys, Home and End select a tab, the Tab key goes on to its panel. Give the `TabList` an
 `aria-label`. If the tabs do not fit, the list scrolls.
 
+The line below the selected tab has its text color and slides to the next one, but not if people prefer reduced motion.
+`--astra-tab-duration` sets how long that takes, see [Theming](#theming).
+
 Hidden panels stay on the page, so inputs in them keep their text. All four parts accept `className` and the props of
 their element.
 
