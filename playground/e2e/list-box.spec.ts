@@ -29,3 +29,18 @@ test("a click selects without the keyboard ring", async ({ page }) => {
   await expect(countries.getByRole("option", { selected: true })).toHaveText(["Austria", "France", "Italy"]);
   await expect(countries.locator("[data-active]")).toHaveCount(0);
 });
+
+test("selected options next to each other form one block with round outer corners", async ({ page }) => {
+  await page.goto("/list-box");
+  const countries = page.getByRole("listbox", { name: "Countries" });
+  const corners = (name: string) =>
+    countries.getByRole("option", { name }).evaluate((option) => {
+      const { borderTopLeftRadius, borderBottomRightRadius } = getComputedStyle(option);
+      return [borderTopLeftRadius, borderBottomRightRadius];
+    });
+  expect(await corners("Austria")).toEqual(["6px", "6px"]);
+  await countries.getByRole("option", { name: "Belgium" }).click();
+  expect(await corners("Austria")).toEqual(["6px", "0px"]);
+  expect(await corners("Belgium")).toEqual(["0px", "0px"]);
+  expect(await corners("France")).toEqual(["0px", "6px"]);
+});

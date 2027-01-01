@@ -28,7 +28,10 @@ const sizes = {
 
 const colors = {
   normal: "astra:not-aria-disabled:hover:bg-content-hover",
-  selected: "astra:bg-highlight astra:text-highlight-contrast",
+  // Selected options next to each other form one block: only its outer corners are round.
+  selected:
+    "astra:bg-highlight astra:text-highlight-contrast " +
+    "astra:[[aria-selected=true]+&]:rounded-t-none astra:has-[+[aria-selected=true]]:rounded-b-none",
 };
 
 /** For `aria-activedescendant`, because the focus itself stays on the list or on an input. */
