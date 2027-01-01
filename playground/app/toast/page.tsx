@@ -1,4 +1,3 @@
-import { Toaster } from "astraui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Example } from "../example";
@@ -7,6 +6,7 @@ import { DialogDemo } from "./dialog-demo";
 import { QueueDemo } from "./queue-demo";
 import { SaveDemo } from "./save-demo";
 import { SeverityDemo } from "./severity-demo";
+import { ToasterDemo } from "./toaster-demo";
 import { UndoDemo } from "./undo-demo";
 
 export const metadata: Metadata = { title: "Toast · AstraUI playground" };
@@ -24,9 +24,12 @@ export default function ToastPage() {
         <ThemeToggle />
       </header>
 
-      <Example page="toast" title="Basic, needs one Toaster in the page">
+      <Example page="toast" title="One Toaster in the page, with position and duration">
+        <ToasterDemo />
+      </Example>
+
+      <Example page="toast" title="Basic">
         <SaveDemo />
-        <Toaster />
       </Example>
 
       <Example page="toast" title="Severities">

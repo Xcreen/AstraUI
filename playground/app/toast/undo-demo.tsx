@@ -10,12 +10,12 @@ export function UndoDemo() {
     setDeleted(true);
     const remove = toast({
       title: "File deleted",
+      description: "report.pdf is in the trash.",
       duration: Infinity,
-      description: (
+      action: (
         <Button
-          variant="outlined"
-          size="small"
-          className="mt-2"
+          severity="secondary"
+          rounded
           onClick={() => {
             setDeleted(false);
             remove();

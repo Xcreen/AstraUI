@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { runningTransitions } from "../../utils/running-transitions.ts";
 import { Button } from "../button/index.ts";
 import type { DialogProps } from "./dialog.types.ts";
 import { lockScroll } from "./scroll-lock.ts";
@@ -72,8 +73,7 @@ function OpenModal({
 
   useLayoutEffect(() => {
     if (open) return;
-    // Only transitions, because an animation from `className` may never end. jsdom has no getAnimations().
-    const running = dialogRef.current!.getAnimations?.().filter((item) => item instanceof CSSTransition) ?? [];
+    const running = runningTransitions(dialogRef.current!);
     if (running.length === 0) return onClosed();
 
     let reopened = false;

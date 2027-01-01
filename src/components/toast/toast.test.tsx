@@ -10,6 +10,8 @@ HTMLElement.prototype.showPopover = function () {
 };
 
 const area = () => screen.getByRole("region", { name: "Notifications" });
+/** Messages behind the third one are in the page too, but `inert`. */
+const shown = () => [...area().children].filter((room) => !room.hasAttribute("inert")).map((room) => room.textContent);
 const wait = (milliseconds: number) => act(() => vi.advanceTimersByTime(milliseconds));
 
 beforeEach(() => void vi.useFakeTimers());
@@ -33,16 +35,53 @@ test("shows a message in a live area that already existed, and hides it after it
   expect(before.textContent).toBe("");
 });
 
-test("shows three at once, and the time of the others starts when they appear", () => {
+test("shows the three newest, and the time of the others only runs while they are among them", () => {
   render(<Toaster />);
-  act(() => ["1", "2", "3", "4"].forEach((title) => toast({ title, duration: 1000 })));
-  expect(area().textContent).toBe("123");
+  act(() => void toast({ title: "1", duration: 1000 }));
+  wait(400);
+  act(() => ["2", "3", "4"].forEach((title) => toast({ title, duration: 1000 })));
+  expect(shown()).toEqual(["2", "3", "4"]);
   wait(1000);
-  expect(area().textContent).toBe("4");
-  wait(999);
-  expect(area().textContent).toBe("4");
+  expect(shown()).toEqual(["1"]);
+  wait(599);
+  expect(shown()).toEqual(["1"]);
   wait(1);
   expect(area().textContent).toBe("");
+});
+
+test("the duration of the Toaster is for all messages without their own", () => {
+  render(<Toaster duration={2000} />);
+  act(() => void toast({ title: "1" }));
+  act(() => void toast({ title: "2", duration: 1000 }));
+  wait(1000);
+  expect(shown()).toEqual(["1"]);
+  wait(999);
+  expect(shown()).toEqual(["1"]);
+  wait(1);
+  expect(shown()).toEqual([]);
+});
+
+test("stays until its closing animation is over, but cannot be used any more", async () => {
+  let finish = () => {};
+  const finished = new Promise<void>((resolve) => (finish = resolve));
+  class Transition {
+    finished = finished;
+  }
+  vi.stubGlobal("CSSTransition", Transition);
+  HTMLElement.prototype.getAnimations = () => [new Transition()] as unknown as Animation[];
+  try {
+    render(<Toaster />);
+    act(() => ["1", "2"].forEach((title) => toast({ title, duration: Infinity })));
+    fireEvent.click(screen.getAllByRole("button")[1]!);
+    expect(area().textContent).toBe("12");
+    expect(shown()).toEqual(["1"]);
+
+    await act(async () => finish());
+    expect(area().textContent).toBe("1");
+  } finally {
+    Reflect.deleteProperty(HTMLElement.prototype, "getAnimations");
+    vi.unstubAllGlobals();
+  }
 });
 
 test("pauses while hovered or focused and continues with the rest of the time", () => {
@@ -94,9 +133,9 @@ test("stays with an infinite duration until its own function removes it", () => 
 });
 
 test("adds className to its own classes, which are all in the layer that className wins against", async () => {
-  const { rerender } = render(<Toaster className="top-5" />);
-  expect(area().classList.contains("top-5")).toBe(true);
-  expect(area().classList.contains("astra:bottom-(--astra-toast-inset)")).toBe(true);
+  const { rerender } = render(<Toaster className="w-80" />);
+  expect(area().classList.contains("w-80")).toBe(true);
+  expect(area().classList.contains("astra:w-(--astra-toast-width)")).toBe(true);
 
   rerender(<Toaster />);
   for (const severity of [undefined, "secondary", "success", "info", "warn", "danger", "contrast"] as const) {
@@ -104,5 +143,15 @@ test("adds className to its own classes, which are all in the layer that classNa
     act(() => void (remove = toast({ title: "Title", description: "Text", severity })));
     await expectOwnClasses([area(), ...area().querySelectorAll("*")]);
     act(() => remove());
+  }
+
+  act(() => ["1", "2", "3", "4"].forEach((title) => toast({ title, action: title })));
+  await expectOwnClasses([...area().querySelectorAll("*")]);
+  fireEvent.pointerEnter(area());
+  for (const side of ["left", "center", "right"] as const) {
+    rerender(<Toaster position={`top-${side}`} />);
+    await expectOwnClasses([area(), ...area().querySelectorAll("*")]);
+    rerender(<Toaster position={`bottom-${side}`} />);
+    await expectOwnClasses([area(), ...area().querySelectorAll("*")]);
   }
 });

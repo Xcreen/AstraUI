@@ -61,21 +61,18 @@ export function Orders({ orders, onOrdersChange, size, columns }: OrdersProps) {
     const close = toast({
       title: "Deleted",
       duration: Infinity,
-      description: (
-        <>
-          <p>Orders: {ids.join(", ")}</p>
-          <Button
-            size="small"
-            variant="outlined"
-            className="mt-2"
-            onClick={() => {
-              onOrdersChange((all) => [...all, ...removed].sort((a, b) => b.id - a.id));
-              close();
-            }}
-          >
-            Undo
-          </Button>
-        </>
+      description: `Orders: ${ids.join(", ")}`,
+      action: (
+        <Button
+          severity="secondary"
+          rounded
+          onClick={() => {
+            onOrdersChange((all) => [...all, ...removed].sort((a, b) => b.id - a.id));
+            close();
+          }}
+        >
+          Undo
+        </Button>
       ),
     });
   }

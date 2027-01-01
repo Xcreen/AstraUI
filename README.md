@@ -913,7 +913,7 @@ On small screens a strip of the page stays visible next to it. For another width
 
 ## Toast
 
-Short messages in the corner of the screen. Put one `Toaster` into the page, best in `app/layout.tsx`:
+Short messages at the edge of the screen. Put one `Toaster` into the page, best in `app/layout.tsx`:
 
 ```tsx
 <body>
@@ -931,21 +931,25 @@ toast({ title: "Saved", severity: "success" });
 | Option | Values | Without it |
 | --- | --- | --- |
 | `title` | text, required | |
-| `description` | more text or elements such as a button below the title | |
+| `description` | more text or elements below the title | |
+| `action` | an element next to the text, for example an "Undo" button | |
 | `severity` | as for [Button](#button), sets color and icon | primary color |
-| `duration` | milliseconds until the message hides itself, `Infinity`: it stays until the user closes it | `5000` |
+| `duration` | milliseconds until the message hides itself, `Infinity`: it stays until the user closes it | `duration` of the `Toaster` |
 
-`toast` returns a function that removes the message, for example for an "Undo" button inside it.
+`toast` returns a function that removes the message, for example for an "Undo" button in its `action`.
 
-At most three messages are visible, the others wait until there is room. Their time only starts then. It stops while
-the mouse is over the messages or one of them has the keyboard focus. While a modal dialog is open, the messages move into
-it, because nothing outside it can be used. They then start their time again.
+Several messages form a stack with the newest one in front. It opens while the mouse is over it or one of the messages has
+the focus, and their time stops. At most three messages are visible, older ones come back when there is room, and their
+time stops until then. While a modal dialog is open, the messages move into it, because nothing outside it can be used.
+They then start their time again.
 
 | Prop of `Toaster` | Values | Without it |
 | --- | --- | --- |
+| `position` | `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, `bottom-right` | `bottom-right` |
+| `duration` | milliseconds until messages without their own `duration` hide themselves, or `Infinity` | `5000` |
 | `aria-label` | name of the area for screen readers | `Notifications` |
 | `closeLabel` | name of the close buttons for screen readers | `Close` |
-| `className` | your own classes, for example `top-5 bottom-auto` for the upper corner | |
+| `className` | your own classes, for example `w-80` for narrower messages | |
 
 Screen readers announce messages without moving the focus. Do not put anything into a message that hides itself that
 people can only do there.
