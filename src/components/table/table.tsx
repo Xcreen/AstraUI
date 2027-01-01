@@ -1,8 +1,9 @@
 import { type ReactNode, useId } from "react";
 import type { TableColumn, TableProps } from "./table.types.ts";
 
+// Positioned, so that visually hidden text in a cell scrolls along instead of making the page wider.
 const base =
-  "astra:overflow-x-auto astra:rounded-content astra:border astra:border-content-border astra:bg-content astra:leading-control astra:text-content-text " +
+  "astra:relative astra:overflow-x-auto astra:rounded-content astra:border astra:border-content-border astra:bg-content astra:leading-control astra:text-content-text " +
   "astra:focus-visible:outline-(length:--astra-focus-ring-width) astra:focus-visible:outline-offset-(--astra-focus-ring-offset) astra:focus-visible:outline-focus-ring";
 
 const sizes = {

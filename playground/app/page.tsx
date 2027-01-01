@@ -246,6 +246,11 @@ export default function Home() {
               A whole form
             </Link>
           </li>
+          <li>
+            <Link href="/dashboard" className="text-primary-text hover:underline">
+              A whole dashboard
+            </Link>
+          </li>
         </ul>
       </nav>
 
