@@ -6,3 +6,6 @@ export type Size = "small" | "large";
 
 /** Side of the trigger on which something opens. */
 export type Placement = "top" | "bottom" | "left" | "right";
+
+/** How something opens. It closes the same way backwards. With reduced motion, all except `"none"` only fade. */
+export type OpenAnimation = "fade" | "slide" | "spring" | "reveal" | "none";
