@@ -174,7 +174,7 @@ export default function ButtonGroupPage() {
       </Example>
 
       <Example page="button-group" title="Your own classes">
-        <ButtonGroup className="*:border-transparent" aria-label="Without lines">
+        <ButtonGroup className="*:after:hidden" aria-label="Without lines">
           {answers}
         </ButtonGroup>
       </Example>

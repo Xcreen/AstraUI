@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
+import { expectOwnClasses } from "../../utils/own-classes.test.helper.ts";
 import { ToggleButton } from "../toggle-button/index.ts";
 import { ToggleButtonGroup } from "./index.ts";
 
@@ -161,4 +162,12 @@ test("value and onValueChange fit the selection mode", () => {
   // @ts-expect-error multiple needs an array
   void (<ToggleButtonGroup multiple value="left" />);
   void (<ToggleButtonGroup multiple onValueChange={(value) => value.join()} />);
+});
+
+test("adds className to its own classes, which are all in the layer that className wins against", async () => {
+  const { rerender } = render(<ToggleButtonGroup className="gap-2" />);
+  expect(screen.getByRole("group").classList.contains("gap-2")).toBe(true);
+
+  rerender(<ToggleButtonGroup variant="outlined" />);
+  await expectOwnClasses([screen.getByRole("group")]);
 });

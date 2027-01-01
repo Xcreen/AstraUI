@@ -4,17 +4,21 @@ import { rendersButton } from "../button/renders-button.ts";
 import type { ButtonGroupProps, ButtonGroupSharedProps } from "./button-group.types.ts";
 
 // The focused button moves to the front, otherwise its neighbor covers the focus ring.
-const base = "astra:isolate astra:[&>:focus-visible]:z-1";
+const base =
+  "astra:isolate astra:[&>:focus-visible]:z-1 " +
+  "astra:[&>:not([popover],dialog)]:relative astra:[&>:not([popover],dialog)]:after:absolute astra:[&>:not([popover],dialog)]:after:border-current/25";
 
-// Only the outer corners stay round. The border between two buttons becomes one line in the text color.
+// Only the outer corners and borders stay. A short line in the text color separates two buttons.
 // A menu, tooltip or dialog in the group opens above the page, so it does not count as a neighbor.
 const orientations = {
   horizontal:
     "astra:[&>:not([popover],dialog)~:not([popover],dialog)]:rounded-s-none astra:[&>:not([popover],dialog)~:not([popover],dialog)]:border-s-0 " +
-    "astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:rounded-e-none astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:border-e-current/25",
+    "astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:rounded-e-none astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:border-e-0 " +
+    "astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:after:inset-y-1/4 astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:after:end-0 astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:after:border-e",
   vertical:
     "astra:flex-col astra:[&>:not([popover],dialog)~:not([popover],dialog)]:rounded-t-none astra:[&>:not([popover],dialog)~:not([popover],dialog)]:border-t-0 " +
-    "astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:rounded-b-none astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:border-b-current/25",
+    "astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:rounded-b-none astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:border-b-0 " +
+    "astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:after:inset-x-control-x astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:after:bottom-0 astra:[&>:not([popover],dialog):has(~:not([popover],dialog))]:after:border-b",
 };
 
 export function ButtonGroup({

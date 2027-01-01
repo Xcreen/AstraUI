@@ -65,3 +65,38 @@ test("a menu in a group keeps its frame, and the last button its round corners",
   await expect(menu).toHaveCSS("border-left-width", "1px");
   await expect(menu).not.toHaveCSS("border-top-left-radius", "0px");
 });
+
+test("a line separates two buttons that look the same, but not a pressed one from the next", async ({ page }) => {
+  await page.goto("/toggle-button-group");
+  const format = page.getByRole("group", { name: "Format", exact: true });
+  const lines = () =>
+    format.getByRole("button").evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const line = getComputedStyle(button, "::after");
+        return line.display !== "none" && line.borderRightWidth === "1px";
+      }),
+    );
+  expect(await lines()).toEqual([true, false, false]);
+
+  await format.getByRole("button", { name: "Bold" }).click();
+  expect(await lines()).toEqual([false, false, false]);
+  await format.getByRole("button", { name: "Italic" }).click();
+  expect(await lines()).toEqual([true, true, false]);
+
+  // With a tooltip between the buttons.
+  await format.getByRole("button", { name: "Bold" }).click();
+  await format.getByRole("button", { name: "Bold" }).evaluate((bold) => {
+    bold.insertAdjacentHTML("afterend", '<div popover="manual"></div>');
+  });
+  expect(await lines()).toEqual([false, true, false]);
+});
+
+test("the frame of an outlined group goes around the pressed button", async ({ page }) => {
+  await page.goto("/toggle-button-group");
+  const italic = page.getByRole("group", { name: "Outlined", exact: true }).getByRole("button", { name: "Italic" });
+  await expect(italic).toHaveAttribute("aria-pressed", "true");
+  await expect(italic).toHaveCSS("border-top-width", "1px");
+  await expect(italic).not.toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+  await expect(italic).toHaveCSS("border-left-width", "0px");
+  await expect(italic).toHaveCSS("border-right-width", "0px");
+});

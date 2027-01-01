@@ -89,7 +89,7 @@ that in `onSubmit` if a second submit would do harm:
 
 ## ButtonGroup
 
-Joins buttons into one block with shared corners and a line between them:
+Joins buttons into one block with shared corners and a short line between them:
 
 ```tsx
 <ButtonGroup aria-label="Document" severity="secondary" size="small">
@@ -112,8 +112,7 @@ only hands its props to a `Button` that is a direct child, not to one inside a f
 components should forward `type` and `disabled` to their button.
 
 All other props go to the `<div role="group">`. Give it an `aria-label`, so that screen readers can name the group.
-To remove the lines between the buttons, use `className="*:border-transparent"` (not for outlined buttons, it also
-removes their outer border).
+To remove the lines between the buttons, use `className="*:after:hidden"`.
 
 ## ToggleButton
 
