@@ -132,17 +132,29 @@ test("stays with an infinite duration until its own function removes it", () => 
   expect(area().textContent).toBe("");
 });
 
+test("a filled message has the color of its severity as background and no other colors on it", () => {
+  render(<Toaster />);
+  act(() => void toast({ title: "Saved", description: "All good", variant: "filled", severity: "success" }));
+  const message = screen.getByText("Saved").closest("[tabindex]")!;
+  expect(message.classList.contains("astra:bg-success")).toBe(true);
+  expect(message.classList.contains("astra:bg-content")).toBe(false);
+  expect(screen.getByText("Saved").className).not.toContain("astra:text-");
+  expect(screen.getByText("All good").className).not.toContain("astra:text-");
+});
+
 test("adds className to its own classes, which are all in the layer that className wins against", async () => {
   const { rerender } = render(<Toaster className="w-80" />);
   expect(area().classList.contains("w-80")).toBe(true);
   expect(area().classList.contains("astra:w-(--astra-toast-width)")).toBe(true);
 
   rerender(<Toaster />);
-  for (const severity of [undefined, "secondary", "success", "info", "warn", "danger", "contrast"] as const) {
-    let remove = () => {};
-    act(() => void (remove = toast({ title: "Title", description: "Text", severity })));
-    await expectOwnClasses([area(), ...area().querySelectorAll("*")]);
-    act(() => remove());
+  for (const variant of [undefined, "filled"] as const) {
+    for (const severity of [undefined, "secondary", "success", "info", "warn", "danger", "contrast"] as const) {
+      let remove = () => {};
+      act(() => void (remove = toast({ title: "Title", description: "Text", variant, severity })));
+      await expectOwnClasses([area(), ...area().querySelectorAll("*")]);
+      act(() => remove());
+    }
   }
 
   act(() => ["1", "2", "3", "4"].forEach((title) => toast({ title, action: title })));

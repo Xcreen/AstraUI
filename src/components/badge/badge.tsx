@@ -1,3 +1,4 @@
+import { filledColors } from "../../utils/filled-colors.ts";
 import { textColors } from "../../utils/text-colors.ts";
 import type { BadgeProps } from "./badge.types.ts";
 
@@ -19,16 +20,6 @@ const count = "astra:h-[1lh] astra:min-w-[1lh] astra:px-control-y astra:whitespa
 // A dot has no text to read, so its color alone must stand out from the page: it uses the text color.
 const dot = "astra:size-[0.75em] astra:bg-current";
 
-const colors = {
-  primary: "astra:bg-primary astra:text-primary-contrast",
-  secondary: "astra:bg-secondary astra:text-secondary-contrast",
-  success: "astra:bg-success astra:text-success-contrast",
-  info: "astra:bg-info astra:text-info-contrast",
-  warn: "astra:bg-warning astra:text-warning-contrast",
-  danger: "astra:bg-danger astra:text-danger-contrast",
-  contrast: "astra:bg-contrast astra:text-contrast-contrast",
-};
-
 export function Badge({ value, children, severity, size, className, ...props }: BadgeProps) {
   const color = severity ?? "primary";
   const isDot = value === undefined || value === null;
@@ -36,7 +27,7 @@ export function Badge({ value, children, severity, size, className, ...props }: 
   const classes = [
     base,
     sizes[size ?? "normal"],
-    isDot ? `${dot} ${textColors[color]}` : `${count} ${colors[color]}`,
+    isDot ? `${dot} ${textColors[color]}` : `${count} ${filledColors[color]}`,
     children && attached,
     className,
   ];

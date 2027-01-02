@@ -7,6 +7,8 @@ export type ToastOptions = {
   description?: ReactNode;
   /** An element next to the text, for example an "Undo" button. */
   action?: ReactNode;
+  /** `"filled"` uses the color of the severity as the background. Without a variant, only the icon and title have it. */
+  variant?: "filled";
   severity?: Severity;
   /** Milliseconds until it hides itself. With `Infinity` it stays until the user closes it. Defaults to that of the `Toaster`. */
   duration?: number;

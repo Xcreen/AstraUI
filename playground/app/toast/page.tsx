@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Example } from "../example";
 import { ThemeToggle } from "../theme-toggle";
 import { DialogDemo } from "./dialog-demo";
+import { FilledDemo } from "./filled-demo";
 import { QueueDemo } from "./queue-demo";
 import { SaveDemo } from "./save-demo";
 import { SeverityDemo } from "./severity-demo";
@@ -34,6 +35,10 @@ export default function ToastPage() {
 
       <Example page="toast" title="Severities">
         <SeverityDemo />
+      </Example>
+
+      <Example page="toast" title="Filled">
+        <FilledDemo />
       </Example>
 
       <Example page="toast" title="Queue">

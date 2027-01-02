@@ -1,20 +1,11 @@
 import { useId } from "react";
+import { filledColors } from "../../utils/filled-colors.ts";
 import { textColors } from "../../utils/text-colors.ts";
 import type { ChipProps } from "./chip.types.ts";
 
 const base =
   "astra:inline-flex astra:items-center astra:gap-control-gap astra:border astra:leading-control astra:font-control " +
   "astra:[&_svg]:size-control-icon astra:[&_svg]:shrink-0";
-
-const filled = {
-  primary: "astra:bg-primary astra:text-primary-contrast",
-  secondary: "astra:bg-secondary astra:text-secondary-contrast",
-  success: "astra:bg-success astra:text-success-contrast",
-  info: "astra:bg-info astra:text-info-contrast",
-  warn: "astra:bg-warning astra:text-warning-contrast",
-  danger: "astra:bg-danger astra:text-danger-contrast",
-  contrast: "astra:bg-contrast astra:text-contrast-contrast",
-};
 
 const sizes = {
   small: "astra:px-control-x-sm astra:py-control-y-sm astra:text-control-sm",
@@ -51,7 +42,7 @@ export function Chip({
 
   const classes = [
     base,
-    variant ? `astra:border-current/50 ${textColors[color]}` : `astra:border-transparent ${filled[color]}`,
+    variant ? `astra:border-current/50 ${textColors[color]}` : `astra:border-transparent ${filledColors[color]}`,
     sizes[scale],
     rounded ? "astra:rounded-pill" : "astra:rounded-control",
     className,

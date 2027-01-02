@@ -10,6 +10,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { createPortal } from "react-dom";
+import { filledColors } from "../../utils/filled-colors.ts";
 import { fade } from "../../utils/open-animations.ts";
 import { runningTransitions } from "../../utils/running-transitions.ts";
 import { SeverityIcon } from "../../utils/severity-icon.tsx";
@@ -59,10 +60,14 @@ const room =
   "astra:motion-safe:transition-[grid-template-rows,min-height,padding] astra:motion-safe:duration-(--astra-toast-duration) astra:motion-safe:ease-out";
 
 const message =
-  `${fade} astra:relative astra:min-w-0 astra:rounded-content astra:border astra:border-content-border ` +
-  "astra:bg-content astra:text-body-sm astra:text-content-text astra:shadow-raised " +
+  `${fade} astra:relative astra:min-w-0 astra:rounded-content astra:border ` +
+  "astra:text-body-sm astra:shadow-raised " +
   "astra:transition-opacity astra:motion-safe:transition-[opacity,scale] astra:duration-[var(--astra-overlay-duration),var(--astra-toast-duration)] astra:ease-out " +
   "astra:focus-visible:outline-(length:--astra-focus-ring-width) astra:focus-visible:outline-offset-(--astra-focus-ring-offset) astra:focus-visible:outline-focus-ring";
+
+const plain = "astra:border-content-border astra:bg-content astra:text-content-text";
+// The border keeps messages of the same color apart in the stack.
+const filled = "astra:border-current/25";
 
 // As high as a message with one line, so that it never looks out on the other side of the front one.
 const behindMessage = "astra:min-h-[calc(1lh+2*var(--astra-toast-y)+2px)]";
@@ -177,7 +182,7 @@ function Area({
 }
 
 function Toast({
-  item: { id, title, description, action, severity, duration, closing = false },
+  item: { id, title, description, action, variant, severity, duration, closing = false },
   depth,
   expanded,
   edge,
@@ -200,7 +205,10 @@ function Toast({
   const waiting = depth >= maxVisible;
   const paused = expanded || waiting || closing;
   const behind = depth > 0 && !expanded;
-  const color = textColors[severity ?? "primary"];
+  const color = severity ?? "primary";
+  const messageColor = variant ? `${filled} ${filledColors[color]}` : plain;
+  // In a filled message everything has the text color that is readable on its background.
+  const titleColor = variant ? "" : textColors[color];
 
   useEffect(() => {
     if (paused || remaining.current === Infinity) return;
@@ -228,14 +236,14 @@ function Toast({
   return (
     <div ref={ref} aria-atomic inert={waiting || closing} className={`${room} ${edge.room} ${roomSize}`}>
       {/* Can be focused, so that a tap opens the stack where there is no mouse. */}
-      <div tabIndex={-1} className={`${message} ${edge.message} ${messageSize}`}>
+      <div tabIndex={-1} className={`${message} ${messageColor} ${edge.message} ${messageSize}`}>
         <div className={behind ? `${content} astra:h-full astra:opacity-0` : content}>
-          <span aria-hidden className={`astra:shrink-0 astra:[&>svg]:size-[1lh] ${color}`}>
+          <span aria-hidden className={`astra:shrink-0 astra:[&>svg]:size-[1lh] ${titleColor}`}>
             <SeverityIcon severity={severity} />
           </span>
           <div className="astra:min-w-0 astra:flex-1 astra:wrap-break-word">
-            <div className={`astra:font-control ${color}`}>{title}</div>
-            {description && <div className="astra:text-content-muted">{description}</div>}
+            <div className={`astra:font-control ${titleColor}`}>{title}</div>
+            {description && <div className={variant ? undefined : "astra:text-content-muted"}>{description}</div>}
           </div>
           {action && <div className="astra:shrink-0 astra:self-center">{action}</div>}
         </div>

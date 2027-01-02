@@ -946,6 +946,7 @@ toast({ title: "Saved", severity: "success" });
 | `title` | text, required | |
 | `description` | more text or elements below the title | |
 | `action` | an element next to the text, for example an "Undo" button | |
+| `variant` | `filled`: the color of the severity as background | only the icon and title have the color |
 | `severity` | as for [Button](#button), sets color and icon | primary color |
 | `duration` | milliseconds until the message hides itself, `Infinity`: it stays until the user closes it | `duration` of the `Toaster` |
 
