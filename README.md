@@ -301,7 +301,7 @@ A message in the page, for example after saving:
 | `closeLabel` | name of the close button for screen readers | `"Close"` |
 | `className` | your own classes, see below | |
 
-Background and border follow the text color, so `className="text-teal-800"` changes all three.
+The border follows the text color, so `className="bg-teal-100 text-teal-800"` changes all three.
 
 All other props and the `ref` go to the `<div>`. When an alert appears, screen readers announce `warn` and `danger`
 immediately (`role="alert"`) and everything else when they are idle (`role="status"`). For a hint that is always on the
@@ -1236,6 +1236,8 @@ Override them in your own CSS:
   --astra-primary-active: var(--color-teal-400);
   --astra-primary-contrast: var(--color-teal-950);
   --astra-primary-text: var(--color-teal-800); /* outlined, text and link buttons */
+  --astra-primary-soft: var(--color-teal-100); /* background of alerts */
+  --astra-primary-bar: var(--color-teal-600); /* progress bars */
   --astra-radius-control: 9999px;
 }
 
@@ -1244,6 +1246,8 @@ Override them in your own CSS:
   --astra-primary-hover: var(--color-teal-100);
   --astra-primary-active: var(--color-teal-50);
   --astra-primary-text: var(--color-teal-300);
+  --astra-primary-soft: var(--color-teal-950);
+  --astra-primary-bar: var(--color-teal-300);
 }
 ```
 

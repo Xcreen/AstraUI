@@ -6,10 +6,20 @@ import { textColors } from "../../utils/text-colors.ts";
 import { Button } from "../button/index.ts";
 import type { AlertProps } from "./alert.types.ts";
 
-// Background and border are made from the text color, so that one class changes all three.
+// The border is made from the text color, so that one class changes both.
 const base =
-  "astra:flex astra:items-start astra:gap-control-gap astra:rounded-content astra:border astra:border-current/25 astra:bg-current/10 " +
+  "astra:flex astra:items-start astra:gap-control-gap astra:rounded-content astra:border astra:border-current/25 " +
   "astra:px-control-x-lg astra:py-control-y-lg astra:text-body-sm";
+
+const backgrounds = {
+  primary: "astra:bg-(--astra-primary-soft)",
+  secondary: "astra:bg-(--astra-secondary-soft)",
+  success: "astra:bg-(--astra-success-soft)",
+  info: "astra:bg-(--astra-info-soft)",
+  warn: "astra:bg-(--astra-warning-soft)",
+  danger: "astra:bg-(--astra-danger-soft)",
+  contrast: "astra:bg-(--astra-contrast-soft)",
+};
 
 export function Alert({
   severity,
@@ -24,7 +34,8 @@ export function Alert({
   const [closed, setClosed] = useState(false);
   if (closed) return null;
 
-  const classes = [base, textColors[severity ?? "primary"], className];
+  const color = severity ?? "primary";
+  const classes = [base, backgrounds[color], textColors[color], className];
 
   return (
     <div

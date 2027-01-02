@@ -35,7 +35,7 @@ test("is named by a label and passes on native props and the ref", () => {
 test("adds className to its own classes, which are all in the layer that className wins against", async () => {
   const { container, rerender } = render(<ProgressBar className="text-amber-500" />);
   expect(bar().classList.contains("text-amber-500")).toBe(true);
-  expect(bar().classList.contains("astra:text-primary-text")).toBe(true);
+  expect(bar().classList.contains("astra:text-(--astra-primary-bar)")).toBe(true);
 
   rerender(
     <>

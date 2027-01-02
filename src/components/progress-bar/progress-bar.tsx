@@ -1,4 +1,3 @@
-import { textColors } from "../../utils/text-colors.ts";
 import type { ProgressBarProps } from "./progress-bar.types.ts";
 
 // The bar has the text color. Chrome and Safari draw it as ::-webkit-progress-value, Firefox as ::-moz-progress-bar.
@@ -20,8 +19,18 @@ const sizes = {
   large: "astra:h-(--astra-progress-height-lg)",
 };
 
+const colors = {
+  primary: "astra:text-(--astra-primary-bar)",
+  secondary: "astra:text-(--astra-secondary-bar)",
+  success: "astra:text-(--astra-success-bar)",
+  info: "astra:text-(--astra-info-bar)",
+  warn: "astra:text-(--astra-warning-bar)",
+  danger: "astra:text-(--astra-danger-bar)",
+  contrast: "astra:text-(--astra-contrast-bar)",
+};
+
 export function ProgressBar({ max = 100, severity, size, className, ...props }: ProgressBarProps) {
-  const classes = [base, indeterminate, sizes[size ?? "normal"], textColors[severity ?? "primary"], className];
+  const classes = [base, indeterminate, sizes[size ?? "normal"], colors[severity ?? "primary"], className];
 
   return <progress max={max} {...props} className={classes.filter(Boolean).join(" ")} />;
 }
