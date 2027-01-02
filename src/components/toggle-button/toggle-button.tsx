@@ -5,11 +5,6 @@ import { Button } from "../button/index.ts";
 import { ToggleButtonGroupContext } from "../toggle-button-group/toggle-button-group.context.ts";
 import type { ToggleButtonProps } from "./toggle-button.types.ts";
 
-// High contrast mode replaces all colors, so without system colors of its own a pressed button would look like any other.
-const base =
-  "astra:forced-colors:aria-pressed:forced-color-adjust-none astra:forced-colors:aria-pressed:bg-[Highlight] " +
-  "astra:forced-colors:aria-pressed:text-[HighlightText] astra:forced-colors:aria-pressed:outline-[Highlight]";
-
 export function ToggleButton({
   pressed,
   defaultPressed = false,
@@ -20,7 +15,6 @@ export function ToggleButton({
   raised,
   rounded,
   disabled,
-  className,
   onClick,
   ...props
 }: ToggleButtonProps) {
@@ -48,7 +42,6 @@ export function ToggleButton({
       disabled={disabled ?? group?.disabled}
       aria-pressed={isPressed}
       onClick={handleClick}
-      className={className ? `${base} ${className}` : base}
     />
   );
 }

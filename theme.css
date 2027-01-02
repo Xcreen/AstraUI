@@ -92,6 +92,12 @@
     --astra-primary-soft: var(--astra-primary-100);
     --astra-primary-bar: var(--astra-primary-600);
 
+    /* Filled primary buttons stand out from choices, chips and badges. */
+    --astra-primary-action: var(--astra-primary-600);
+    --astra-primary-action-hover: var(--astra-primary-700);
+    --astra-primary-action-active: var(--astra-primary-800);
+    --astra-primary-action-contrast: var(--astra-surface-0);
+
     --astra-accent: var(--astra-accent-200);
     --astra-accent-hover: var(--astra-accent-300);
     --astra-accent-active: var(--astra-accent-400);
@@ -147,7 +153,11 @@
     --astra-contrast-bar: var(--astra-surface-950);
 
     --astra-highlight: var(--astra-primary-100);
+    --astra-highlight-hover: var(--astra-primary-200);
+    --astra-highlight-active: var(--astra-primary-300);
     --astra-highlight-contrast: var(--astra-primary-800);
+    /* Inset shadow on a selected button, follows a custom text color too. */
+    --astra-highlight-indicator: 0 -2px currentColor;
 
     --astra-content: var(--astra-surface-0);
     --astra-content-hover: var(--astra-surface-100);
@@ -156,9 +166,11 @@
     --astra-content-text: var(--astra-surface-700);
     --astra-content-muted: var(--astra-surface-500);
 
-    /* Frame of inputs, checkboxes and the like */
+    /* Small choices need a stronger outline than text fields. */
     --astra-control-border: var(--astra-surface-300);
     --astra-control-border-hover: var(--astra-surface-400);
+    --astra-choice-border: color-mix(in srgb, var(--astra-surface-400), var(--astra-surface-500));
+    --astra-choice-border-hover: var(--astra-surface-500);
 
     --astra-tab-indicator: var(--astra-surface-0);
 
@@ -277,6 +289,11 @@
     --astra-primary-soft: color-mix(in oklab, var(--astra-primary-text) 10%, transparent);
     --astra-primary-bar: var(--astra-primary-300);
 
+    --astra-primary-action: var(--astra-primary);
+    --astra-primary-action-hover: var(--astra-primary-hover);
+    --astra-primary-action-active: var(--astra-primary-active);
+    --astra-primary-action-contrast: var(--astra-primary-contrast);
+
     --astra-accent: var(--astra-accent-200);
     --astra-accent-hover: var(--astra-accent-100);
     --astra-accent-active: var(--astra-accent-50);
@@ -332,6 +349,8 @@
     --astra-contrast-bar: var(--astra-surface-0);
 
     --astra-highlight: var(--astra-primary-900);
+    --astra-highlight-hover: var(--astra-primary-800);
+    --astra-highlight-active: var(--astra-primary-700);
     --astra-highlight-contrast: var(--astra-primary-100);
 
     --astra-content: var(--astra-surface-950);
@@ -343,6 +362,8 @@
 
     --astra-control-border: var(--astra-surface-400);
     --astra-control-border-hover: var(--astra-surface-0);
+    --astra-choice-border: var(--astra-control-border);
+    --astra-choice-border-hover: var(--astra-control-border-hover);
 
     --astra-tab-indicator: var(--astra-surface-700);
 
@@ -425,6 +446,10 @@
   --color-primary-active: var(--astra-primary-active);
   --color-primary-contrast: var(--astra-primary-contrast);
   --color-primary-text: var(--astra-primary-text);
+  --color-primary-action: var(--astra-primary-action);
+  --color-primary-action-hover: var(--astra-primary-action-hover);
+  --color-primary-action-active: var(--astra-primary-action-active);
+  --color-primary-action-contrast: var(--astra-primary-action-contrast);
   --color-accent: var(--astra-accent);
   --color-accent-hover: var(--astra-accent-hover);
   --color-accent-active: var(--astra-accent-active);
@@ -461,6 +486,8 @@
   --color-contrast-contrast: var(--astra-contrast-contrast);
   --color-contrast-text: var(--astra-contrast-text);
   --color-highlight: var(--astra-highlight);
+  --color-highlight-hover: var(--astra-highlight-hover);
+  --color-highlight-active: var(--astra-highlight-active);
   --color-highlight-contrast: var(--astra-highlight-contrast);
   --color-content: var(--astra-content);
   --color-content-hover: var(--astra-content-hover);
@@ -470,6 +497,8 @@
   --color-content-muted: var(--astra-content-muted);
   --color-control-border: var(--astra-control-border);
   --color-control-border-hover: var(--astra-control-border-hover);
+  --color-choice-border: var(--astra-choice-border);
+  --color-choice-border-hover: var(--astra-choice-border-hover);
   --color-focus-ring: var(--astra-focus-ring);
   --color-backdrop: var(--astra-backdrop);
 

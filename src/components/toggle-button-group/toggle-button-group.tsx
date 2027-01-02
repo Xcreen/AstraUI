@@ -5,7 +5,7 @@ import { ButtonGroup } from "../button-group/index.ts";
 import { ToggleButtonGroupContext } from "./toggle-button-group.context.ts";
 import type { ToggleButtonGroupProps } from "./toggle-button-group.types.ts";
 
-// Where a pressed button meets one that is not, the change of color is enough. A tooltip can stand between the two.
+// The selection already separates pressed buttons from their neighbors. A tooltip can stand between the two.
 const base =
   "astra:[&>[aria-pressed=true]:has(+[aria-pressed=false],+[popover]+[aria-pressed=false])]:after:hidden " +
   "astra:[&>[aria-pressed=false]:has(+[aria-pressed=true],+[popover]+[aria-pressed=true])]:after:hidden";

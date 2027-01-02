@@ -76,6 +76,9 @@ The browser checks the fields before it sends the form. For errors from your ser
 | `as` | `"a"`, the Next.js `Link` or another component | `"button"` |
 | `className` | your own classes, see below | |
 
+With the default variant and severity, `aria-pressed="true"` or `aria-current="page"` gives the button a tinted
+background and a line along its bottom edge. [ToggleButton](#togglebutton) and [Pagination](#pagination) set these automatically.
+
 All other props go to the rendered element. `type` defaults to `"button"` even when you pass `undefined`. Set
 `type="submit"` to submit a form. For a button that stays focusable but ignores activation, use `aria-disabled="true"`.
 
@@ -135,7 +138,7 @@ A button that stays pressed until the next click, for example for "Like" or "Mut
 [Button](#button), except for `as` and `severity`.
 
 Screen readers announce the state through `aria-pressed`. So keep the label the same in both states: "Mute, pressed" is
-clear, "Unmute, pressed" is not. For your own look of the pressed button, use `className="aria-pressed:bg-amber-200"`.
+clear, "Unmute, pressed" is not. For your own look, use `className="aria-pressed:bg-amber-200 aria-pressed:text-amber-950"`.
 
 ## ToggleButtonGroup
 
@@ -1180,7 +1183,7 @@ To style the track, reach it through `className`: `className="[&_input]:checked:
 Every component accepts `className`. If your class and the component set the same property, yours wins:
 
 ```tsx
-<Button className="bg-amber-200 hover:bg-amber-300">Save</Button>
+<Button className="bg-amber-200 text-amber-950 hover:bg-amber-300">Save</Button>
 ```
 
 This includes states: with `bg-amber-200` alone, the color stays the same on hover. It works for Tailwind utilities and
@@ -1227,31 +1230,37 @@ at once.
 ## Theming
 
 Colors, font sizes, control sizes and border radius are CSS variables. All of them, with their defaults, are in [`theme.css`](theme.css).
-Override them in your own CSS:
+To change the brand color for actions, selections, focus rings and other components together, override the primary palette:
 
 ```css
 :root {
-  --astra-primary: var(--color-teal-200);
-  --astra-primary-hover: var(--color-teal-300);
-  --astra-primary-active: var(--color-teal-400);
-  --astra-primary-contrast: var(--color-teal-950);
-  --astra-primary-text: var(--color-teal-800); /* outlined, text and link buttons */
-  --astra-primary-soft: var(--color-teal-100); /* background of alerts */
-  --astra-primary-bar: var(--color-teal-600); /* progress bars */
+  --astra-primary-50: var(--color-teal-50);
+  --astra-primary-100: var(--color-teal-100);
+  --astra-primary-200: var(--color-teal-200);
+  --astra-primary-300: var(--color-teal-300);
+  --astra-primary-400: var(--color-teal-400);
+  --astra-primary-500: var(--color-teal-500);
+  --astra-primary-600: var(--color-teal-600);
+  --astra-primary-700: var(--color-teal-700);
+  --astra-primary-800: var(--color-teal-800);
+  --astra-primary-900: var(--color-teal-900);
+  --astra-primary-950: var(--color-teal-950);
   --astra-radius-control: 9999px;
 }
 
-.dark {
-  --astra-primary: var(--color-teal-200);
-  --astra-primary-hover: var(--color-teal-100);
-  --astra-primary-active: var(--color-teal-50);
-  --astra-primary-text: var(--color-teal-300);
-  --astra-primary-soft: var(--color-teal-950);
-  --astra-primary-bar: var(--color-teal-300);
+/* Start one shade darker for white text on teal in light mode. */
+:root:not(.dark) {
+  --astra-primary-action: var(--astra-primary-700);
+  --astra-primary-action-hover: var(--astra-primary-800);
+  --astra-primary-action-active: var(--astra-primary-900);
 }
 ```
 
-A value set only on `:root` applies to dark mode too.
+A value set only on `:root` applies to dark mode too. To customize just the filled primary button, set
+`--astra-primary-action`, `--astra-primary-action-contrast` and the hover and active colors above.
+Selections use `--astra-highlight` and `--astra-highlight-contrast`. The line on selected buttons uses
+`--astra-highlight-indicator`. Input fields use `--astra-control-border` and `--astra-control-border-hover`.
+Checkboxes, radio buttons and switches use `--astra-choice-border` and `--astra-choice-border-hover`.
 
 Dark mode is on when `<html>` has the class `dark`. To make Tailwind's own `dark:` classes in your project follow it,
 add `@custom-variant dark (&:where(.dark, .dark *));` to your CSS.

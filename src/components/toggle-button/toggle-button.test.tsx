@@ -62,7 +62,7 @@ test.each([false, "false"] as const)("aria-disabled=%j allows activation", (stat
   expect(onPressedChange).toHaveBeenCalledExactlyOnceWith(true);
 });
 
-test("shows its variant until it is pressed, then it is filled", () => {
+test("shows its variant until it is pressed, then highlights the selection", () => {
   render(
     <>
       <ToggleButton variant="outlined" size="small">
@@ -71,15 +71,15 @@ test("shows its variant until it is pressed, then it is filled", () => {
       <Button variant="outlined" severity="secondary" size="small">
         Off
       </Button>
-      <Button size="small">On</Button>
     </>,
   );
   const toggle = screen.getByText("Toggle");
-  const look = () => [...toggle.classList].filter((name) => !name.includes("forced-colors")).join(" ");
-
-  expect(look()).toBe(screen.getByText("Off").className);
+  expect(toggle.className).toBe(screen.getByText("Off").className);
   fireEvent.click(toggle);
-  expect(look()).toBe(screen.getByText("On").className);
+  expect(toggle.classList.contains("astra:bg-highlight")).toBe(true);
+  expect(toggle.classList.contains("astra:bg-primary-action")).toBe(false);
+  fireEvent.click(toggle);
+  expect(toggle.className).toBe(screen.getByText("Off").className);
 });
 
 test("passes on native props and the ref, and does not submit forms", () => {

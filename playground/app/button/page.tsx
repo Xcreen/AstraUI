@@ -153,8 +153,8 @@ export default function ButtonPage() {
       </Example>
 
       <Example page="button" title="Your own classes">
-        <Button className="bg-amber-200">bg-amber-200</Button>
-        <Button className="bg-amber-200 hover:bg-amber-300">with its own hover color</Button>
+        <Button className="bg-amber-200 text-amber-950">bg-amber-200</Button>
+        <Button className="bg-amber-200 text-amber-950 hover:bg-amber-300">with its own hover color</Button>
         <Button className="rounded-none px-8 text-lg">rounded-none px-8 text-lg</Button>
       </Example>
     </main>

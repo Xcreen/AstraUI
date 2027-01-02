@@ -6,10 +6,6 @@ import { visiblePages } from "./visible-pages.ts";
 
 const list = "astra:flex astra:flex-wrap astra:items-center astra:gap-control-gap";
 
-// High contrast mode replaces all colors, so without system colors of its own the current page would look like any other.
-const currentPage =
-  "astra:forced-colors:forced-color-adjust-none astra:forced-colors:bg-[Highlight] astra:forced-colors:text-[HighlightText]";
-
 function Chevron({ path }: { path: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} aria-hidden className="astra:rtl:-scale-x-100">
@@ -73,7 +69,7 @@ export function Pagination({
             ) : (
               <li key={item}>
                 {item === page ? (
-                  <Button size={size} {...goTo(item)} aria-current="page" className={currentPage}>
+                  <Button size={size} {...goTo(item)} aria-current="page">
                     {item}
                   </Button>
                 ) : (

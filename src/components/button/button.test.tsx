@@ -144,7 +144,22 @@ test("adds className to its own classes", () => {
 
   const { classList } = screen.getByRole("button");
   expect(classList.contains("bg-amber-200")).toBe(true);
-  expect(classList.contains("astra:bg-primary")).toBe(true);
+  expect(classList.contains("astra:bg-primary-action")).toBe(true);
+});
+
+test("only filled primary buttons use the selection colors for a pressed or current state", () => {
+  render(
+    <>
+      <Button aria-pressed="true">Pressed</Button>
+      <Button aria-pressed="false">Idle</Button>
+      <Button aria-current="page" severity="success">Success</Button>
+      <Button aria-current="page" variant="text">Text</Button>
+    </>,
+  );
+  expect(screen.getByText("Pressed").classList.contains("astra:bg-highlight")).toBe(true);
+  expect(screen.getByText("Idle").classList.contains("astra:bg-primary-action")).toBe(true);
+  expect(screen.getByText("Success").classList.contains("astra:bg-success")).toBe(true);
+  expect(screen.getByText("Text").classList.contains("astra:text-primary-text")).toBe(true);
 });
 
 test("every class of its own exists and is in the layer that className wins against", async () => {

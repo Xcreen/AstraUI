@@ -13,7 +13,14 @@ const base =
   "astra:[&>svg]:size-control-icon astra:[&>svg]:shrink-0";
 
 const filled = {
-  primary: "astra:bg-primary astra:text-primary-contrast astra:hover:bg-primary-hover astra:active:bg-primary-active",
+  primary:
+    "astra:bg-primary-action astra:text-primary-action-contrast astra:hover:bg-primary-action-hover astra:active:bg-primary-action-active",
+  // The inset line marks a selection without changing the button's size or covering its focus ring.
+  selected:
+    "astra:bg-highlight astra:text-highlight-contrast astra:not-forced-colors:inset-shadow-(--astra-highlight-indicator) " +
+    "astra:not-forced-colors:hover:bg-highlight-hover astra:not-forced-colors:active:bg-highlight-active " +
+    "astra:forced-colors:forced-color-adjust-none astra:forced-colors:bg-[Highlight] " +
+    "astra:forced-colors:text-[HighlightText] astra:forced-colors:focus-visible:outline-[Highlight]",
   secondary:
     "astra:bg-secondary astra:text-secondary-contrast astra:hover:bg-secondary-hover astra:active:bg-secondary-active",
   success: "astra:bg-success astra:text-success-contrast astra:hover:bg-success-hover astra:active:bg-success-active",
@@ -54,6 +61,14 @@ function isAriaDisabled(props: object) {
   return props["aria-disabled"] === true || props["aria-disabled"] === "true";
 }
 
+// ToggleButton and Pagination mark their selections with the same attributes that screen readers use.
+function isSelected(props: object) {
+  return (
+    ("aria-pressed" in props && (props["aria-pressed"] === true || props["aria-pressed"] === "true")) ||
+    ("aria-current" in props && props["aria-current"] === "page")
+  );
+}
+
 export function Button<T extends ElementType = "button">({
   as,
   variant,
@@ -73,11 +88,12 @@ export function Button<T extends ElementType = "button">({
   const type = "type" in props ? props.type : undefined;
   const blockActivation = loading || (isButton && isAriaDisabled(props));
   const color = severity ?? "primary";
+  const fill = !severity && isSelected(props) ? "selected" : color;
   const scale = size ?? "normal";
 
   const classes = [
     base,
-    variant ? `${variants[variant]} ${textColors[color]}` : `astra:border-transparent ${filled[color]}`,
+    variant ? `${variants[variant]} ${textColors[color]}` : `astra:border-transparent ${filled[fill]}`,
     sizes[scale],
     iconOnly ? iconOnlySizes[scale] : paddings[scale],
     rounded ? "astra:rounded-pill" : "astra:rounded-control",

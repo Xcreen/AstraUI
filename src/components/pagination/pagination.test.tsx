@@ -30,6 +30,7 @@ test("reports the chosen page and marks the current one", () => {
 
   expect(screen.getByRole("navigation", { name: "Pagination" })).toBeTruthy();
   expect(button("5").getAttribute("aria-current")).toBe("page");
+  expect(button("5").classList.contains("astra:bg-highlight")).toBe(true);
   expect(button("6").hasAttribute("aria-current")).toBe(false);
   for (const name of ["Previous page", "5", "6", "20", "Next page"]) fireEvent.click(button(name));
   expect(onPageChange.mock.calls).toEqual([[4], [6], [20], [6]]);
@@ -61,6 +62,7 @@ test("renders links for pages from the server", () => {
   expect(links.every((link) => link.hasAttribute("data-router"))).toBe(true);
   expect(links[0].getAttribute("aria-disabled")).toBe("true");
   expect(links[1].getAttribute("aria-current")).toBe("page");
+  expect(links[1].classList.contains("astra:bg-highlight")).toBe(true);
 });
 
 test("the select variant offers every page between the arrows", () => {
