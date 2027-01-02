@@ -18,6 +18,10 @@ test("all parts are as high as the input and share its frame", async ({ page }) 
     const boxes = await parts.evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height));
     expect(boxes).toHaveLength(4);
     expect(new Set(boxes).size).toBe(1);
+    const [before, input, , button] = await parts.evaluateAll((elements) =>
+      elements.map((element) => getComputedStyle(element).borderTopColor),
+    );
+    expect([before, button]).toEqual([input, input]);
   }
 });
 

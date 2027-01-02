@@ -21,7 +21,7 @@ const variants = {
 // Border and focus ring touch and have the same color, so that they look like one frame.
 const colors = {
   normal:
-    "astra:border-content-muted astra:enabled:hover:border-content-text " +
+    "astra:border-control-border astra:enabled:hover:border-control-border-hover " +
     "astra:enabled:focus-visible:border-focus-ring astra:focus-visible:outline-focus-ring",
   invalid: "astra:border-danger-text astra:focus-visible:outline-danger-text",
 };

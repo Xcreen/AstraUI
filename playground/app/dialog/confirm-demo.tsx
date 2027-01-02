@@ -19,7 +19,7 @@ export function ConfirmDemo() {
         <textarea
           aria-label="Message"
           autoFocus
-          className="w-full rounded-control border border-content-muted p-2 outline-focus-ring"
+          className="w-full rounded-control border border-control-border p-2 outline-focus-ring"
         />
         <Dialog
           open={confirming}

@@ -4,10 +4,10 @@ import type { InputGroupProps } from "./input-group.types.ts";
 // The focused part moves to the front, otherwise its neighbor covers the focus ring.
 const base = "astra:isolate astra:inline-flex astra:max-w-full astra:[&_:focus-visible]:z-1";
 
-// A button brings its own box and fades on its own, so it can stay usable next to a disabled input.
+// A button brings its own box and fades on its own, so it can stay usable next to a disabled input. Only its border is that of the group.
 const addon =
-  "astra:flex astra:shrink-0 astra:items-center astra:border astra:border-content-muted astra:bg-content-filled astra:leading-control astra:text-content-text " +
-  "astra:has-[>button]:border-0 astra:has-[>button]:bg-transparent astra:has-[>button]:p-0 astra:[&>button]:h-full " +
+  "astra:flex astra:shrink-0 astra:items-center astra:border astra:border-control-border astra:bg-content-filled astra:leading-control astra:text-content-text " +
+  "astra:has-[>button]:border-0 astra:has-[>button]:bg-transparent astra:has-[>button]:p-0 astra:[&>button]:h-full astra:[&>button]:border-control-border " +
   "astra:[:has(>input:disabled)>&:not(:has(>button))]:opacity-(--astra-disabled-opacity) astra:[&>svg]:size-control-icon";
 
 const sizes = {
@@ -18,8 +18,8 @@ const sizes = {
 
 // The parts share one border, which is that of the input, so that focus and error color go all around it.
 const sides = {
-  before: "astra:rounded-s-control astra:border-e-0 astra:[&>button]:rounded-e-none",
-  after: "astra:rounded-e-control astra:border-s-0 astra:[&>button]:rounded-s-none",
+  before: "astra:rounded-s-control astra:border-e-0 astra:[&>button]:rounded-e-none astra:[&>button]:border-e-0",
+  after: "astra:rounded-e-control astra:border-s-0 astra:[&>button]:rounded-s-none astra:[&>button]:border-s-0",
 };
 
 export function InputGroup({ before, after, size, fluid, className, style, ...props }: InputGroupProps) {

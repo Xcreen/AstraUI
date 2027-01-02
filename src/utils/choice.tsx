@@ -19,7 +19,7 @@ export const choiceInput =
 
 export const choiceColors = {
   normal:
-    "astra:border-content-muted astra:enabled:hover:border-content-text " +
+    "astra:border-control-border astra:enabled:hover:border-control-border-hover " +
     "astra:checked:border-primary astra:checked:bg-primary astra:enabled:checked:hover:border-primary-hover astra:enabled:checked:hover:bg-primary-hover",
   invalid: "astra:border-danger-text astra:checked:bg-danger astra:enabled:checked:hover:bg-danger-hover",
 };

@@ -142,6 +142,10 @@
     --astra-content-text: var(--astra-surface-700);
     --astra-content-muted: var(--astra-surface-500);
 
+    /* Frame of inputs, checkboxes and the like */
+    --astra-control-border: var(--astra-surface-300);
+    --astra-control-border-hover: var(--astra-surface-400);
+
     --astra-tab-indicator: var(--astra-surface-0);
 
     --astra-focus-ring: var(--astra-primary-600);
@@ -309,6 +313,9 @@
     --astra-content-text: var(--astra-surface-0);
     --astra-content-muted: var(--astra-surface-400);
 
+    --astra-control-border: var(--astra-surface-400);
+    --astra-control-border-hover: var(--astra-surface-0);
+
     --astra-tab-indicator: var(--astra-surface-700);
 
     --astra-focus-ring: var(--astra-primary-300);
@@ -433,6 +440,8 @@
   --color-content-border: var(--astra-content-border);
   --color-content-text: var(--astra-content-text);
   --color-content-muted: var(--astra-content-muted);
+  --color-control-border: var(--astra-control-border);
+  --color-control-border-hover: var(--astra-control-border-hover);
   --color-focus-ring: var(--astra-focus-ring);
   --color-backdrop: var(--astra-backdrop);
 
